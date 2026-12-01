@@ -1,0 +1,74 @@
+x-application: &application
+  build: .
+  image: coldchain-local
+
+x-database-url: &database-url postgresql://coldchain:coldchain_local@postgres:5432/coldchain
+
+services:
+  tests:
+    <<: *application
+    profiles: ["test"]
+  train:
+    <<: *application
+    profiles: ["ml"]
+    command: ["python", "-m", "coldchain.forecasting.training"]
+    volumes:
+      - ./artifacts/lr3:/app/artifacts/lr3
+  model-init:
+    <<: *application
+    command: ["python", "-m", "coldchain.cli.bootstrap_model"]
+    volumes:
+      - ./artifacts/lr3:/app/artifacts/lr3
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: coldchain
+      POSTGRES_USER: coldchain
+      POSTGRES_PASSWORD: coldchain_local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coldchain -d coldchain"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - oracle-data:/var/lib/postgresql/data
+  replay:
+    <<: *application
+    profiles: ["oracle"]
+    entrypoint: ["python", "-m", "coldchain.cli.replay"]
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      postgres:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./artifacts/lr3:/app/artifacts/lr3:ro
+  api:
+    <<: *application
+    command: ["uvicorn", "coldchain.api.app:build_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      postgres:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./artifacts/lr3:/app/artifacts/lr3:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  frontend:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${COLDCHAIN_PORT:-8080}:80"
+
+volumes:
+  oracle-data:

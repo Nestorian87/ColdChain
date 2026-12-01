@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!hardhat.config.js
+!contracts/
+!contracts/**
+!scripts/
+!scripts/**
+!shared/
+!shared/**

@@ -1,0 +1,53 @@
+[
+  {
+    "shipmentId": "1",
+    "chainId": 31337,
+    "mode": "normal",
+    "receipts": {
+      "modelRegistered": "0xc2aec81d00dc32d5d828c9e3c767af375205575d6d91b0b8d68e3ec2c63dae06",
+      "batchRegistered": "0x1c4420818a23a8e4b9449aa46fa74c2b20c4ada089e54d33efeff4c354d9e992",
+      "shipmentAuthorized": "0x26c4f8d2431257789a5239ae21f6d6b8b69509283ea78b71bb12fa5c94238146",
+      "shipmentCreated": "0xcfeed57c22e71933a033bb174c85acd42b0fae7a2ea43b4a35c0e974ac5bfa70",
+      "custodyOfferedToCarrier": "0x9ec3b2b7d91a2b2f6b485d3ffc0ebff2547dde2d346ac9c6ee823afde44e0abf",
+      "custodyAcceptedByCarrier": "0xd64828f0abfd0ff1e7092f5bf2c47e7a2a0e3d9ccf5949a87787d8a52691f868",
+      "shipmentStarted": "0x0103256fd96332db7207c4dc619d36f18586fca417b3d8eb487a1a91c09e0bc5",
+      "forecastSubmitted": "0x4a4259a845c7b1933c1e03b4a61aba8cba16b8babef94bc554b5787ade076d32",
+      "telemetryClosed": "0x819e06b79fb173d2aeac79fcc87c194ebc8745f3e57dbca314f066307f3c6b6a",
+      "delivered": "0xf980821321302b9254ff6b4585f73d66af547cd0464f78dcbcc5cb125f2bc868",
+      "custodyOfferedToBuyer": "0x4f5a0d0aaf236228714009e08937460b910839b4570a7c33d2977f6687b39c30",
+      "custodyAcceptedByBuyer": "0x15945828e169f8eccdc43fd094b346ca500aeccb998ac77ba5c97df2aa7366c6",
+      "settlementProposed": "0x21fc251967be26aadaed5f01e53eb1853893de37ce6d4e4497be7e3d8833d818",
+      "settled": "0x34246ea2e4413636684bf4256d3fcda41b94f967738aab8d4eff3f1c1434ee61",
+      "creditWithdrawn.carrier": "0xa23841429e6e6d319bfbe46b67d87889b49a628f13c54c2e5e7861f513fa9ebe"
+    },
+    "events": 31,
+    "proofHash": "0xb5354f178e46d38454c5d31c9b2ef07c57e57a5c6433b1e44fdb2071bbb1c560",
+    "modelHash": "0xf53734eb65f219e6532ed955048c170d38b73922f25ac226e524bb4f69ddd19a",
+    "manifestHash": "0xc0f82b6b8cafd7cec31ae212ccfd930318005b28e5f1a1b1bdc3abf1bce23678"
+  },
+  {
+    "shipmentId": "2",
+    "chainId": 31337,
+    "mode": "missing",
+    "receipts": {
+      "batchRegistered": "0xa0a894bdc5af11fe2a65111d4f1593256cd7ea1d7fff0d20f8f80420875dc952",
+      "shipmentAuthorized": "0x69c28e2be4d93d173eee9f8fc7c256eb962f9e77eec35b565a28f74ff1978f7c",
+      "shipmentCreated": "0xee5bff14adddeee0860ad608551329153f01dcb22e5c86410082649f795b8e9b",
+      "custodyOfferedToCarrier": "0x0ef3336427bd1032033cfaab03118773ca9dcc8552e4eb63b201bc6d193182ed",
+      "custodyAcceptedByCarrier": "0xa7429d4fa57bc26f8569aec89fec4a1871ccf4d28778668f94c814000f869b72",
+      "shipmentStarted": "0xe3da8ffb937443ac84aaa5e0fd27112660608305110e394412145db0f6ad6aac",
+      "telemetryClosed": "0xa6ef82dd94b199a7c123dc631f8ce1c3dbc7722d31f6a25ab9feed24451b2917",
+      "delivered": "0x0252e6739117dde97d9e4fa5ed49ea7d9fd79c534789e0d3c049a264324a66f4",
+      "custodyOfferedToBuyer": "0xa2b61c80bc585accc97f38eea33d071602f893a6a4f43d89cc93dc7c72402001",
+      "custodyAcceptedByBuyer": "0x7dab9b88135adf9aa88f65d3b737468426ae4ddb46e5609bf661fdb82218c34a",
+      "settlementProposed": "0x7df728e7f23c4c84d1b00dd61eda239cdb5f3a655d6ac7d4f6f672ce7fffc7a5",
+      "settledByArbiter": "0xcb89b912f1ba49dbb463e73c656b273e17d2bae2841b39fd63b5caa1916a90d6",
+      "creditWithdrawn.buyer": "0x03704e2556f7b1a319b7382e46772d77354f82cc38244f974d54995a442fa3f8",
+      "creditWithdrawn.carrier": "0xee78358d9db5b97235c84d1e9b612213384aea72a10d3a5fbae1103af2aa2bf8"
+    },
+    "events": 30,
+    "proofHash": "0x6756f2a3042dd4bac8b3fefe0cc9836fbdd7f31b60cff0b61156b2d2ca2465fb",
+    "modelHash": "0xf53734eb65f219e6532ed955048c170d38b73922f25ac226e524bb4f69ddd19a",
+    "manifestHash": "0xc0f82b6b8cafd7cec31ae212ccfd930318005b28e5f1a1b1bdc3abf1bce23678"
+  }
+]

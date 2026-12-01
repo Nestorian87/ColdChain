@@ -1,2 +1,8 @@
-# Frontend — design skeleton
-Planned React screens: batches, shipment creation, shipment details with telemetry, forecast and audit, settlement/dispute. MetaMask signs user transactions.
+# Вебінтерфейс ColdChain Monitor
+
+Запуск із кореня репозиторію й перевірки описані в [README ColdChain](../README.md).
+
+- `public/app.js` керує вибором ролі й рейсу, навігацією та діями користувача.
+- `public/ui/components.js` містить картку показника, індикатор статусу, рядок таблиці та повідомлення. Спільні стилі й токени лежать поруч.
+- `public/ui/overview.js` і `public/ui/audit.js` відповідають за свої екрани.
+- `public/api.js` працює з FastAPI через локальний проксі, `public/wallet.js` підключає гаманець і перевіряє мережу.

@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements.txt
+!coldchain/
+!coldchain/**
+!data/
+!data/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.pyc
+!shared/
+!shared/abi/
+!shared/abi/**

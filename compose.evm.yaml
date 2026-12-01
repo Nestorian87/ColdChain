@@ -1,0 +1,52 @@
+# Local acceptance network. Keep its deployment and data separate from public networks.
+services:
+  model-init:
+    volumes:
+      - ./artifacts/lr3-evm:/app/artifacts/lr3
+  evm:
+    image: coldchain-evm
+    build:
+      context: .
+      dockerfile: Dockerfile.evm
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8545',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',method:'eth_chainId',params:[],id:1})}).then(r=>r.json()).then(r=>process.exit(r.result==='0x7a69'?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  evm-deploy:
+    image: coldchain-evm
+    command: ["npm", "run", "deploy", "--", "--manifest", "/deployment/local.json"]
+    environment:
+      RPC_URL: http://evm:8545
+    depends_on:
+      evm:
+        condition: service_healthy
+    volumes:
+      - evm-deployment:/deployment
+  evm-acceptance:
+    image: coldchain-local
+    profiles: ["acceptance"]
+    command: ["python", "-m", "coldchain.cli.evm_acceptance"]
+    environment:
+      DATABASE_URL: postgresql://coldchain:coldchain_local@postgres:5432/coldchain
+      RPC_URL: http://evm:8545
+      COLDCHAIN_DEPLOYMENT_MANIFEST: /deployment/local.json
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - evm-deployment:/deployment:ro
+      - ./artifacts/lr3-evm:/app/artifacts/lr3:ro
+  api:
+    environment:
+      RPC_URL: http://evm:8545
+      COLDCHAIN_DEPLOYMENT_MANIFEST: /deployment/local.json
+    depends_on:
+      evm-deploy:
+        condition: service_completed_successfully
+    volumes:
+      - ./artifacts/lr3-evm:/app/artifacts/lr3:ro
+      - evm-deployment:/deployment:ro
+
+volumes:
+  evm-deployment:

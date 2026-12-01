@@ -1,0 +1,79 @@
+{
+  "specVersion": "1.0",
+  "origin": "local-hardhat-snapshot",
+  "chainId": 31337,
+  "shipmentId": "4",
+  "blockNumber": "256",
+  "transactionHash": "0x310f4e300d3ad54a11e1d3d6199ff431f00edd13a2c95964b3047a247f3ba72b",
+  "blockHash": "0xc6c750b8f9926f01a1927dbb586320be4dcec9bf559a55d6ec562e52f77c1e61",
+  "telemetryRegistry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "shipmentEscrow": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "batchRegistry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "state": "Disputed",
+  "shipment": {
+    "batchId": "4",
+    "buyer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "carrier": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+    "fee": "1001",
+    "state": "4",
+    "terms": {
+      "agreedFee": "1001",
+      "minTempDeciC": "20",
+      "maxTempDeciC": "80",
+      "breachLimitSeconds": "7200",
+      "penaltyBps": "3000",
+      "riskThresholdBps": "4250",
+      "minValidBps": "9000",
+      "sampleStepSeconds": "600",
+      "maxGapSeconds": "1200",
+      "startBy": "1901040450",
+      "deadline": "1901126850",
+      "modelHash": "0xa1b787a5dfbf27ca9004c08a3383c36c45a28235be572debfc06b53dd95cd11e"
+    },
+    "startedAt": "1901036855",
+    "deliveredAt": "1901123258",
+    "challengeUntil": "0",
+    "disputedAt": "1901123261",
+    "buyerCredit": "0",
+    "carrierCredit": "0"
+  },
+  "batch": {
+    "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "custodian": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "metadataHash": "0xf0dda328bd1ad0618c78a8c3daa2d7c14aac0d817c94ca5c5b58aab502779ac1"
+  },
+  "evidence": {
+    "proofHash": "0x91261b03f5bd9545a2067c649b0a0fec2a1415429f1d29b78539d5bc38858e81",
+    "modelHash": "0xa1b787a5dfbf27ca9004c08a3383c36c45a28235be572debfc06b53dd95cd11e",
+    "featuresHash": "0xd0adc17c449d64f2a7a76b28f4243aa5910d7a4c29b9fe5ab0966a8769e674a8",
+    "scoreBps": "1900",
+    "validBps": "8263",
+    "breachSeconds": "0",
+    "maxGapSeconds": "14400",
+    "observedUntil": "1901080055",
+    "from": "1901036855",
+    "to": "1901123255",
+    "closed": true,
+    "hasForecast": true,
+    "packetsRoot": "0x2843cc616823d2da35f6832ce83b6840faedc896233cd5252ae6c11070c91879"
+  },
+  "activeShipmentForBatch": "4",
+  "credits": {
+    "buyer": "0",
+    "carrier": "0"
+  },
+  "events": [
+    {
+      "name": "Disputed",
+      "signature": "Disputed(uint256,bytes32,uint8,uint64)",
+      "args": {
+        "shipmentId": "4",
+        "reasonHash": "0x11c98375d5ada25edceab19424adee48ec9823f856fd528360aabd63ab208bc2",
+        "source": "0",
+        "disputedAt": "1901123261"
+      },
+      "logIndex": 0
+    }
+  ],
+  "expectedError": "InvalidState"
+}

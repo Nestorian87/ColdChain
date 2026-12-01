@@ -1,0 +1,1928 @@
+{
+  "chainId": 31337,
+  "startingTimestamp": 1900000000,
+  "deployment": {
+    "schemaVersion": "1.0",
+    "specVersion": "1.0",
+    "chainId": 31337,
+    "compiler": "0.8.28+commit.7893614a",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "cancun",
+    "contracts": {
+      "BatchRegistry": {
+        "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "deploymentBlock": "1",
+        "transactionHash": "0xd47e1866523ce0388a647678d503a9ac05271380a0da0525365a6a24ff007218",
+        "constructorArguments": [
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+        ]
+      },
+      "ShipmentEscrow": {
+        "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "deploymentBlock": "2",
+        "transactionHash": "0x263972953da590238de7a4325b72d43b73b09db452c48be3c5bf71764cab4295",
+        "constructorArguments": [
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+        ]
+      },
+      "TelemetryRegistry": {
+        "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+        "deploymentBlock": "3",
+        "transactionHash": "0x56584e55aafb98ab5d71d8aa91639374031e1c0bfb712bf15c1dc37da088b036",
+        "constructorArguments": [
+          "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+        ]
+      }
+    },
+    "transactions": {
+      "deploy.BatchRegistry": {
+        "hash": "0xd47e1866523ce0388a647678d503a9ac05271380a0da0525365a6a24ff007218",
+        "status": "confirmed",
+        "blockHash": "0xd98933d3ba4a0448c6d55eeba3976a50f243c675df70eeb75e882af8ce8087b6",
+        "block": "1",
+        "gasUsed": "1395231",
+        "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+      },
+      "deploy.ShipmentEscrow": {
+        "hash": "0x263972953da590238de7a4325b72d43b73b09db452c48be3c5bf71764cab4295",
+        "status": "confirmed",
+        "blockHash": "0x9e0caf58af21e1c0f268372cdf33dc6f111d60072b6d54dfeb12070b791ed665",
+        "block": "2",
+        "gasUsed": "2649838",
+        "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+      },
+      "deploy.TelemetryRegistry": {
+        "hash": "0x56584e55aafb98ab5d71d8aa91639374031e1c0bfb712bf15c1dc37da088b036",
+        "status": "confirmed",
+        "blockHash": "0x894838677a270fd0948ec1171883bb32d3163d1cd8b5851e109948917380a08c",
+        "block": "3",
+        "gasUsed": "2057216",
+        "contractAddress": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+      },
+      "configure.BatchRegistry.configureEscrow": {
+        "hash": "0x568c5d6319d4da5f63c6279bf4dd38fb14bbf60c680eda62b296fd7d5a3aa95b",
+        "status": "confirmed",
+        "blockHash": "0xd28d0df87081120e0d259ace990b9e743755d1a9a9c2e43b99e6316ca4d7ace4",
+        "block": "4",
+        "gasUsed": "51218"
+      },
+      "configure.ShipmentEscrow.configureTelemetry": {
+        "hash": "0x788548d69a2d4ea383e3621dc7ccb2a66238bd14bb5c1d36fb3a56acb4ad98ba",
+        "status": "confirmed",
+        "blockHash": "0x200fb9ee8c3271121f7ad354d185fc4f36870979b03283c406c3739a8cc7a5c3",
+        "block": "5",
+        "gasUsed": "51239"
+      }
+    },
+    "configured": true
+  },
+  "results": {
+    "normal": {
+      "status": "confirmed",
+      "mode": "normal",
+      "shipmentId": "1",
+      "state": "Settled",
+      "buyerCredit": "0",
+      "carrierCredit": "1001",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "TelemetryRegistry.registerModel": {
+          "hash": "0x2461395f356919cbce380afa9de4936a51eceb01d340d4877554653d263b6628",
+          "status": "confirmed",
+          "blockHash": "0x011e481b292682266434e350e2ea50b2fffbf19d9853479a626273cef76299b3",
+          "block": "6",
+          "gasUsed": "71285"
+        },
+        "BatchRegistry.registerBatch": {
+          "hash": "0x416477fc572d02ac9142b857044ef573caae10707191c26ae10b8117d335a164",
+          "status": "confirmed",
+          "blockHash": "0x978f56ea7cc1d159dcffd22f54c574cbe47f899a3c31e42863bccbf9e0d255a3",
+          "block": "7",
+          "gasUsed": "117037"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0xd210deaceb207b7c1f65a5766cefea709104ac40555f6a0849d6fe0787564e4f",
+          "status": "confirmed",
+          "blockHash": "0xa3824cd046d42e43ac4a0782fd5f8ad023c5ea58e527b740e36e6dd256c6dfaf",
+          "block": "8",
+          "gasUsed": "128566"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0xd801d7071729ac21bb306659b847ef06893eab6e74ad95ee82e73010b6c07a80",
+          "status": "confirmed",
+          "blockHash": "0x7cb0b1fbbcb76cb5fbd85aa06025b07ec9d85eea96b8dcf16fa188d7a82e92af",
+          "block": "9",
+          "gasUsed": "286773"
+        },
+        "BatchRegistry.proposeCustody.carrier": {
+          "hash": "0xb318370ff90b2c900116543a0a18b35490d8cadce2622c04bca7d6f676cfd180",
+          "status": "confirmed",
+          "blockHash": "0x3c9f3b93da9e787e75edaedc580d78d786af6de32d7c6ad9012876b4966fb200",
+          "block": "10",
+          "gasUsed": "111570"
+        },
+        "BatchRegistry.acceptCustody.carrier": {
+          "hash": "0x66b5f3b3e0081ec030ee172eb17208022fcb3de743fa2966ff71fcf188a7f9c1",
+          "status": "confirmed",
+          "blockHash": "0x623af850a710d9b387b400ff02f983bc6ddb581a2240a36e9e7e4a1e9c09e657",
+          "block": "11",
+          "gasUsed": "79315"
+        },
+        "ShipmentEscrow.startShipment": {
+          "hash": "0xac824cbd680fbb34445a2294f5b2f08586ef6a4cb02e98f1876d37f870e5502c",
+          "status": "confirmed",
+          "blockHash": "0xb04450711e1ef79803c2a7de42ae2ef579d3a42e2cc419da4e15835e59d9342a",
+          "block": "12",
+          "gasUsed": "88758"
+        },
+        "TelemetryRegistry.commitPacket.0": {
+          "hash": "0xda7805f0ad5e7e7fd7c54826a2b1d9ab77fe88e6ecb325abe27e76428b7981d4",
+          "status": "confirmed",
+          "blockHash": "0xd1f774573792647404abab88cb2bc1d79177d86dd823ad52a760af8869ee7174",
+          "block": "14",
+          "gasUsed": "156908"
+        },
+        "TelemetryRegistry.commitPacket.1": {
+          "hash": "0x4202a818c1de0774aaa7832ead565b184f232f0df122ab14c24c1ec5cc7a7d0c",
+          "status": "confirmed",
+          "blockHash": "0x1d126dcfde2f99bbfee320bfa6b9346b197b487685c44d4feba7d4669d7ade1a",
+          "block": "16",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.2": {
+          "hash": "0xd0969622fb0cddb27fabf4378153b6fc58844e54310c0815bbabe9ba763221e8",
+          "status": "confirmed",
+          "blockHash": "0x2845c3e78a938aa37f5986680aa51d940fe21c14bcdd07d4e7b2db42bdfe36f7",
+          "block": "18",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.3": {
+          "hash": "0x21cd74a8c4b208ad8e19018f57b26c5c0240f6fc337c2c23266e090177213564",
+          "status": "confirmed",
+          "blockHash": "0xc644492c4cd053677a6c1b006ffffbd1123d32d4aacaae04474d1a779de72905",
+          "block": "20",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.4": {
+          "hash": "0x38253341701fb83cd2406b340837228d092f19e58b9d77df8cd41f2b627c94de",
+          "status": "confirmed",
+          "blockHash": "0xc9d1b76d541599c0044661ab199b41b288633ef6f5b9c64a28793d204295213a",
+          "block": "22",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.5": {
+          "hash": "0x341140b03e92b3969cf4729fb5a15484624d2af97d85ae6b443f0eb2c0459c8d",
+          "status": "confirmed",
+          "blockHash": "0xcb37b3f2dca98c043d33c0fa88d053618efcd7436b21344ea2227cbef6c510b1",
+          "block": "24",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.6": {
+          "hash": "0x7106b0d15ca3e94429eb75caf848fde1ad169fdfd1695a7fbdfe19b4dc0612a7",
+          "status": "confirmed",
+          "blockHash": "0x5dfb7943764d9583cc588dea8cde61fbee86f2f5fb003ac44030e3b8bb91d0df",
+          "block": "26",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.7": {
+          "hash": "0xb78d0d28bc72167d0fd2458cffb610d2d7f007740ee5b52c321f56dff90016da",
+          "status": "confirmed",
+          "blockHash": "0x452af4a0ca996e494bb51bca641d401c97adc0207ce471a78e3ad5560bf29fc7",
+          "block": "28",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.8": {
+          "hash": "0xa6c5ac5f16067c3757c7d8b3da56d8720522eb7dd942986ab90f91705df8dfb3",
+          "status": "confirmed",
+          "blockHash": "0xcfbda6d3093e32079c872ea913c0ca178509e982e7d0a43e20a5a6716a33df0b",
+          "block": "30",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.9": {
+          "hash": "0x4f6a0cefcc5ab68b57cdeecb2f004c1c4a49e4bdbb4a3dbcc8adb29f3747a20d",
+          "status": "confirmed",
+          "blockHash": "0x6d462ecfa4a360c3d6762325053d10268b07b9c6c30f0adf620bddd6e0548c91",
+          "block": "32",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.10": {
+          "hash": "0x2781d69798ea56c7aa6d458751d00ef8609c9570e2231ce0b5e50baaef18bbfa",
+          "status": "confirmed",
+          "blockHash": "0xa32d1943318ecd4fbf93f5fcd938d53ed74edbeb14dcd54f59f3f0a734d686dc",
+          "block": "34",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.11": {
+          "hash": "0xe24624a37bb305972bae30e089669f98412c2d806222f8743b4cdf27caf521da",
+          "status": "confirmed",
+          "blockHash": "0xa8654d5fea747dcc2b9e11db1b7845231fb02d80b74f629d413f06ccdc210fd0",
+          "block": "36",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.submitForecast": {
+          "hash": "0x424cefae63651736e665877e2132cd37372c7841513c9e6253ff8ec2190e1030",
+          "status": "confirmed",
+          "blockHash": "0x0b1a3f7e4086379efd9ee563ca564f2d47b567304f6e7f5b6829733f36efe5d2",
+          "block": "37",
+          "gasUsed": "138776"
+        },
+        "TelemetryRegistry.commitPacket.12": {
+          "hash": "0x4e1064e31ec3b0d00b6eea693facbfbe146f1a64d704bb8ab4ee4beaa7331d94",
+          "status": "confirmed",
+          "blockHash": "0x653e72bd5416ca2f68e01affe0d56c5f138f7721053de403b666c842f3cf46bc",
+          "block": "39",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.13": {
+          "hash": "0x72bb256dbab3daf216172f93193bb3bce1346d4792054afc25a687b5bdf86d88",
+          "status": "confirmed",
+          "blockHash": "0x8a5443e12950db7d4a1e129992e4f7a315ab160f32e2fdd6c9e15177dd28b26a",
+          "block": "41",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.14": {
+          "hash": "0x9cfc770d1992bfc21caa79c867c721bd1419eea80ea215c1168c0ac93a6ad4bf",
+          "status": "confirmed",
+          "blockHash": "0x9db5bc60543fc8806fcfb0e1b395a95ae9f1e7b2a25f7db5132d9a46f9de8e4f",
+          "block": "43",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.15": {
+          "hash": "0xd9aa46d42023b7d12f2f59cca1df96969e59bb72856be1fc2b15da5e6f2ee355",
+          "status": "confirmed",
+          "blockHash": "0x4f743dd0200adc52492bd6d8bf7f436ea2ce8bbe11cb2ab1c2140eda748008d4",
+          "block": "45",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.16": {
+          "hash": "0x0493a4fdd01da061b606ef62361e8f2581b0189a68b91714a36c4eca55c5fd78",
+          "status": "confirmed",
+          "blockHash": "0x66e5a8336e71ec1e9d9f638f22f8cd5e314e4ff40d5b69ef57ee686aee216386",
+          "block": "47",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.17": {
+          "hash": "0x5836c06eed48e438f702e845c30ede32634c36ef09532fd3b32618c146fb1f82",
+          "status": "confirmed",
+          "blockHash": "0x2c33bddb1b1c386bf40a4a006857a1dc181a610d9dbebea2eb3b74e1d14833b2",
+          "block": "49",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.18": {
+          "hash": "0xfdff62b8c3ddd3001df24542a7aef96f12841c46fa4a306e1d364b3944247d09",
+          "status": "confirmed",
+          "blockHash": "0x2f0deaed5f6841b17f99217a923875333585c549304ee46802aebf6c3a699a68",
+          "block": "51",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.19": {
+          "hash": "0x7b9c59592f08180644b84fe775a7547210d66398a99bf8d50f13a9d8483656b5",
+          "status": "confirmed",
+          "blockHash": "0x7fc2124476c7fdd0d9ffe67f1ea35c1d64d8e61a69ee1def8651a266d7f8d2e7",
+          "block": "53",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.20": {
+          "hash": "0x1e208645078b39a3223a366f8720f6c5ad06cb23d1b9c02553ef33f2b3552efe",
+          "status": "confirmed",
+          "blockHash": "0x1221b18d41f3c4bf70ef65c5de6d54932ca4aa81ff71422e3e8d1006b7d8b6dd",
+          "block": "55",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.21": {
+          "hash": "0x977dd7dc0c025af32e400af74c595e05875359ffb2f82fa243f73951d19d1d78",
+          "status": "confirmed",
+          "blockHash": "0xd662fcd0397f0d5ed2bff9dbd4d084144f91b63733bd964bf64dc03950d47c5e",
+          "block": "57",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.22": {
+          "hash": "0x819cc3f280901eb4bb7f30307700bd5425d60cda2489af5a2a29c251c99093b0",
+          "status": "confirmed",
+          "blockHash": "0x692afe87cc008b0469a2e0fd477ad8f1544e12763ca2eb04efea7d01b147d9ea",
+          "block": "59",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.23": {
+          "hash": "0x4cab0e64d9057ed409380b1df89414e8960282f4b370e4333388d31efa408bc6",
+          "status": "confirmed",
+          "blockHash": "0xe13df06e1ee7d6fb344a9def7d989c6b1c6d395928907a11736a8a441f92534c",
+          "block": "61",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.closeTelemetry": {
+          "hash": "0x715aef67eac72104b43ccdf09684f0a9a82d2a67eb49033547c72b6a153079e2",
+          "status": "confirmed",
+          "blockHash": "0x53ddb3ff2770f2b13d44f01174932ba8b9f9c963c923bb934ec7f1f3424a30ab",
+          "block": "62",
+          "gasUsed": "102204"
+        },
+        "ShipmentEscrow.markDelivered": {
+          "hash": "0xfcc26a7f9e6f99e2f3316884b7ba6206cf4604698a364447fb29a0557a5a5567",
+          "status": "confirmed",
+          "blockHash": "0x706a0e922a21aeb10054f6b3662431b24897c346205767eaea543505175101bf",
+          "block": "63",
+          "gasUsed": "42374"
+        },
+        "BatchRegistry.proposeCustody.buyer": {
+          "hash": "0xff554249e5d8295c7e10e2bf6f00532ef0fc87081d1ad97634d48f445fe9867e",
+          "status": "confirmed",
+          "blockHash": "0xf394a8075ea64c84c2356465308739dc0a958965da9d3d21677fc3538660fcbe",
+          "block": "64",
+          "gasUsed": "111727"
+        },
+        "BatchRegistry.acceptCustody.buyer": {
+          "hash": "0x45cc69879a5ae225122ebc7db6b04f0830e14d84546c98bb977cd4a66126cd81",
+          "status": "confirmed",
+          "blockHash": "0x294a60f530dd13e63d38652b3e237b5de4ccc4ca7980d29d7f4568bf328a2536",
+          "block": "65",
+          "gasUsed": "79472"
+        },
+        "ShipmentEscrow.proposeSettlement": {
+          "hash": "0x748a0f3d418c634b3fe1ac9b5f37a1521c9944219ca777485de032cc4e9452a3",
+          "status": "confirmed",
+          "blockHash": "0x3982fcbd38c778fe6f40e16cff1fa802daf3ec099240141648acb8261d282bb9",
+          "block": "66",
+          "gasUsed": "99485"
+        },
+        "ShipmentEscrow.finalize": {
+          "hash": "0xc00d60b2139bf3811a36f184cb8bc59870a4434195f7d543cc07cf7771b3e6d5",
+          "status": "confirmed",
+          "blockHash": "0xada6c0d26f5d23e57f695bb2e858be08250e40583d4d1edde0847d95012f39f2",
+          "block": "68",
+          "gasUsed": "113600"
+        },
+        "ShipmentEscrow.withdraw.carrier": {
+          "hash": "0x435dd5f698459ce3d256810f160b4630991c1a2bedebcea03d7f1c612dacde70",
+          "status": "confirmed",
+          "blockHash": "0x8c4f0aeba79124e8da982cf61095abd0239aed76c094d85eb505f888bc0428ab",
+          "block": "69",
+          "gasUsed": "36089"
+        }
+      }
+    },
+    "penalty": {
+      "status": "confirmed",
+      "mode": "penalty",
+      "shipmentId": "2",
+      "state": "Settled",
+      "buyerCredit": "300",
+      "carrierCredit": "701",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "BatchRegistry.registerBatch": {
+          "hash": "0x28e19f9a1fce4ff200264d71665b676b9fbb4901c923d9e26383682dcf7b5071",
+          "status": "confirmed",
+          "blockHash": "0x7a3455660874b57b8cf9060b5d703d57ac1cc1eeaa9dd4ea22f18940caebce54",
+          "block": "70",
+          "gasUsed": "99937"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0x1541d28bc10a4b62c598aaf3c6843c57692e6847d2b9808457a18466a57ef470",
+          "status": "confirmed",
+          "blockHash": "0x768dd3c10fc1a6ce1ba770457d3cb39fb64ab70698d5332000a7efd0069ceda7",
+          "block": "71",
+          "gasUsed": "128566"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0x59217e6f011654481ddba6856cfe60c0e59489e209fb2c72399ac2e924b4c7da",
+          "status": "confirmed",
+          "blockHash": "0xf96c1092e6919d4acb7922f846c517e4f693dde94df7cd974b62504360e1edc5",
+          "block": "72",
+          "gasUsed": "269673"
+        },
+        "BatchRegistry.proposeCustody.carrier": {
+          "hash": "0xbafa9a992cc135840ce396b891577bfbc56670cadef21e0dbf1aacd97461ee1c",
+          "status": "confirmed",
+          "blockHash": "0xa1bd3e6bb99f008a111a7edacaf7752cf1ef3a5cbc4e3275f27d3adecf59d5ec",
+          "block": "73",
+          "gasUsed": "111570"
+        },
+        "BatchRegistry.acceptCustody.carrier": {
+          "hash": "0x30561891e0c090efe578c4f19055c0ff60342ee275294642706a14d89f9ba12f",
+          "status": "confirmed",
+          "blockHash": "0x1c55517098555215efea2a034ef89c33acf356822d4efb4a3e773703127fee5b",
+          "block": "74",
+          "gasUsed": "79315"
+        },
+        "ShipmentEscrow.startShipment": {
+          "hash": "0x09e8cc69aa04e9287d543fd7238cea95c21700136f925adf914a4e08546b4906",
+          "status": "confirmed",
+          "blockHash": "0xec02145231b724ab13f2466fbfa84506f390f048234622e41fb4c5dde03807d6",
+          "block": "75",
+          "gasUsed": "88758"
+        },
+        "TelemetryRegistry.commitPacket.0": {
+          "hash": "0x3bc7b338e6d3fd86e479ed2c430db247c45e2f9f70283a21bd1dd006f87a5eb4",
+          "status": "confirmed",
+          "blockHash": "0xb6a48fe4110960fd864347b60ab42bbdeb0d0d7ddcdae38598cdea3e58e8a0df",
+          "block": "77",
+          "gasUsed": "156908"
+        },
+        "TelemetryRegistry.commitPacket.1": {
+          "hash": "0x28c805aee5e8f63e8f6827034bfd9e20e9b040c964673407b96ff04fdcdab4a7",
+          "status": "confirmed",
+          "blockHash": "0x2c92999365db07d6c4713b7e0654addbf5859dc32301f38363f662e14f9fd315",
+          "block": "79",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.2": {
+          "hash": "0x493d8f37cee80bdff0c27363887894f36be796fddf7ce5a53d6f333270956e63",
+          "status": "confirmed",
+          "blockHash": "0x96f815447b82094fe4f5a344ea1db79c6dba0ee9e5e4c008ed9de39313368996",
+          "block": "81",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.3": {
+          "hash": "0x32b7386fc730283406f2cb925523121b2f749d5b9f4cc78d19658d085421eca3",
+          "status": "confirmed",
+          "blockHash": "0xec47b194d6b25809f5fa36795de26ae95621dbf1824a513d075e59fcf5ec657d",
+          "block": "83",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.4": {
+          "hash": "0x5a3647d13a240d9e85bc162f31ee838eb90cb1c4507695ebba617ffa6d7bd0c9",
+          "status": "confirmed",
+          "blockHash": "0x44247ab4b4afbe86a49174e5edbff50c844ad5c29e53e92de4c2233e44f595da",
+          "block": "85",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.5": {
+          "hash": "0x0b42a0a27c400948a21de31b1abfdeaffea069e97cfb53c6981caed15d9797f7",
+          "status": "confirmed",
+          "blockHash": "0x2d43e860ae9f0d2d5dcd47768ee73a683349b9fb5fbb8f47f4796cb51cf0af38",
+          "block": "87",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.6": {
+          "hash": "0xc715e395269f32aae9a8ce0858ade27b66958ddda05e7d8f63b28eb3d8965b65",
+          "status": "confirmed",
+          "blockHash": "0xb6dbfd2b87905c8863d074aedd7d81a16145f00a898836d4324f2edef4676a68",
+          "block": "89",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.7": {
+          "hash": "0x155ae2d5f02c8f2d6e0159d40ce6c55275ea9b5819ce72dce3c54127b2529686",
+          "status": "confirmed",
+          "blockHash": "0x712a7584808457ec8a87ba7719fcf4002a7f5306f606cf7f288ad504e13d5d3d",
+          "block": "91",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.8": {
+          "hash": "0x8497d33ee9d6184e94a779881ee22de82f42b33519b1076a8566d3cc82959c6f",
+          "status": "confirmed",
+          "blockHash": "0x7fe84a54bd4e222b43f015820f391a65d39d0a020c142d643dc4eeca726f1814",
+          "block": "93",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.9": {
+          "hash": "0xc02f4a7d5ac20173753f0ad269d031aea1794fec83f535e3c495efda0ee92d25",
+          "status": "confirmed",
+          "blockHash": "0xa175c870cf03740998b371f1270e15debfd65b497665a71df8f90540089077b0",
+          "block": "95",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.10": {
+          "hash": "0xb872f9ad85b7c6112f0c275dfec6939686e93d7c1bd1d06732767146d9b05fe0",
+          "status": "confirmed",
+          "blockHash": "0xd03306ce2c4ac893e2fe604ba4418555a31a0fe01db1d0044ab68c561c37b2e8",
+          "block": "97",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.11": {
+          "hash": "0xe44a172616bd4dede1796c4265abad2bb2a76201b0647a390d672340a56c893a",
+          "status": "confirmed",
+          "blockHash": "0xec95ed7c917c6f168385b52e6d259968e6b16274844c7a0c30f30c2435d6d9f9",
+          "block": "99",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.submitForecast": {
+          "hash": "0x5fc9a46536b8f0ffbb0aee5070e64c9871190130daae54495e141af8884df676",
+          "status": "confirmed",
+          "blockHash": "0x9cb2cd220f4523dbe6092f8c42fc3b9da84c1995e0ab6cf98493b44cc89fbda9",
+          "block": "100",
+          "gasUsed": "138800"
+        },
+        "TelemetryRegistry.commitPacket.12": {
+          "hash": "0x00591481c03efe3ecefd0c00c39b48b19f0bdcf036b1b779f881db11b2b82a8f",
+          "status": "confirmed",
+          "blockHash": "0x6f269f1a2ee54d2ba902560912ea33757da8e5b2181f42a91ece9e1fe7f62724",
+          "block": "102",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.13": {
+          "hash": "0x00879025de41f8e4dc701b83c2789ec1ab463c0664e4525f9b5c2a4cdebdeaa3",
+          "status": "confirmed",
+          "blockHash": "0x99450042a77d97e517beb3c82d9dfca4122a3d5900c07d5731f7045a6b6e9e2c",
+          "block": "104",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.14": {
+          "hash": "0xcf1abf9a6d6fea1b51bc362fac13401fabf7b17dc01a28eb71807dc9f9aa4acf",
+          "status": "confirmed",
+          "blockHash": "0x9eb255c7260a1b94e791649ca6c0896709ceac3da4be250dcac796556b1af5af",
+          "block": "106",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.15": {
+          "hash": "0x6eeac5c6f3518aa9a3bc562dcaf4b4339f065dd6a706b82dd0856a724d623640",
+          "status": "confirmed",
+          "blockHash": "0xea221962863f62ef72976c622d2b13a36112d89414e5f51d7fb054f67361ba9c",
+          "block": "108",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.16": {
+          "hash": "0xfe08ef1afd662fd22aafe4f3662da091c4658295ab4e5ac629a474b5b0c9d4e7",
+          "status": "confirmed",
+          "blockHash": "0x56d6361d41c0dbf395d04768ce47547d4240df05cce0549f7143a4a01c3d8f1a",
+          "block": "110",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.17": {
+          "hash": "0xee31aeec2239079f1dd25c58b56cd73215d5369f3be10b7c655b1f3bc4d71318",
+          "status": "confirmed",
+          "blockHash": "0xf495edcbbe5cf9246e8321c2a7fdbf708aaa493371331e312ea393597cd368eb",
+          "block": "112",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.18": {
+          "hash": "0xf595bbd376955f3d8b492aafe9b35da05cf4fe1073ececf07775727246a0ca98",
+          "status": "confirmed",
+          "blockHash": "0xba37cc6071b5292a7cf65460c9b388c25328ae8dc867c78bd753326fe2433a2c",
+          "block": "114",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.19": {
+          "hash": "0x6d34b28effe82e1a2465be1bd84fa6777c6573c7b7cb010706dfd1c47dab0b93",
+          "status": "confirmed",
+          "blockHash": "0xf596fbe9c588bde54fd546cceec75047c4973ba62b5efe58c1841880ff2aaf77",
+          "block": "116",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.20": {
+          "hash": "0x2bead6724b7af5f406aa3fcccf8c8a7d27a38fa0377650eaf6c8fadf4022d2b2",
+          "status": "confirmed",
+          "blockHash": "0xbbe87b48e27695c5f7776824ef315683fcf8676df1590ae03cf8c4a2aadbb8be",
+          "block": "118",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.21": {
+          "hash": "0x53f375c3bed098a8946c832da271c7c0e99b097e8fa1f520d8ba88ca94f5ed76",
+          "status": "confirmed",
+          "blockHash": "0x3bc1722e419fc45d7a8e5f9f61a333b8b92c8e0f0dad90550b64a8fddb9c2623",
+          "block": "120",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.22": {
+          "hash": "0xf53926f713e489f4473ec8a65172459f4700c3655bfdfc24fbcec1ed63da31a1",
+          "status": "confirmed",
+          "blockHash": "0x356858aef8bd23259b1dfe6e062b037c9928f5773da1b8f98d0b2a7a7e50af40",
+          "block": "122",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.23": {
+          "hash": "0x189e26367ecd1ceaf177a9d42744daa10bdbf7e20721be9e6451fd2f255fcaa1",
+          "status": "confirmed",
+          "blockHash": "0x8ee3bfeae93e269b77c9f24021082ba006119a8da4dccfa8e48b020fc8658368",
+          "block": "124",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.closeTelemetry": {
+          "hash": "0x9d9b27a4946beb588b6670677330b17687952e31b810c8610212364421f00c91",
+          "status": "confirmed",
+          "blockHash": "0xa1832588328e8a841d8b5254bbcc2f46484da2120962d7352bce3104f01618de",
+          "block": "125",
+          "gasUsed": "102216"
+        },
+        "ShipmentEscrow.markDelivered": {
+          "hash": "0x3916cafd2edec78856e1dd448c9f917243035c4b78fded7708bfee0d2a008815",
+          "status": "confirmed",
+          "blockHash": "0xb478a27443618b2e2360832de73696494b75ba7c80af1727bb7f5685589f21fa",
+          "block": "126",
+          "gasUsed": "42374"
+        },
+        "BatchRegistry.proposeCustody.buyer": {
+          "hash": "0xf668a13d19b9db1b5c85ff60ead2a257d2e8345d2f121a56626edd4b5760a870",
+          "status": "confirmed",
+          "blockHash": "0xe8f3027a2c635e654672f942cb6a003afc32dc383ea462aa6d36ffbffc0b4fc9",
+          "block": "127",
+          "gasUsed": "111727"
+        },
+        "BatchRegistry.acceptCustody.buyer": {
+          "hash": "0xee19df1e5a3e3ee27b194f5dc63d78b9b0d3efd4846bcb4a4e7d5df9a956221a",
+          "status": "confirmed",
+          "blockHash": "0x77b9471fbf82a0ebd8e61777dc07efdc10d2cc4c696543eef5013c10a2745fc2",
+          "block": "128",
+          "gasUsed": "79472"
+        },
+        "ShipmentEscrow.proposeSettlement": {
+          "hash": "0x9b312260632963067d31f7a2ec8e829f7b25d36be841e3af65212a91addfa4b5",
+          "status": "confirmed",
+          "blockHash": "0x2a9540a945d2180765dcf50e9ed39025f9da73853d71cc5b9fab1defddd6342c",
+          "block": "129",
+          "gasUsed": "120031"
+        },
+        "ShipmentEscrow.finalize": {
+          "hash": "0xdb233c773e4380e4580f30dd582d66ba450630c8fc25512d3be8577cd78c22d7",
+          "status": "confirmed",
+          "blockHash": "0x3b125b5a42c84904630bcac412b555b625099f3f860d49c2a44d5e66adbd35d1",
+          "block": "131",
+          "gasUsed": "153895"
+        },
+        "ShipmentEscrow.withdraw.buyer": {
+          "hash": "0x1ebc06070ad45b2f970497f0bd019d28087cb65b627bce2b74aaeb7479dc6954",
+          "status": "confirmed",
+          "blockHash": "0x6a65b243ad09dc0be87ecadba4af1c63d7825cd572ee5ad1ed406211ede0d10c",
+          "block": "132",
+          "gasUsed": "37511"
+        },
+        "ShipmentEscrow.withdraw.carrier": {
+          "hash": "0xc9883c661034b303d85a9403d0840ca618d3c7ed1d680fab2712a15262741ae9",
+          "status": "confirmed",
+          "blockHash": "0xdfd17e77c985d9f2dfe7ab5414683bf1d087966f50c626a276bd6b887ff9ba4e",
+          "block": "133",
+          "gasUsed": "36089"
+        }
+      }
+    },
+    "missing_forecast": {
+      "status": "confirmed",
+      "mode": "missing_forecast",
+      "shipmentId": "3",
+      "state": "Settled",
+      "buyerCredit": "501",
+      "carrierCredit": "500",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "BatchRegistry.registerBatch": {
+          "hash": "0x657293e22cc7679eac3351e555f4fbce1210300fb27de7bf7d530b537b7f8028",
+          "status": "confirmed",
+          "blockHash": "0x8ff7613063ad0825f6478efe4abb40347215a4afc8f1d0f1c272283b9b478c70",
+          "block": "134",
+          "gasUsed": "99937"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0x12972dc341b1096d4ffa0bfb0d29e618f7bddadc5d808fad876db4aa6514c457",
+          "status": "confirmed",
+          "blockHash": "0x3db943e9501b75fc2bde325d45688e8c9151f8fc441cca1188b623c82c961018",
+          "block": "135",
+          "gasUsed": "128578"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0x85b4b20bdd9aef658f7c51d9d5e421f508ce809ede306438a050a3a8d934d05b",
+          "status": "confirmed",
+          "blockHash": "0x0007112a739dd101a002062dec96bde3718c90aa1eb169d292f63b9274aef2bb",
+          "block": "136",
+          "gasUsed": "269673"
+        },
+        "BatchRegistry.proposeCustody.carrier": {
+          "hash": "0xf217e35d53fdd78a7fbb3382934a44f4c52a03038c0e18285ca7111256135a72",
+          "status": "confirmed",
+          "blockHash": "0xc48fa35a381d7e7b9a1b37d3e1d13b1a90be08d1d490b9b11b80e164832d1a8d",
+          "block": "137",
+          "gasUsed": "111570"
+        },
+        "BatchRegistry.acceptCustody.carrier": {
+          "hash": "0x5d895e4c6050c5a3dc3d2e854df0352a1102ada02aa1be90f2af2e7344ba212a",
+          "status": "confirmed",
+          "blockHash": "0xdff2a362dec5ddf426aa2b19099b3cb4d54134912af640e9fbeb546da2bce6d7",
+          "block": "138",
+          "gasUsed": "79315"
+        },
+        "ShipmentEscrow.startShipment": {
+          "hash": "0x0c6edc682f10cc4c7ddf160e563c975fabdf95ff91f0564dab00766c8dfa5978",
+          "status": "confirmed",
+          "blockHash": "0x120714aba09615940fb70c93e60d4b424662f5888d5889d2b804f2b2e2349d7e",
+          "block": "139",
+          "gasUsed": "88758"
+        },
+        "TelemetryRegistry.commitPacket.0": {
+          "hash": "0x09f462a48e7d452cb6c071dbe07212c15bfbf73e4638e1960ba10ac13109718c",
+          "status": "confirmed",
+          "blockHash": "0xd22a23ff6195993f5bd0238814fcd05fc08c9ad88bee8f98d676df3a93012100",
+          "block": "141",
+          "gasUsed": "156908"
+        },
+        "TelemetryRegistry.commitPacket.1": {
+          "hash": "0x4f10df9f374afbc42204698f502123599a9b3bad63d08095f1880212e843c97f",
+          "status": "confirmed",
+          "blockHash": "0xf59bad3620f444f8bacecc8f2294b5ca6e66d0695d4d1d969a548d4ca99d4c70",
+          "block": "143",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.2": {
+          "hash": "0xc89db2e4dc0442ab3c2f3a72d89569a70c31f650013f6636875980ed5c587772",
+          "status": "confirmed",
+          "blockHash": "0x3a777c54984d1089d212b69fea5786f1268a3c8bd4351fce9ac9c012c84c5a82",
+          "block": "145",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.3": {
+          "hash": "0x5b8907f92f488f67a6a4f1bc7455f91caccf52e53cf84ae5e84af2234c5d4096",
+          "status": "confirmed",
+          "blockHash": "0x5bba2a364895c88e582db9c50c598d133f2b423d99047447c481089b00a8abdd",
+          "block": "147",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.4": {
+          "hash": "0x76d09f2e9f6bb72e5e552937c92d02608300c9b18eb22238087add33b5822f02",
+          "status": "confirmed",
+          "blockHash": "0x423afae7228aed7fb4fbdfacdc9bea355437e26087ffebc2f9c44214a1c58fb2",
+          "block": "149",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.5": {
+          "hash": "0xe169a04e3fcf83720852eb4ec172c9e5aa465eb71379a799d704c22685e1f4c1",
+          "status": "confirmed",
+          "blockHash": "0x700509d56842620849615bf1c23087886720979dc8281e9718c63b96485000d9",
+          "block": "151",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.6": {
+          "hash": "0x15ea726a94bb8a08e25143d9fe2feb53f316db9d0b025d76b742798050f66e95",
+          "status": "confirmed",
+          "blockHash": "0xaaae6b4e634b8476f4118dea7420723b72cec3eb33d8575686647cec8bd9e1bb",
+          "block": "153",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.7": {
+          "hash": "0xd70a14892120e4719fd8d7f770d72e4acc3e1a1d60f9e41332d3052e9fd7f383",
+          "status": "confirmed",
+          "blockHash": "0x26ec00958a147da42a37087ea4d9ab2e655e37aca74e31aab97278201044aa34",
+          "block": "155",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.8": {
+          "hash": "0xcbf857294c01ed27c3029bf88d2dc697b7e4d48c129ddfff7d1a4b22d52ee55b",
+          "status": "confirmed",
+          "blockHash": "0x3d9ccc1bc2797e4896f7e77c4a1b57f95584a28bac20edbf018b69cba9555341",
+          "block": "157",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.9": {
+          "hash": "0x07ad6a41cc20b08608a191f3b8b81220b8046cfded9e17ff1f886ee89f8a6b38",
+          "status": "confirmed",
+          "blockHash": "0x1ba7723dcbe911aabe06fe0422ac542425ef964921b2acbe5b9469ab83dcdd55",
+          "block": "159",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.10": {
+          "hash": "0x059952763459295cfd3884ef4f5a9d12dea6d5f3ca5d662a85613f1784a15977",
+          "status": "confirmed",
+          "blockHash": "0xf3574e450479ea9f12276e38ca18b384a70fb9bbdc5d5c47472488b3353ad953",
+          "block": "161",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.11": {
+          "hash": "0x7f5b56217a718dc66481ae3faea683e67bd6e4cedf692232f7b9c373e1c2dd92",
+          "status": "confirmed",
+          "blockHash": "0xa80309420e11f9afaba9a654008f24155f26b3d9903ae9cbf11377af0a092784",
+          "block": "163",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.12": {
+          "hash": "0xfe2b8fe1545721ded5e3fd288e641da5cbf8868204520410c8fbdc8755283fe7",
+          "status": "confirmed",
+          "blockHash": "0xedfc8216ef420b88afb87e8f2f9a73029d1fcbeeb77eba7de35e0388e2d5e397",
+          "block": "165",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.13": {
+          "hash": "0x0bfa07604e5ba74d1e48eefeded11d7cc3081692f3a8a221015f4886a4140c55",
+          "status": "confirmed",
+          "blockHash": "0xcf10305b86b7561f9d9031edcb3b15a0fa176a0b48db900d523c04a2ae3f4e39",
+          "block": "167",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.14": {
+          "hash": "0x83266c99372228e1955a38229d251fe8990c69326232107d05ba0e32f1c0b2fc",
+          "status": "confirmed",
+          "blockHash": "0xba07a181a57826e4bcbbf480f601ef202ce16cebf3ec1fdfeb29658f9997d38e",
+          "block": "169",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.15": {
+          "hash": "0x74822cfd53278e94146a5894a1b5524560cfb3e94ed00e987809ef34aac6e2a3",
+          "status": "confirmed",
+          "blockHash": "0x945de3e928c33357402ade36052f3eee53cb8ed8e2519e7706eca52ab2b6ce59",
+          "block": "171",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.16": {
+          "hash": "0xe345038628a5885002526a5b75b06734efea74604739df10d72cef609e76d114",
+          "status": "confirmed",
+          "blockHash": "0xd6ebffa681264c36bb4866fa9eefc65599efef12cae6b6b63890c86a63bc2f72",
+          "block": "173",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.17": {
+          "hash": "0x4deec05d9d4b34df82f93ca8f0394ea8943d0bf9d125f64b18d3400b8bda6441",
+          "status": "confirmed",
+          "blockHash": "0x9894249f0c5b4d4636561da54c154b6b6c4248e7c5c6fcacb832862ffe452786",
+          "block": "175",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.18": {
+          "hash": "0x1b61b4979531bf364246f64a1d6bc6ff09f37b073a837e57626a76d45fdd397e",
+          "status": "confirmed",
+          "blockHash": "0xf7118ed0342ef87addeb16727a5db788563a434381bbba0e7125b484dd3e3361",
+          "block": "177",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.19": {
+          "hash": "0x8e7e746c157de5dd4e08e6d4f35967a6fe22423414b67064ae99bde295f8d79e",
+          "status": "confirmed",
+          "blockHash": "0xd642afede6f5b61d038193e43f915bc5735634d54bad61da778ab4a38c8364b0",
+          "block": "179",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.20": {
+          "hash": "0xf624513189afa199917037c26821a9eb9c85a6b245d3587b30567f04f88c9fcc",
+          "status": "confirmed",
+          "blockHash": "0x966690f317e2cf9f512afeaa4157d8b565e682ed4d247fab545f96b2736bc5cd",
+          "block": "181",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.21": {
+          "hash": "0xe8b6500fa5121bdb32ead85062f301a91e17501481d1ec9a4f8e8d9a6c3306af",
+          "status": "confirmed",
+          "blockHash": "0x21787bed025f6b04e50ba3811b053da759c83b941a2ae51269f43c70e55bc66e",
+          "block": "183",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.22": {
+          "hash": "0x42e91caf55ca5088c1918c25f871c326fe84c1893f24f63b6d2846f251c271cf",
+          "status": "confirmed",
+          "blockHash": "0xdd258eb98687af5bdc27fcc0be7ee2c4ac756f0f57e89722fe469e863f901135",
+          "block": "185",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.23": {
+          "hash": "0x06d8bc4fdbde5c63b2192cf009b9833ffdbe964d0f4b262ce1ed940f924fc071",
+          "status": "confirmed",
+          "blockHash": "0x913b4acfdc02dadb886f4235792bc1bd9f6fbd2482816b2ccf77da0826fd5015",
+          "block": "187",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.closeTelemetry": {
+          "hash": "0xb78c6f17e639e42d112093fbbaec48da6d794dae546af53f8b111d5a371df826",
+          "status": "confirmed",
+          "blockHash": "0xf3dbbf122aff2601b634da66ccee2ffe84ec51f2787d2fbe923afe08c855d783",
+          "block": "188",
+          "gasUsed": "119304"
+        },
+        "ShipmentEscrow.markDelivered": {
+          "hash": "0xcf14fb72495012e8753dd54d4d260d054ddfc38af5cbcf9bbc97946deb6a9e55",
+          "status": "confirmed",
+          "blockHash": "0xe9f8d2770b9aa854e979c97ff2967ff734bbc9c403de20b5973f72bbf2aa8d11",
+          "block": "189",
+          "gasUsed": "42374"
+        },
+        "BatchRegistry.proposeCustody.buyer": {
+          "hash": "0x6787af0cba26cb4a7887aea6f15c015c7498123cc78159e2d625b69a57a73d6f",
+          "status": "confirmed",
+          "blockHash": "0x195c567fab43d58320978751e02ea358d47990910cd315f6aa4fcf4b08459b0a",
+          "block": "190",
+          "gasUsed": "111727"
+        },
+        "BatchRegistry.acceptCustody.buyer": {
+          "hash": "0x0e696f020be0514c615a6e7a267b81ddbeecc6944d5365cfc40f7dad045eb586",
+          "status": "confirmed",
+          "blockHash": "0x25e11d8001d4e18f2677ca6703eec0c05d87fcc949e5b238de084cb6e5c06b76",
+          "block": "191",
+          "gasUsed": "79472"
+        },
+        "ShipmentEscrow.proposeSettlement": {
+          "hash": "0x6825d1a947e6b78b1c3d136d33d4b256503051a944056b702e330c38a9dbdef9",
+          "status": "confirmed",
+          "blockHash": "0xc918dd875204292da4b1d56b3701be8f08eb393a9ab44243d22f5b5e2e1dba22",
+          "block": "192",
+          "gasUsed": "96776"
+        },
+        "ShipmentEscrow.timeout.disputed": {
+          "hash": "0xd747d0b3c04f2ad3dd4b7ea9ab28a78d1883ba26782845a2bd23bd27c9d32c9b",
+          "status": "confirmed",
+          "blockHash": "0x7b1f8990c1b511098b49af279f0653f9c96a740124b36f98dac9b262b93f7d41",
+          "block": "194",
+          "gasUsed": "151607"
+        },
+        "ShipmentEscrow.withdraw.buyer": {
+          "hash": "0x898d95bc43b736dff9b2e6024501f7657562aa8ddc9f62c679ab138236a267f7",
+          "status": "confirmed",
+          "blockHash": "0x76754e505e1d92566a6aa3105156c723cf8dbe647c4c3e8437d011785f56e7c5",
+          "block": "195",
+          "gasUsed": "37511"
+        },
+        "ShipmentEscrow.withdraw.carrier": {
+          "hash": "0x65556f8908240068314944cef020eb9d17d64542a3c9d49e7807185cab0e6873",
+          "status": "confirmed",
+          "blockHash": "0xc318666bf9b16f0bdf87f0545f4c75a700585fc0a1a3a472a5b5686b47d50c24",
+          "block": "196",
+          "gasUsed": "36089"
+        }
+      }
+    },
+    "low_coverage": {
+      "status": "confirmed",
+      "mode": "low_coverage",
+      "shipmentId": "4",
+      "state": "Settled",
+      "buyerCredit": "351",
+      "carrierCredit": "650",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "BatchRegistry.registerBatch": {
+          "hash": "0x0788beaa55c7fba793dd840d49ed1359dcf3318385066535d3178a03108d4ce0",
+          "status": "confirmed",
+          "blockHash": "0x663351293219756a755dfd33a137b74a4b6e21792cc41f6263618d6d228dd597",
+          "block": "197",
+          "gasUsed": "99937"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0x615f4aae9e31b3dc70d737a856041124ddcc5e311ecb032f9beea62f66d1ff33",
+          "status": "confirmed",
+          "blockHash": "0x01fb3501590e004708fe8d3e6f987c2c0b25540f0be407fd4d5dc25905b690c4",
+          "block": "198",
+          "gasUsed": "128578"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0xb8e2bbf434fa24e0a7f46d4156531dcf11516eeca3f29575a570ac356fcbf8e5",
+          "status": "confirmed",
+          "blockHash": "0x717213fa69e670f46177cb57d26eacf73ca745ddd304b4c2190cd32a3c35acc6",
+          "block": "199",
+          "gasUsed": "269673"
+        },
+        "BatchRegistry.proposeCustody.carrier": {
+          "hash": "0xe1bddd67e7082258b28c2d42ab222faa7b1c7fa75777d0686ad57e38cbc7a5c7",
+          "status": "confirmed",
+          "blockHash": "0x39b2e585bb0b578be2a0cc3f28eb2d0f35f7a39ca489ac82fe53117bbdf2cc25",
+          "block": "200",
+          "gasUsed": "111570"
+        },
+        "BatchRegistry.acceptCustody.carrier": {
+          "hash": "0xf664fe5915ed51c8aaf1b16eddc8103ca0c1cd8c8825243f55d117e3b074fb28",
+          "status": "confirmed",
+          "blockHash": "0xf1323f60498dd6521792f48a324906c93c0f2bd10f392aaa3cc00a6d4760f7a6",
+          "block": "201",
+          "gasUsed": "79315"
+        },
+        "ShipmentEscrow.startShipment": {
+          "hash": "0x6d610abd36f0b635681a2f9a71b95c7a75dd3b2cf94e487e0f7eae1f37e33208",
+          "status": "confirmed",
+          "blockHash": "0x981d25e234e8396b4a1863be2f17261780746dec428e87fa87773117ecfc24d1",
+          "block": "202",
+          "gasUsed": "88758"
+        },
+        "TelemetryRegistry.commitPacket.0": {
+          "hash": "0xd036b255ce5d87d807efa32da5a858fde8e6f8e05f2c997b125631185cc0278f",
+          "status": "confirmed",
+          "blockHash": "0xd33ba1613db2c57fc0a85ca40db4e836a664c1010bcd91e1b48411b29e2d4bb6",
+          "block": "204",
+          "gasUsed": "156908"
+        },
+        "TelemetryRegistry.commitPacket.1": {
+          "hash": "0x0540e748f3e2dfb1f9674108b954ab732cb5bfc1eee69bea0c012e1337dd5ce3",
+          "status": "confirmed",
+          "blockHash": "0xa51b2c57d96a7b1ef6b24737b4ca12c476ba49b912a12d3c4dd97c807b1f6d9a",
+          "block": "206",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.2": {
+          "hash": "0xd638fae1b2a46713b8312277239290b62fe23e52d6966f4418b44251afbca985",
+          "status": "confirmed",
+          "blockHash": "0x0b60fe90700878c5d6a6195c80c91d06415721bfc2304c00aaa0297431300bbf",
+          "block": "208",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.3": {
+          "hash": "0x9c76f6aad6e960fa6739619deb570d715cfefcc9260d91bef5b5fb67aebd94cd",
+          "status": "confirmed",
+          "blockHash": "0xf913e90223af24e4d48e8ae7bf6dea3c646e8f5332abaefb3530f14295c2212c",
+          "block": "210",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.4": {
+          "hash": "0x3ede51701ac2448d8c39b9f8d02b81b7350322bfc8f54428a153b50cafd72a89",
+          "status": "confirmed",
+          "blockHash": "0x96a41a8ef7e39b53a0c928f7ecd0b913463222fbcc6b9449780298093cecc43b",
+          "block": "212",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.5": {
+          "hash": "0x4d14ce73e470ac90810e48fa764957bea7ef8c53da8eeac7827723b1d261691f",
+          "status": "confirmed",
+          "blockHash": "0x930c14541e87ea2acb9b534b54d1415d770c9b1f375f9d35c698102b39fa449a",
+          "block": "214",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.6": {
+          "hash": "0x2202611b429f95f72d131d84a08f77ff61de8c427278529073c15496d101296f",
+          "status": "confirmed",
+          "blockHash": "0x8861d33d7015d959097b35661ce0e931b26d24793b51223f7f0513c66e7529d2",
+          "block": "216",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.7": {
+          "hash": "0x5a5fea85bf55384bc6ef09fc0f13eb69acd96fd51e91ba1436b68a50e9681328",
+          "status": "confirmed",
+          "blockHash": "0x38670887f11ec00853ba2340ef1d0ee37fe643fa7aacda532ecd50d63c5fdf43",
+          "block": "218",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.8": {
+          "hash": "0xdbce97dcdaf327a0900d328978a3bee048ee16d30e5e38bfe5c055e69cfce53d",
+          "status": "confirmed",
+          "blockHash": "0x2a15c09deb34d98a9d449d88410b2062613f4227a8ab1c2d0ab4ac26ae1e1399",
+          "block": "220",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.9": {
+          "hash": "0x0eecf31ebc3f86b0397c85ee69a5956ed8a0196eeff387ca73df659a67c45efc",
+          "status": "confirmed",
+          "blockHash": "0x87b10200ec67c11668a7a467896eada95324cfe92a55b24030744e8546770ccc",
+          "block": "222",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.10": {
+          "hash": "0xf9bf8b634b71f9105f1ffae978b279c294e926bc6fff2d0b79ea6cbfbcc1be34",
+          "status": "confirmed",
+          "blockHash": "0x6bd204ed1b89a668ad9bdcb8842704a017a94d3205a31351f68db48520e534fb",
+          "block": "224",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.11": {
+          "hash": "0x33b498023202799a2df045b24f4382819043fd3ae4ad285447e6657163d647cf",
+          "status": "confirmed",
+          "blockHash": "0xe55c64d2bba3149923dbb38786055b3602860d2a525aa961684edbe66f9225bd",
+          "block": "226",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.submitForecast": {
+          "hash": "0x143b1ff37875d0469cf381d4e9df0760704db81e4eca85aa93d929d725d69b4b",
+          "status": "confirmed",
+          "blockHash": "0x169d75b6c51788a2c4fcd69db9447f4ad2a60d353b55f97d5dd5f39229a1d1c0",
+          "block": "227",
+          "gasUsed": "138800"
+        },
+        "TelemetryRegistry.commitPacket.12": {
+          "hash": "0x5c24b02724875e0c11c4a14cb8d6fe0e535d262d2ee02295ee0ee4f78ec58669",
+          "status": "confirmed",
+          "blockHash": "0x8a303e00561affa5055d2cc365c5bf40eeb8244d2a9b47bc8cb68faef2fa0eee",
+          "block": "229",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.13": {
+          "hash": "0x61000e5d4423fecb11892b2febd2aa7d9c18c9b295cc28276811c8c72613573f",
+          "status": "confirmed",
+          "blockHash": "0xe84ced164ce01a0e2f4035fe94a36d1072900f94fd8a0468cd2d4093383fac8f",
+          "block": "231",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.14": {
+          "hash": "0x85b65f44de071296dc487d330f1f908cea9331afca18e6ff1a0d5892b3c8c076",
+          "status": "confirmed",
+          "blockHash": "0xd45d8f7d3bfc4b8464cdaf32e7a047441d89fa8574618c1e0017cb31988e0a7f",
+          "block": "233",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.15": {
+          "hash": "0x0653060d624d96cf6a24d79151afb3205b314098af1f2c3b74a8ed81a6318885",
+          "status": "confirmed",
+          "blockHash": "0x2f7a3569755045f8089363009a0d0e3095ebb9929a60b964a3cfbc5b2eecacef",
+          "block": "235",
+          "gasUsed": "122014"
+        },
+        "TelemetryRegistry.commitPacket.16": {
+          "hash": "0xbd0c27baf1f27af965515298e51ad093c7a54a5a4a4028a78e767d39157c643e",
+          "status": "confirmed",
+          "blockHash": "0x9509677c425a0675589623295ad444289838c2aedd3eea33e35b119c3938eeaf",
+          "block": "237",
+          "gasUsed": "122026"
+        },
+        "TelemetryRegistry.commitPacket.17": {
+          "hash": "0x352bf117551be44ba543ee266d29f5a13fdd2493fef3e5a34cac5952462c6762",
+          "status": "confirmed",
+          "blockHash": "0x38fa7d7f9e619267ca4feb1fb0a808ee1c62a9f04976882092a040f3bcda5433",
+          "block": "239",
+          "gasUsed": "122026"
+        },
+        "TelemetryRegistry.commitPacket.18": {
+          "hash": "0x36236a82279455d159776c549bc180e27ba6620fb1c51c41592f83ebc8303005",
+          "status": "confirmed",
+          "blockHash": "0xd6bfd4a44c9fffab7238d259a19396b4224269470cee8fe156d96112d499c896",
+          "block": "241",
+          "gasUsed": "122026"
+        },
+        "TelemetryRegistry.commitPacket.19": {
+          "hash": "0x4f8625f4320fd6ae867b73a05ffa5a7226429afc6b323b978783abf2b2058253",
+          "status": "confirmed",
+          "blockHash": "0x6a5219737332592551494ff117be074b13fd332bef67a6da9072ab2e8c05b8de",
+          "block": "243",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.20": {
+          "hash": "0x789a73a00200df4074fd7e639a06104c63e3f22761cbd5c7f4fc2dc6ee3b1ad5",
+          "status": "confirmed",
+          "blockHash": "0x1584cd4623a99e69739325c49ea6a393d272f042a893f04613f7807194a30f41",
+          "block": "245",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.21": {
+          "hash": "0xe97e226ef98307e66d0ca579f403a500e782b28f9247047aa78da5e271739f3e",
+          "status": "confirmed",
+          "blockHash": "0x4b30fb721a70559e52d5f7d701203605051478c7e708e2f20ffca2a9b8c5172b",
+          "block": "247",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.22": {
+          "hash": "0xf33cc38bdc525ad1c3bd572e92201f173ca34270dee2667c1cd49807bd1e5cc1",
+          "status": "confirmed",
+          "blockHash": "0x62774a553a90b185d67c33a0259eca3d7d299e2f4328c9f27712acb1da56e09d",
+          "block": "249",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.23": {
+          "hash": "0xd41f4e18ea13193b3eef32f92094f8f689f5e22cf295548aadb14ef8f9a8ae66",
+          "status": "confirmed",
+          "blockHash": "0x7434b4b7cffdc2f0fe4166cfd14e59572d5be3669d60779a03feccb0e8120d9c",
+          "block": "251",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.closeTelemetry": {
+          "hash": "0x31eb8eeff26b14fdd13594003bd2dbfa26fe57952058d64e4f1453ff388f704b",
+          "status": "confirmed",
+          "blockHash": "0xac459082c696582e44fe490181768cc6665a5b93ed3482a193d6b656b2feb298",
+          "block": "252",
+          "gasUsed": "102204"
+        },
+        "ShipmentEscrow.markDelivered": {
+          "hash": "0xfc224fb6cf302ffe343004781530e07601b60ab755fd56670e11d3e50b4b5d51",
+          "status": "confirmed",
+          "blockHash": "0x0d190e36faf6bc0c9992c60565100ea619b9a06fb4a8d1c5391dbc0da237f690",
+          "block": "253",
+          "gasUsed": "42374"
+        },
+        "BatchRegistry.proposeCustody.buyer": {
+          "hash": "0x7b86e8dca305e4832412487fe4a7ba8d4206d24fd4355284e067d2b5bb136d4e",
+          "status": "confirmed",
+          "blockHash": "0xe0ff5bbe4b89a67cd0832ee74075dff1087815f8ed95fedb5bc936de1d6ba70e",
+          "block": "254",
+          "gasUsed": "111727"
+        },
+        "BatchRegistry.acceptCustody.buyer": {
+          "hash": "0xa5995f893a4707d5e045f378f7cdd862bdabd642741802ad42be422632a60f94",
+          "status": "confirmed",
+          "blockHash": "0xd649c609fc6faa134c7a1c997060f17920d0af3f2f685c2a05636419aeaacab0",
+          "block": "255",
+          "gasUsed": "79472"
+        },
+        "ShipmentEscrow.proposeSettlement": {
+          "hash": "0x310f4e300d3ad54a11e1d3d6199ff431f00edd13a2c95964b3047a247f3ba72b",
+          "status": "confirmed",
+          "blockHash": "0xc6c750b8f9926f01a1927dbb586320be4dcec9bf559a55d6ec562e52f77c1e61",
+          "block": "256",
+          "gasUsed": "96574"
+        },
+        "ShipmentEscrow.resolveDispute": {
+          "hash": "0xeeb7d8e71dd861e5aeeaea278052c67bcfa566154ab692bb7e6075c0e018c86d",
+          "status": "confirmed",
+          "blockHash": "0x254d49febf9edf4910daa585b92cb8b3fddb3b8ea82e74201eb4cc6e7eaeeb98",
+          "block": "257",
+          "gasUsed": "156524"
+        },
+        "ShipmentEscrow.withdraw.buyer": {
+          "hash": "0xd11ec96227b33bc2b999d4d06085cf0cd4ed4bf19d06182879036b02effd8a2a",
+          "status": "confirmed",
+          "blockHash": "0x28a0e6a4eed05be042e23744868412199b56c23693769c2c79bb62f37354735a",
+          "block": "258",
+          "gasUsed": "37511"
+        },
+        "ShipmentEscrow.withdraw.carrier": {
+          "hash": "0x464c923cf7935d533ee9d12ab4c30e37e39015e05a9d2c89831386df4458f2ab",
+          "status": "confirmed",
+          "blockHash": "0xf15f4d2baa8cebf49879ffee94a15e0c5f6d6d2d55bfccfab7cf181491b45215",
+          "block": "259",
+          "gasUsed": "36089"
+        }
+      }
+    },
+    "forecast_conflict": {
+      "status": "confirmed",
+      "mode": "forecast_conflict",
+      "shipmentId": "5",
+      "state": "Settled",
+      "buyerCredit": "351",
+      "carrierCredit": "650",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "BatchRegistry.registerBatch": {
+          "hash": "0x87f7432589a50af58b7932225be67ace0a84c7d29356583df2ad5f434fdba871",
+          "status": "confirmed",
+          "blockHash": "0x50ac7e3340a010d73cd13946a3e476841f132f81a3c34eea1f8fb201f04c546a",
+          "block": "260",
+          "gasUsed": "99937"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0xda0c0ab974ecb34c1a737adeb8b22d35519c0993d6e7e9c57c599a92cb29346d",
+          "status": "confirmed",
+          "blockHash": "0x2fe80610b99059e366309cc75f4727372e6bb7619027e967e09cef7579e3f2a8",
+          "block": "261",
+          "gasUsed": "128578"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0x348375ad0946cebb47d9bbfffe07de90be627ee823052d3bc6621f59bd083317",
+          "status": "confirmed",
+          "blockHash": "0x08f646a2c758c129b6582cb75cfc14103882a77953b4383681e0a0697efafe2a",
+          "block": "262",
+          "gasUsed": "269673"
+        },
+        "BatchRegistry.proposeCustody.carrier": {
+          "hash": "0xfa21cf650a2caec0285f9fbca19a05d82e09bd47bc2b7cc26dd29474be54b500",
+          "status": "confirmed",
+          "blockHash": "0xc3b25fb9170ce28de9d45f265685c9b28adaff87681fe871556d20e8019dfb7e",
+          "block": "263",
+          "gasUsed": "111570"
+        },
+        "BatchRegistry.acceptCustody.carrier": {
+          "hash": "0x7e3d8d99513e463eba7778ef919e4dd36a8442c9a93efa0c3621dcd1892d1409",
+          "status": "confirmed",
+          "blockHash": "0x1aff736af125e564cbb85e9e44b7f6c0221ac0b18067af538f27afb9929c7295",
+          "block": "264",
+          "gasUsed": "79315"
+        },
+        "ShipmentEscrow.startShipment": {
+          "hash": "0x141f754c55742fcad3181125b05a252ccbcee6b63ff27264b460a17febe279d1",
+          "status": "confirmed",
+          "blockHash": "0xa51a4da06157918aeda4aff2ca29520209dff7453c5bc8a5aff1d293d94c71a7",
+          "block": "265",
+          "gasUsed": "88758"
+        },
+        "TelemetryRegistry.commitPacket.0": {
+          "hash": "0x04f8455e85fdaf9fd9df577b1d067f0f000cb3f2c8c82fa353cbb92908a44f38",
+          "status": "confirmed",
+          "blockHash": "0x80514b9a3e50d21d9027fc730340a793cc0fc8e3cfe2705904aabec080580b28",
+          "block": "267",
+          "gasUsed": "156908"
+        },
+        "TelemetryRegistry.commitPacket.1": {
+          "hash": "0xc99e794f2578a3639d285752711d2040fee14ebec8eaa7a7f19e8c9e21c7d3c8",
+          "status": "confirmed",
+          "blockHash": "0x7681278860ec4101299656c6f5d4ef058ed5a08840aa33cddf8a6e85bb0ff851",
+          "block": "269",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.2": {
+          "hash": "0x9a6f807a93abf10742247f3822139773bbe5bbc617f3ac0cfed87d96f69636f9",
+          "status": "confirmed",
+          "blockHash": "0xe3754b5a708b3055c035beb9abbe69f6128b2a050261427bb368ac3ef6380edb",
+          "block": "271",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.3": {
+          "hash": "0x1447a779a6f0b52afbd2a2565e1b6d7f1f5000c8522366cc4f20ea13a979617a",
+          "status": "confirmed",
+          "blockHash": "0xf18622257d8ff2531255f5e0cbd4df69e99d0a1d0f6216016d279e3e26f39266",
+          "block": "273",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.4": {
+          "hash": "0x7efc2f84ff46a00829d755cf219e9f82e8caec3b2fb47f89dc8c6b202c040a0b",
+          "status": "confirmed",
+          "blockHash": "0xfbc0854782e2419b3f11200f13cbbb9c3ed56758862e5b1cd812a950b2836791",
+          "block": "275",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.5": {
+          "hash": "0x9a143bd7b34264ef4dd56f35443d079d30d52fd35a3699dc80b12f5362e5a3a6",
+          "status": "confirmed",
+          "blockHash": "0xdd2694dc357dfcd2027d67e8832c0a235feebe8f4adcb094d3c6afdfb337e2a5",
+          "block": "277",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.6": {
+          "hash": "0x3ce7f8538844c8b5d5eda72c9d03f10d7f975574f18ce697713569daa2f2b4ad",
+          "status": "confirmed",
+          "blockHash": "0x6feef2bc4a67d51fd71cf75c9957aca338a1ad68997eb744765113b97e3cc73f",
+          "block": "279",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.7": {
+          "hash": "0x2ddc62383c43e27e23f4b3c02141c16d578ccf2cca1859ff62ee92b5e1c552d1",
+          "status": "confirmed",
+          "blockHash": "0x5750678fe84c521f3be726ef585271d1e91a116358f39592bb45de6fa25b5afb",
+          "block": "281",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.8": {
+          "hash": "0x9e9dc2bf3bac56022d3ed3c4fbf66d9108b6511529af7c3aa08d1c6a789ac93f",
+          "status": "confirmed",
+          "blockHash": "0xac1e776340dd5a0639f264bbecc884ee985a9f281e1a96752dc3ac6df4e031cf",
+          "block": "283",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.9": {
+          "hash": "0x2cd02b6db8a88618d72480c81e889bb159d6e24a445c37905666130293acbec5",
+          "status": "confirmed",
+          "blockHash": "0xd1ba10bd2d39aa245519ce6c205b8878d1bfb6511d07456b415e6bf9e720f2bf",
+          "block": "285",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.10": {
+          "hash": "0x4eb077b0222c2c7386550bca54ad857b4552821d9714b9b6060ffc659da29ce4",
+          "status": "confirmed",
+          "blockHash": "0xa2ad837eefca109a2f206d9dc142b240c1618211587114f604d97974f01a0413",
+          "block": "287",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.11": {
+          "hash": "0x53d21b36e547f3cf2621a44ff833f027e4eecbca1e879ef757430386fb7a9395",
+          "status": "confirmed",
+          "blockHash": "0x79b4af8799dd44274a0eddc68150798c0f3946fff24088e66dded099617d07a3",
+          "block": "289",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.submitForecast": {
+          "hash": "0x1b24448fe7e1ce8c707ee17aaec5031dd56a4136f6f3613ae9120223d8a11e80",
+          "status": "confirmed",
+          "blockHash": "0xa4bb1698df4222b9af0d35e8f23fe2afbf97007f7465d0891ec05870e088030b",
+          "block": "290",
+          "gasUsed": "138800"
+        },
+        "TelemetryRegistry.commitPacket.12": {
+          "hash": "0x28ab27f52f2d6423c31ab47a8c913a134c75e3460da35901039a21cabc95eb00",
+          "status": "confirmed",
+          "blockHash": "0x0593e076cfaeae545fd783cd31b793355de186b47da25739051562eb1da96782",
+          "block": "292",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.13": {
+          "hash": "0xe4aeb100dc7c7887dc5551c72a44515c88bd617737575ffb83c6039a4101a0eb",
+          "status": "confirmed",
+          "blockHash": "0x6211c246a0dc99a86e120106eeb0bb63f3d8195b23967dd32fa0909f0cb7a9e5",
+          "block": "294",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.14": {
+          "hash": "0x85f76c84011a1dd520c2fc8e157a6b663427b2a36741745bab27282e93a38177",
+          "status": "confirmed",
+          "blockHash": "0x7801217dadaf6ecfd2fb013188780dacc2dd70f69904d3122ed0cd6ded20b1e6",
+          "block": "296",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.15": {
+          "hash": "0x9ffc77277575b785f2503db3c1b69e58cb66f141f5d7e537443624710b96bb2f",
+          "status": "confirmed",
+          "blockHash": "0x2d9dc865239ef3cd581e506340857cea443113dbfe2d3e08abacbc83cbffe0af",
+          "block": "298",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.16": {
+          "hash": "0x33cbc76d10739b006a96b81b254555a15d2d26586c90d500cf4fa1ccd6e167f4",
+          "status": "confirmed",
+          "blockHash": "0x270c0c28bf41a522b606e7bb6cdfabedf1dc293d53d3bfb926def766d733ff14",
+          "block": "300",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.17": {
+          "hash": "0x699619f99a8941b14dd6ff9af0b7cd8614eb4fac8ba42f5b91ded4c47954272b",
+          "status": "confirmed",
+          "blockHash": "0xce5863fd87815bb5d92f2c83ed5a5b896f36317f36bda9c133c98c7fab26b87a",
+          "block": "302",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.18": {
+          "hash": "0xcbcae69c8c581ebba1c4fcad8b674218d15d164dcb65bcf9d545d260070f8a07",
+          "status": "confirmed",
+          "blockHash": "0xdcfd6bba4306e74646bacb1bbf0cf303daac369d05288896ab11e0795d6fd9c2",
+          "block": "304",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.19": {
+          "hash": "0x387a948797d4faff1608b2b8521c87206443a30cdd4d2478e358a505d5606fe6",
+          "status": "confirmed",
+          "blockHash": "0x5efc87f2ed781d6b66a88199056fdae6426635d7770be8c0d12cfe8bf2168e15",
+          "block": "306",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.20": {
+          "hash": "0x00b9dd00db9b862cc0c1055d0bfe1b6d0f318db61cf417cf342f2df5be2fd9b8",
+          "status": "confirmed",
+          "blockHash": "0xc7676624018757ea433c7161b18c8ec100de8af25611014735a97e948b5d98a6",
+          "block": "308",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.21": {
+          "hash": "0x922c1460397cc8ae4da4da1a8b2ef9dd57f88615f136a079029ad11f40850a77",
+          "status": "confirmed",
+          "blockHash": "0xe56b40107426bfa170956023c63fbe3f36a3b627696f9a2a6cc2d71699e1743a",
+          "block": "310",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.22": {
+          "hash": "0xf362fd004f2627482652df9d5f7c921e0cace15dfd38a41107a828d767d55f6e",
+          "status": "confirmed",
+          "blockHash": "0xfd0c4d2285aa9c18541a623c195e83a1cc0add31f8cc0935679da702285368f8",
+          "block": "312",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.23": {
+          "hash": "0x9046471801e9932a5d2ae7096e4b1648241698f9914df70dd598756dfe61f54e",
+          "status": "confirmed",
+          "blockHash": "0xeb2ffccd67836de055304c727a1f3bafede059ecb9cc7d9b98f5717f5b943381",
+          "block": "314",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.closeTelemetry": {
+          "hash": "0xaeec8784dd22266ac1780b0b19d4bf6d4435cd9b32fd9d447215e7707f15dbe1",
+          "status": "confirmed",
+          "blockHash": "0xfb53f3eeae4afe7f0d90393cd4adba6211503be6b7e258532ffdd75d09c920bc",
+          "block": "315",
+          "gasUsed": "102228"
+        },
+        "ShipmentEscrow.markDelivered": {
+          "hash": "0xc61363125d17491486a8d3361c7546a6d72a56fa4b53871fc445dac19665b6b8",
+          "status": "confirmed",
+          "blockHash": "0x8ede825c73cca72956d20f27209876dca110051c7845296bc48616d6c1e68b93",
+          "block": "316",
+          "gasUsed": "42374"
+        },
+        "BatchRegistry.proposeCustody.buyer": {
+          "hash": "0x9b7ecf8053df5cd574aec11144d1ad9352bbcbeaccede55669d37bda5f5fe686",
+          "status": "confirmed",
+          "blockHash": "0x40f2a87a8b2a9436bf81c0c79cae0a9e28fe1dfef680ea4678a1d72c0a16934d",
+          "block": "317",
+          "gasUsed": "111727"
+        },
+        "BatchRegistry.acceptCustody.buyer": {
+          "hash": "0xb991f135265ae5957b2e086782a39430a9725955dcca542b71c8d4af8736137c",
+          "status": "confirmed",
+          "blockHash": "0x47a1b798fe2a2dd610947c9ebd6a8a589d60e900653c61a0e34f48d570db25d5",
+          "block": "318",
+          "gasUsed": "79472"
+        },
+        "ShipmentEscrow.proposeSettlement": {
+          "hash": "0x7f456d2ad13e89a74f595376e7df5ffafb5dd5a771a3cf16d90cf814c2596ac0",
+          "status": "confirmed",
+          "blockHash": "0x1a60bfe0d12a478447757909eac0f481e3d7257d6098c7366215dbb43aa85b37",
+          "block": "319",
+          "gasUsed": "97119"
+        },
+        "ShipmentEscrow.resolveDispute": {
+          "hash": "0x5ae84d327a7657401ab9f2db4610e3395dfd9f1ed0be95cd85de573782e43d08",
+          "status": "confirmed",
+          "blockHash": "0xda6713b606238610f9a170a06143d8608a66e0299b44f2e6f4066d8771df700e",
+          "block": "320",
+          "gasUsed": "156524"
+        },
+        "ShipmentEscrow.withdraw.buyer": {
+          "hash": "0xbc36fcc8d80d0c8ab871fd9c1f183fd8939458ca2749e8572270344acfc963fb",
+          "status": "confirmed",
+          "blockHash": "0x8665f86cf7e09e980f1d8f72e35369f34734332bdfd5f3e6c9a053ef6cf51bdc",
+          "block": "321",
+          "gasUsed": "37511"
+        },
+        "ShipmentEscrow.withdraw.carrier": {
+          "hash": "0xd7b451bed5f9f0f8b3c85edf2b5c36c23b38e71f4a9e993d750b933406e8792b",
+          "status": "confirmed",
+          "blockHash": "0x97b46c2378af09cb0b58caa2e2219252b55d15f5f38dd6fde91e38b6ccf84290",
+          "block": "322",
+          "gasUsed": "36089"
+        }
+      }
+    },
+    "challenge": {
+      "status": "confirmed",
+      "mode": "challenge",
+      "shipmentId": "6",
+      "state": "Settled",
+      "buyerCredit": "351",
+      "carrierCredit": "650",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "BatchRegistry.registerBatch": {
+          "hash": "0x3524325d5d53c2fb37337abd7894c3e55a13efe648fa830c8e14ef3dbc1cdc16",
+          "status": "confirmed",
+          "blockHash": "0xb83d139e5bae1b579398460e11bff91e3291c609d1ec922af7ce7bb15b6a144c",
+          "block": "323",
+          "gasUsed": "99937"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0x92128d94c67231615866805f009a252c11a2697ab19417fec2caaf7ba65c27d7",
+          "status": "confirmed",
+          "blockHash": "0x5524dd6076726d0cb3a54d6dedc374bceee614abf77405763efcd9c09250a0fb",
+          "block": "324",
+          "gasUsed": "128578"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0x04bf2c9e928d784d27cb1eceed745b5b8714715749d225196d3cd088e902b979",
+          "status": "confirmed",
+          "blockHash": "0xe1932701e118fe94041b0ad9f470c66fa307ac682a1d828d4438fe47af788013",
+          "block": "325",
+          "gasUsed": "269673"
+        },
+        "BatchRegistry.proposeCustody.carrier": {
+          "hash": "0x13590ef226fca1fc9d242b482813357af1bbffb21cab0050d8cd36fbdd3fc201",
+          "status": "confirmed",
+          "blockHash": "0xf3f4953bd363885ee1ff2a55e486da82943bd1824ae5008d13e5ea7216156ba8",
+          "block": "326",
+          "gasUsed": "111570"
+        },
+        "BatchRegistry.acceptCustody.carrier": {
+          "hash": "0x78f50cb25eedd65173d12ff8dc3f9e3d2ccecbe29632e37de5b6068f6f21705b",
+          "status": "confirmed",
+          "blockHash": "0xa42415af981174fa027ab6e90bdab7ccbdbe6c6a8bec9284cb67e3e123652529",
+          "block": "327",
+          "gasUsed": "79315"
+        },
+        "ShipmentEscrow.startShipment": {
+          "hash": "0x27c32b58e185fa21db323d4908fac312081949235853512ec0450f08fc55d49b",
+          "status": "confirmed",
+          "blockHash": "0x852e0b94f6c23df73ed78c395f0a118919ffa04ec85c943b17e7821c670d207a",
+          "block": "328",
+          "gasUsed": "88758"
+        },
+        "TelemetryRegistry.commitPacket.0": {
+          "hash": "0xbbd96c32994f4c3bb8a558083aad98fd60e1c0836b8a8cf6e23cc4d4a9e2128c",
+          "status": "confirmed",
+          "blockHash": "0xd4ee1e255954361ea723d11d1f531eea8caf67c19e83574b55fd316359e0b89c",
+          "block": "330",
+          "gasUsed": "156908"
+        },
+        "TelemetryRegistry.commitPacket.1": {
+          "hash": "0x445d10e5e1bf533d007fe365751a05e65b53b0eee2ca46829c8eb3c6ed021ff0",
+          "status": "confirmed",
+          "blockHash": "0x1ad898e2b992a1abbef3b07342defba00f6038c1a6fcc1a15beb3cac1bdc1bb9",
+          "block": "332",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.2": {
+          "hash": "0xb0c39fd8e4c9d7634a834da2b0fd83080609d8fcd469686d0588900698c4f7ee",
+          "status": "confirmed",
+          "blockHash": "0x703e19395e29df384ba070e6c5aa6896c889e514f08b213ba93eff7037fb67ab",
+          "block": "334",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.3": {
+          "hash": "0x3a65d11153e80b67b3bbb3a95b0ea2a3d4e86e9111a8631f7c9bf078b7d0ccc0",
+          "status": "confirmed",
+          "blockHash": "0x7fc8280a9adb2b9272eff30ce72249c4edb3e952a59ae6a3028f5aebaeb19e90",
+          "block": "336",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.4": {
+          "hash": "0x3b66da38cfca9fde8183b3c985fd584331b5b92f56cf6e68c1a1f97f3e710be7",
+          "status": "confirmed",
+          "blockHash": "0x4bb71392d403f6c48cebd7cea20ad7f12f40fd869695e7a34fc2a3a2b7e4dc60",
+          "block": "338",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.5": {
+          "hash": "0x18dd4b1e6e4a6c1daf097c1a0ae1e1c3d6b3d180b8e143bfc60cb782d2f46f0d",
+          "status": "confirmed",
+          "blockHash": "0x45266f57f639b91defb72a1530aab7a7ccf5861072c149dcb13b3db2a636e021",
+          "block": "340",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.6": {
+          "hash": "0x0c2ad8b9a215c5548fb15f5c5b264978c93607ffc578e73e0309c8c11bd7d4ef",
+          "status": "confirmed",
+          "blockHash": "0x4d7e27e7b13aabead235425f5ebcd627da6e36945fbbe1a24a20c287c679c47a",
+          "block": "342",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.7": {
+          "hash": "0xd3fcbac62ebdb013bc080017c1133f33f7e65a99516f4e23a19a4057123a1aee",
+          "status": "confirmed",
+          "blockHash": "0x4232160b2be0ccb8b75eacca7fc3efcb48c5c36f8fdc5bf532f1dee4b1234206",
+          "block": "344",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.8": {
+          "hash": "0x775c2d058449ddcbd5154c3544e3b6dc66ec87654b8e7e2de671093ddd2d73e8",
+          "status": "confirmed",
+          "blockHash": "0xbf16c49dbf8a5ab795d57c91b5a710eeb9770b6ff8a7235131076d7137908f99",
+          "block": "346",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.9": {
+          "hash": "0x09ab0b5ca0a3d86889a1fb80f16bed3a37c5b3f8c8a1a0c2c91f1f5de777a164",
+          "status": "confirmed",
+          "blockHash": "0xb272ac3a86689721a1ca4517cb7f5f89a165572210e0325c7efa689b3753849a",
+          "block": "348",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.10": {
+          "hash": "0x703a19764bdeb5ab57c7b03d3c66099417981439cbca349c3775555362f31287",
+          "status": "confirmed",
+          "blockHash": "0xa5851b52e92de7bfeca638696d6bbdf2b7a627392e13d1cb0ee455ac6558bcbe",
+          "block": "350",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.11": {
+          "hash": "0xa109b277137e9644ac6ca5b93b56f5afc66c811237745dcbfe8c00b319ad0b84",
+          "status": "confirmed",
+          "blockHash": "0x78f13fa25f0704648217938d0d6123155538eeca3fad3fc6684cbc9f5e2df009",
+          "block": "352",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.submitForecast": {
+          "hash": "0x0752e7fcc6f5db6debf5e9d854118a7eac259e14ec93489b930dd8b4a8f8b9ac",
+          "status": "confirmed",
+          "blockHash": "0xa421dc0b61911cc34e1bfd08c5f36f45edbe6b4a7727e6b88ac66673589ea98a",
+          "block": "353",
+          "gasUsed": "138788"
+        },
+        "TelemetryRegistry.commitPacket.12": {
+          "hash": "0xe91617399008e00224a8dce9790b4d910a654e6b0115fdd807dfa7578808542d",
+          "status": "confirmed",
+          "blockHash": "0x6127a51ce10641ff73c09b1cb64b5cd96405b4a2b8c65d8db897275e21ca8ed1",
+          "block": "355",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.13": {
+          "hash": "0x9cced1587325b24115f666ec31e3986a344223a8358cd7d2aec6e19729b2260b",
+          "status": "confirmed",
+          "blockHash": "0xa8f093d1803a0b3190a93ff69c9264ab9b8a8c933c70cde167ada3a607841737",
+          "block": "357",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.14": {
+          "hash": "0xb64aa116226230eb691a074e5d34091cbb906faa9cc277e44fedcdc9eefa98f3",
+          "status": "confirmed",
+          "blockHash": "0x83f5493abb5a33399369e293faef02b658af0618f3423ee2e68084fe6606f2ac",
+          "block": "359",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.15": {
+          "hash": "0xa3eada0b0f7efbd327cd399b36f954b11ecd2b2394ac0c95807838521533efde",
+          "status": "confirmed",
+          "blockHash": "0x06bf2f915aa8268a69950926d1e42d9ec7b7f519588c649d78d46e4f6b096d96",
+          "block": "361",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.16": {
+          "hash": "0xbaa6fc2a99815d9cd930988d0bfb21d616d819a1556869068e5b75135331f9e0",
+          "status": "confirmed",
+          "blockHash": "0x633d6c2682486e00fc4dbedc2375e3f6452186b72a9a0cb0b346df451205d9dd",
+          "block": "363",
+          "gasUsed": "122038"
+        },
+        "TelemetryRegistry.commitPacket.17": {
+          "hash": "0xd6ac0877ba4143d853513451bd1a1a68838407c021d61a6d2314fe932a697b3e",
+          "status": "confirmed",
+          "blockHash": "0x81dea6c859cedc1fcbfa03049391127fe5a74cb3e6a80fac292923d8cbd88a6e",
+          "block": "365",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.18": {
+          "hash": "0x817a532bbad0fb83c1a9f5f768bf81ce434cf345d5417639990fe40be6da64c5",
+          "status": "confirmed",
+          "blockHash": "0x445dba5c669ebf1f4d4f8e9a901677093f20406f5758340a0dd54ea141111516",
+          "block": "367",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.19": {
+          "hash": "0x0d11b6dea130d6dfe27fb48a347fd142ed3e536160c0c0f6198d9590243f085e",
+          "status": "confirmed",
+          "blockHash": "0xeccd85b32dce5126a0e8b6a05d92c6ed8ec57d3d8bfc477a9fbc78538f56ca0a",
+          "block": "369",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.20": {
+          "hash": "0xe09d8cccee31917a2509b7ec85c171654ea478d2c3b7e84d70f2ca9be231561a",
+          "status": "confirmed",
+          "blockHash": "0x087d810574c8d714d7c6f5a4b4bcfac767bb9109bca7eb354bebb726c3d819a5",
+          "block": "371",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.21": {
+          "hash": "0xcb23886ed61484e3fd457343c1d0fbc80894669532e115447a67987a15abafdd",
+          "status": "confirmed",
+          "blockHash": "0x1ee498be842249e1d6f176e8f20bf42388d11697981269300e8c6d1f2b307505",
+          "block": "373",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.22": {
+          "hash": "0x740abb6e981df806dcb7d31a236ecffa5fc0c222d169ccc42db5f204cccb39a4",
+          "status": "confirmed",
+          "blockHash": "0x1d5d7b209b5ebc348abc8612928788ed3e485a83e56d8a851b8529dfd3eedf58",
+          "block": "375",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.commitPacket.23": {
+          "hash": "0x0d41e21576dda652bea7412282297fa546fe8495c186f5f60dabd23b12ce1000",
+          "status": "confirmed",
+          "blockHash": "0x882c2ed50021e2f555f3fcbbe66ca0177e51f2447d676ec191a74dd622194da7",
+          "block": "377",
+          "gasUsed": "122050"
+        },
+        "TelemetryRegistry.closeTelemetry": {
+          "hash": "0x5e27f50e77255f9954301d76387bb6a5c89d5b4680ad6f5c7fcc5c8b2e753902",
+          "status": "confirmed",
+          "blockHash": "0x510243ca942a46a690a86efb8e72b4494c208a90864ad0e99337cc290222b128",
+          "block": "378",
+          "gasUsed": "102204"
+        },
+        "ShipmentEscrow.markDelivered": {
+          "hash": "0x417bdd98c6730f3b384b9a7128347bde30ad1d6e75b24d389d339820707055e6",
+          "status": "confirmed",
+          "blockHash": "0xd52d00f4eb00adf497a8751018a0623a55353c0e6be5fac53d875eb37d7c1dae",
+          "block": "379",
+          "gasUsed": "42374"
+        },
+        "BatchRegistry.proposeCustody.buyer": {
+          "hash": "0x4637ef8c4b69322381a9d6efc6d147df3771ce050f294eef92def0693e44ebac",
+          "status": "confirmed",
+          "blockHash": "0xe5725028ec3e4db26ccc83d418468aeb25350cd8a3fde14ace2505ee57452709",
+          "block": "380",
+          "gasUsed": "111727"
+        },
+        "BatchRegistry.acceptCustody.buyer": {
+          "hash": "0xa2970b5b9773b3cf6826661d3402b06343bdcaad69693456ecfbdb261014b78c",
+          "status": "confirmed",
+          "blockHash": "0x13017d1fdc34eda7f5f47125628612ea46abf130a0847158c851de42ebd9593d",
+          "block": "381",
+          "gasUsed": "79472"
+        },
+        "ShipmentEscrow.proposeSettlement": {
+          "hash": "0xea52183801a4e981f8650dba0068f5f1ddff2da1d526a86d0ea0bcec7e5b9224",
+          "status": "confirmed",
+          "blockHash": "0xd3ada6e1f7f0a208fcd05b94f29b4190afcec4bb6db6f23c534da4df66960957",
+          "block": "382",
+          "gasUsed": "99485"
+        },
+        "ShipmentEscrow.challenge": {
+          "hash": "0xf895ee6b6e2536f36b0fa73e69a09c4b203e779df8425ae89611dd4b205c1f03",
+          "status": "confirmed",
+          "blockHash": "0x0fa1e470596abd24bd689bf150f0bd7d33123051b3ac97f90dee862d6ed00327",
+          "block": "383",
+          "gasUsed": "39423"
+        },
+        "ShipmentEscrow.resolveDispute": {
+          "hash": "0xc6a33a654c66c965f8d7e534312dbdf3776457610556a1dedb44f9aec507df06",
+          "status": "confirmed",
+          "blockHash": "0x61e594e58a6520e825837979d856b6c842584b6d63da09d46e32dc837e4e6260",
+          "block": "384",
+          "gasUsed": "156524"
+        },
+        "ShipmentEscrow.withdraw.buyer": {
+          "hash": "0xa1c4152dafb7c6a95e32070b7f9d7caaa92be3ce35d360ab431a271dd37a9d55",
+          "status": "confirmed",
+          "blockHash": "0x75210f0e098dec47921b71aedad0096452110fcac6b2af018347ce65720985e8",
+          "block": "385",
+          "gasUsed": "37511"
+        },
+        "ShipmentEscrow.withdraw.carrier": {
+          "hash": "0x96b7a85185667da916f8c93e3b0afb2b324cf3f1659d0143cf031a3afa7218e7",
+          "status": "confirmed",
+          "blockHash": "0x3decb94886eb2bdc3f6fb7546e6fc2ed55a301c88a706558cf41f13eaa6136e4",
+          "block": "386",
+          "gasUsed": "36089"
+        }
+      }
+    },
+    "timeout": {
+      "status": "confirmed",
+      "mode": "timeout",
+      "shipmentId": "7",
+      "state": "Settled",
+      "buyerCredit": "501",
+      "carrierCredit": "500",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "BatchRegistry.registerBatch": {
+          "hash": "0xeeae690528d9a5efb497276b475cffb9e9782e6d75bb26d445e742d2bee7cc9d",
+          "status": "confirmed",
+          "blockHash": "0xf315f6b44045baa2b26a6cdaad44f095696b2b040cfaf598b0ac3e44027a867b",
+          "block": "387",
+          "gasUsed": "99937"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0x0bf951a8699b5af563c737c64386ae7c3a0fdc0a9a19046f547566aaf44abe4f",
+          "status": "confirmed",
+          "blockHash": "0x552f4b77f337d6f35f29d921afabbb8d5444b733b5dd740827b491f2dcaeeb17",
+          "block": "388",
+          "gasUsed": "128578"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0xd846b721f9dbd3573cce48849b528e2674bf2e47e354efe87be2113f7f873957",
+          "status": "confirmed",
+          "blockHash": "0x163046380f53fffeb0a77c4f49800ae6eda6a63642b227a4a2e9a1cb142b0146",
+          "block": "389",
+          "gasUsed": "269673"
+        },
+        "BatchRegistry.proposeCustody.carrier": {
+          "hash": "0x95c23af90f0c304545fb62c40cd86060cd6f024d61356a4b5016feaf400a0684",
+          "status": "confirmed",
+          "blockHash": "0xf08259a1d4f45c3c266b2303cdbc6df272a083925775b3de50cd45a6e994c298",
+          "block": "390",
+          "gasUsed": "111570"
+        },
+        "BatchRegistry.acceptCustody.carrier": {
+          "hash": "0x1fd8d85f003c0d0ab828b09e2333e7eaa730aa1110baa3de568da39887befe0d",
+          "status": "confirmed",
+          "blockHash": "0x166786a3f2d38409fc443451a7db9e11315c3bccaa8f0d56fa4ee5ed424a8959",
+          "block": "391",
+          "gasUsed": "79315"
+        },
+        "ShipmentEscrow.startShipment": {
+          "hash": "0x0133792ea627e025d5ddcd441375d464355e4050e9bd6908591d147ea3adc754",
+          "status": "confirmed",
+          "blockHash": "0x0b9c6927e146a008991e3dafa166a7cd47b119f72232aa602c7557ee4f9f749d",
+          "block": "392",
+          "gasUsed": "88758"
+        },
+        "ShipmentEscrow.timeout.transit": {
+          "hash": "0xe0682c55cdfcefe38f33646d862e95e6156874ad77fdbf52fe2d906e71840939",
+          "status": "confirmed",
+          "blockHash": "0x351e3b39475b317cae23da9890e13fbb78114e43ee653b8998cd175b1b84700b",
+          "block": "394",
+          "gasUsed": "38489"
+        },
+        "ShipmentEscrow.timeout.disputed": {
+          "hash": "0x246b411b842398abe4b3e12170ad7b00ac0bfe7df14aeb462157d3fd0bf2da71",
+          "status": "confirmed",
+          "blockHash": "0x0044b4748ce417c4a044881345750562d9b1c69f6c4ff4739446829321c9a0ad",
+          "block": "396",
+          "gasUsed": "151607"
+        },
+        "ShipmentEscrow.withdraw.buyer": {
+          "hash": "0x6428fb149da2b56101e67a1db59381dc88163471849ccaa03dc428e6f8df90d2",
+          "status": "confirmed",
+          "blockHash": "0x6e7d5513736fad9d351f352dd6638892a45e2759e6dcfcb6e3843c48506888ca",
+          "block": "397",
+          "gasUsed": "37511"
+        },
+        "ShipmentEscrow.withdraw.carrier": {
+          "hash": "0xa90b83f903ffc49e0a738f868506c29a912dea34ed30cc9e58ba533e84fd7d68",
+          "status": "confirmed",
+          "blockHash": "0x0a555d3389ed3ce591b617765f6b71c813c1157382126c0a1b0e773a09897dc5",
+          "block": "398",
+          "gasUsed": "36089"
+        }
+      }
+    },
+    "cancelled": {
+      "status": "confirmed",
+      "mode": "cancelled",
+      "shipmentId": "8",
+      "state": "Cancelled",
+      "buyerCredit": "1001",
+      "carrierCredit": "0",
+      "buyerAvailable": "0",
+      "carrierAvailable": "0",
+      "transactions": {
+        "BatchRegistry.registerBatch": {
+          "hash": "0x9c4f27e60aded7e897f8f5a14230789e1be4fdbab69d13aefe8e6ca1d0a8875e",
+          "status": "confirmed",
+          "blockHash": "0xf3d3ca6618d8d97cd21e259956897f51f995aeeb8bf56c3e8c50bf7283455fc8",
+          "block": "399",
+          "gasUsed": "99937"
+        },
+        "BatchRegistry.authorizeShipment": {
+          "hash": "0x2918176f10363bccc05c77eebb3b492637dcb82ad1eab89928ff68dcb12b6f8f",
+          "status": "confirmed",
+          "blockHash": "0xa30fe79f5634d2a1c8df1370edf8f5579449ad86bda90e756a85f91963a96180",
+          "block": "400",
+          "gasUsed": "128578"
+        },
+        "ShipmentEscrow.createShipment": {
+          "hash": "0xc0097f0dffbd41162467d7d93b71097595aeef548d3f6410e656f6ecf6a775d6",
+          "status": "confirmed",
+          "blockHash": "0xeeb318b3a571b5dfd394c9e039aa1e55e85096d730971c603854b14cfed2065e",
+          "block": "401",
+          "gasUsed": "269673"
+        },
+        "ShipmentEscrow.timeout.funded": {
+          "hash": "0x485e2a91875291389cad219a717e9262d8a95145c54b4c27fd7afa77fb7c9493",
+          "status": "confirmed",
+          "blockHash": "0x55ccabfac16d4469b323a3bb141b821e6603b3f9178913b95b40524f1460d41e",
+          "block": "403",
+          "gasUsed": "123689"
+        },
+        "ShipmentEscrow.withdraw.buyer": {
+          "hash": "0x05b6f4d2d7232f54be26fd88554219b70b2dbdbc9d14e3d9178b222385b9de7e",
+          "status": "confirmed",
+          "blockHash": "0xebeceffae9b6d4500aae83a5cbb42860561363a83271ad102d748befc5dbe02b",
+          "block": "404",
+          "gasUsed": "36089"
+        }
+      }
+    }
+  }
+}

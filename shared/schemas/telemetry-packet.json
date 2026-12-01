@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "telemetry-packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "chainId",
+    "telemetryRegistry",
+    "shipmentId",
+    "packetSeq",
+    "from",
+    "to",
+    "samples"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "coldchain-v1"
+    },
+    "kind": {
+      "const": "telemetry-packet"
+    },
+    "chainId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "telemetryRegistry": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{40}$"
+    },
+    "shipmentId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,77}$"
+    },
+    "packetSeq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23
+    },
+    "from": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "to": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sampleSeq",
+          "timestamp",
+          "temperatureMilliC",
+          "humidityCentiPct",
+          "quality"
+        ],
+        "properties": {
+          "sampleSeq": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 143
+          },
+          "timestamp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "temperatureMilliC": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -5000,
+                "maximum": 30000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "humidityCentiPct": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quality": {
+            "enum": [
+              "valid",
+              "missing",
+              "invalid"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "quality": {
+                  "const": "valid"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "temperatureMilliC": {
+                  "type": "integer"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "temperatureMilliC": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

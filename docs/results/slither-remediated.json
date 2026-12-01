@@ -1,0 +1,14 @@
+[
+  {
+    "check": "reentrancy-no-eth",
+    "impact": "Medium",
+    "description": "Reentrancy in ShipmentEscrow.createShipment(uint256,address,Terms) (contracts/ShipmentEscrow.sol#65-89):\n\tExternal calls:\n\t- _batchRegistry.consumeShipmentAuthorization(batchId,msg.sender,carrier,keccak256(bytes)(abi.encode(terms))) (contracts/ShipmentEscrow.sol#74)\n\tState variables written after the call(s):\n\t- activeShipmentForBatch[batchId] = id (contracts/ShipmentEscrow.sol#86)\n\tShipmentEscrow.activeShipmentForBatch (contracts/ShipmentEscrow.sol#34) can be used in cross function reentrancies:\n\t- ShipmentEscrow._allocate(Shipment,ShipmentState,uint256) (contracts/ShipmentEscrow.sol#241-252)\n\t- ShipmentEscrow.activeShipmentForBatch (contracts/ShipmentEscrow.sol#34)\n\t- ShipmentEscrow.createShipment(uint256,address,Terms) (contracts/ShipmentEscrow.sol#65-89)\n",
+    "classification": "fixed"
+  },
+  {
+    "check": "reentrancy-benign",
+    "impact": "Low",
+    "description": "Reentrancy in ShipmentEscrow.createShipment(uint256,address,Terms) (contracts/ShipmentEscrow.sol#65-89):\n\tExternal calls:\n\t- _batchRegistry.consumeShipmentAuthorization(batchId,msg.sender,carrier,keccak256(bytes)(abi.encode(terms))) (contracts/ShipmentEscrow.sol#74)\n\tState variables written after the call(s):\n\t- id = ++ _lastShipmentId (contracts/ShipmentEscrow.sol#76)\n\t- shipment.batchId = batchId (contracts/ShipmentEscrow.sol#78)\n\t- shipment.buyer = msg.sender (contracts/ShipmentEscrow.sol#79)\n\t- shipment.carrier = carrier (contracts/ShipmentEscrow.sol#80)\n\t- shipment.fee = msg.value (contracts/ShipmentEscrow.sol#81)\n\t- shipment.terms = Terms(0,terms.minTempDeciC,terms.maxTempDeciC,terms.breachLimitSeconds,terms.penaltyBps,terms.riskThresholdBps,terms.minValidBps,terms.sampleStepSeconds,terms.maxGapSeconds,terms.startBy,terms.deadline,terms.modelHash) (contracts/ShipmentEscrow.sol#83-85)\n\t- totalLocked += msg.value (contracts/ShipmentEscrow.sol#87)\n",
+    "classification": "fixed"
+  }
+]

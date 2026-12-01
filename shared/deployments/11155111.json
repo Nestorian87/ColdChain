@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "specVersion": "1.0",
+  "chainId": 11155111,
+  "compiler": "0.8.28+commit.7893614a",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "cancun",
+  "contracts": {
+    "BatchRegistry": {
+      "address": "0xa683B90b02fE6defEb7dD3d483bc927617fcbb36",
+      "deploymentBlock": "12250635",
+      "transactionHash": "0x872f469395750d48727d525e559021bf69df79deb56b41e9d018ebb2327f6f19",
+      "constructorArguments": [
+        "0x7E604A52aA04999B912f5ccFEce1bA6AD1cCe691",
+        "0x1462b5984e5e8a3e784CC27e5CC9e0dDe98106F2"
+      ]
+    },
+    "ShipmentEscrow": {
+      "address": "0x881302183326C2E12Af70B4F431882F8CDDfE36B",
+      "deploymentBlock": "12250636",
+      "transactionHash": "0xd03aaaf2165049095d0c1895ed7409a2f40d6b96ec411a8b50e41a983b16f789",
+      "constructorArguments": [
+        "0x7E604A52aA04999B912f5ccFEce1bA6AD1cCe691",
+        "0xA2Dc69942D397aa392585B9A52a54e94EB42cfd4",
+        "0xa683B90b02fE6defEb7dD3d483bc927617fcbb36"
+      ]
+    },
+    "TelemetryRegistry": {
+      "address": "0x85d9ecA35355F31bdbD9fBc3aF403E49C2F5317F",
+      "deploymentBlock": "12250637",
+      "transactionHash": "0xc9d8e76812a93229cd694018b2a8ff871b03dc1856186eadaca4635eec895e3a",
+      "constructorArguments": [
+        "0x7E604A52aA04999B912f5ccFEce1bA6AD1cCe691",
+        "0x268C7144c98354C4f8f081227CABC3BbecF2F06D",
+        "0x881302183326C2E12Af70B4F431882F8CDDfE36B"
+      ]
+    }
+  },
+  "transactions": {
+    "deploy.BatchRegistry": {
+      "hash": "0x872f469395750d48727d525e559021bf69df79deb56b41e9d018ebb2327f6f19",
+      "status": "confirmed",
+      "blockHash": "0x24b683f74249be7d67d445c3f2a7c4abfd660374d1ce3b90dfa2d7dcac1c7c80",
+      "block": "12250635",
+      "gasUsed": "9632507",
+      "contractAddress": "0xa683B90b02fE6defEb7dD3d483bc927617fcbb36"
+    },
+    "deploy.ShipmentEscrow": {
+      "hash": "0xd03aaaf2165049095d0c1895ed7409a2f40d6b96ec411a8b50e41a983b16f789",
+      "status": "confirmed",
+      "blockHash": "0xc11d55720565922389c3c4b06925cc8cd4d28224314ffc9f0c180673402bc01a",
+      "block": "12250636",
+      "gasUsed": "18536334",
+      "contractAddress": "0x881302183326C2E12Af70B4F431882F8CDDfE36B"
+    },
+    "deploy.TelemetryRegistry": {
+      "hash": "0xc9d8e76812a93229cd694018b2a8ff871b03dc1856186eadaca4635eec895e3a",
+      "status": "confirmed",
+      "blockHash": "0x35286f6fac36f52b8f5249fccda2bd0072219333fabdffefe6144fca55aee399",
+      "block": "12250637",
+      "gasUsed": "14257748",
+      "contractAddress": "0x85d9ecA35355F31bdbD9fBc3aF403E49C2F5317F"
+    },
+    "configure.BatchRegistry.configureEscrow": {
+      "hash": "0x6d9974b384b3f761ef73fcacff810e9016a801bfb20c10cad33025e171765736",
+      "status": "confirmed",
+      "blockHash": "0x014115e3805ef2f1b6a557c86aefd22769fe689308e37f7b8376474c4747e8e9",
+      "block": "12250638",
+      "gasUsed": "133638"
+    },
+    "configure.ShipmentEscrow.configureTelemetry": {
+      "hash": "0x73b671b58a1db4cdba0238aab56d836f439fe150d6bd008f0b6c2800694d1518",
+      "status": "confirmed",
+      "blockHash": "0xdd78277ccf92e9c86ef09b5d12c0a4c1aaa5204d5f88fbdb09917fd556b2dd26",
+      "block": "12250639",
+      "gasUsed": "133659"
+    }
+  },
+  "configured": true
+}

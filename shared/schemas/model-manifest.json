@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "model-manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "modelVersion",
+    "modelHash",
+    "featureSchemaVersion",
+    "featureOrder",
+    "preprocessing",
+    "thresholdBps",
+    "trainingDataHash",
+    "splitHash",
+    "seed",
+    "versions",
+    "metrics",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "coldchain-v1"
+    },
+    "kind": {
+      "const": "model-manifest"
+    },
+    "modelVersion": {
+      "type": "string",
+      "pattern": "^[\\u0000-\\u007f]*$"
+    },
+    "modelHash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "featureSchemaVersion": {
+      "const": "coldchain-v1"
+    },
+    "featureOrder": {
+      "type": "array",
+      "const": [
+        "temp_mean",
+        "temp_max",
+        "temp_std",
+        "humidity_mean",
+        "minutes_above8",
+        "degree_hours_above8",
+        "initial_age_h",
+        "missing_fraction"
+      ]
+    },
+    "preprocessing": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[\\u0000-\\u007f]*$"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "thresholdBps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "trainingDataHash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "splitHash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[\\u0000-\\u007f]*$"
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "string",
+      "pattern": "^[\\u0000-\\u007f]*$"
+    }
+  }
+}

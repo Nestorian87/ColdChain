@@ -1,0 +1,38 @@
+{
+  "name": "coldchain-lr2",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:lr1": "python -m unittest discover -s tests",
+    "coverage": "hardhat coverage && node scripts/coverage-check.js",
+    "security": "node scripts/security.js",
+    "node": "hardhat node",
+    "deploy": "node scripts/cli.js deploy",
+    "seed": "node scripts/cli.js seed",
+    "oracle-stub": "node scripts/cli.js oracle-stub",
+    "scenario": "node scripts/cli.js scenario",
+    "verify-integrity": "node scripts/cli.js verify-integrity",
+    "verify-sepolia": "node scripts/cli.js verify-sepolia",
+    "sepolia:check": "node scripts/cli.js sepolia-check --network sepolia",
+    "pause-system": "node scripts/cli.js pause-system",
+    "gas": "node scripts/gas.js && python scripts/plot-gas.py",
+    "shared": "node scripts/shared.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.1.0",
+    "@nomicfoundation/hardhat-ethers": "3.1.0",
+    "@nomicfoundation/hardhat-network-helpers": "1.1.0",
+    "@nomicfoundation/hardhat-verify": "2.1.1",
+    "@openzeppelin/contracts": "5.4.0",
+    "ajv": "8.18.0",
+    "chai": "4.5.0",
+    "dotenv": "16.6.1",
+    "ethers": "6.15.0",
+    "hardhat": "2.28.0",
+    "solc": "0.8.28",
+    "solidity-coverage": "0.8.16"
+  }
+}

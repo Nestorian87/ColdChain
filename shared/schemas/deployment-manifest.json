@@ -1,0 +1,184 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ColdChain v1 deployment",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "specVersion": {
+      "const": "1.0"
+    },
+    "chainId": {
+      "type": "integer",
+      "enum": [
+        31337,
+        11155111
+      ]
+    },
+    "compiler": {
+      "const": "0.8.28+commit.7893614a"
+    },
+    "optimizer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "const": true
+        },
+        "runs": {
+          "const": 200
+        }
+      },
+      "required": [
+        "enabled",
+        "runs"
+      ]
+    },
+    "evmVersion": {
+      "const": "cancun"
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "BatchRegistry": {
+          "$ref": "#/definitions/contract"
+        },
+        "ShipmentEscrow": {
+          "$ref": "#/definitions/contract"
+        },
+        "TelemetryRegistry": {
+          "$ref": "#/definitions/contract"
+        }
+      },
+      "required": []
+    },
+    "transactions": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/transaction"
+      }
+    },
+    "configured": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "specVersion",
+    "chainId",
+    "compiler",
+    "optimizer",
+    "evmVersion",
+    "contracts",
+    "transactions"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "configured"
+        ],
+        "properties": {
+          "configured": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "contracts": {
+            "type": "object",
+            "properties": {
+              "BatchRegistry": { "$ref": "#/definitions/contract" },
+              "ShipmentEscrow": { "$ref": "#/definitions/contract" },
+              "TelemetryRegistry": { "$ref": "#/definitions/contract" }
+            },
+            "required": [
+              "BatchRegistry",
+              "ShipmentEscrow",
+              "TelemetryRegistry"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "number": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)$"
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "$ref": "#/definitions/address"
+        },
+        "deploymentBlock": {
+          "$ref": "#/definitions/number"
+        },
+        "transactionHash": {
+          "$ref": "#/definitions/hash"
+        },
+        "constructorArguments": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/definitions/address"
+          }
+        }
+      },
+      "required": [
+        "address",
+        "deploymentBlock",
+        "transactionHash",
+        "constructorArguments"
+      ]
+    },
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "$ref": "#/definitions/hash"
+        },
+        "status": {
+          "enum": [
+            "submitted",
+            "confirmed",
+            "reverted"
+          ]
+        },
+        "blockHash": {
+          "$ref": "#/definitions/hash"
+        },
+        "block": {
+          "$ref": "#/definitions/number"
+        },
+        "gasUsed": {
+          "$ref": "#/definitions/number"
+        },
+        "contractAddress": {
+          "$ref": "#/definitions/address"
+        }
+      },
+      "required": [
+        "hash",
+        "status"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Вимірювання газу
+
+| Дія | Вимірів | Мін. | Макс. | Середнє | Метод |
+|---|---:|---:|---:|---:|---|
+| `BatchRegistry.acceptCustody` | 9 | 79315 | 79472 | 79384.78 | receipt |
+| `BatchRegistry.authorizeShipment` | 8 | 128566 | 128578 | 128573.5 | receipt |
+| `BatchRegistry.configureEscrow` | 1 | 51218 | 51218 | 51218 | receipt |
+| `BatchRegistry.consumeShipmentAuthorization` | 1 | 32669 | 32669 | 32669 | gross-call-trace |
+| `BatchRegistry.grantRole` | 2 | 51550 | 51550 | 51550 | receipt |
+| `BatchRegistry.pause` | 1 | 29897 | 29897 | 29897 | receipt |
+| `BatchRegistry.proposeCustody` | 9 | 111570 | 111727 | 111639.78 | receipt |
+| `BatchRegistry.registerBatch` | 8 | 99937 | 117037 | 102074.5 | receipt |
+| `BatchRegistry.renounceRole` | 1 | 24983 | 24983 | 24983 | receipt |
+| `BatchRegistry.revokeRole` | 1 | 29563 | 29563 | 29563 | receipt |
+| `BatchRegistry.revokeShipmentAuthorization` | 1 | 44007 | 44007 | 44007 | receipt |
+| `BatchRegistry.unpause` | 1 | 29899 | 29899 | 29899 | receipt |
+| `deploy.BatchRegistry` | 1 | 1395231 | 1395231 | 1395231 | receipt |
+| `deploy.ShipmentEscrow` | 1 | 2649838 | 2649838 | 2649838 | receipt |
+| `deploy.TelemetryRegistry` | 1 | 2057216 | 2057216 | 2057216 | receipt |
+| `ShipmentEscrow.challenge` | 1 | 39423 | 39423 | 39423 | receipt |
+| `ShipmentEscrow.configureTelemetry` | 1 | 51239 | 51239 | 51239 | receipt |
+| `ShipmentEscrow.createShipment` | 7 | 269673 | 286773 | 272115.86 | receipt |
+| `ShipmentEscrow.finalize` | 2 | 113600 | 153895 | 133747.5 | receipt |
+| `ShipmentEscrow.grantRole` | 2 | 51528 | 51528 | 51528 | receipt |
+| `ShipmentEscrow.markDelivered` | 4 | 42374 | 42374 | 42374 | receipt |
+| `ShipmentEscrow.pause` | 1 | 47085 | 47085 | 47085 | receipt |
+| `ShipmentEscrow.proposeSettlement` | 4 | 97119 | 120031 | 104030 | receipt |
+| `ShipmentEscrow.renounceRole` | 1 | 25072 | 25072 | 25072 | receipt |
+| `ShipmentEscrow.resolveDispute` | 2 | 156524 | 156524 | 156524 | receipt |
+| `ShipmentEscrow.revokeRole` | 1 | 29541 | 29541 | 29541 | receipt |
+| `ShipmentEscrow.startShipment` | 5 | 88758 | 88758 | 88758 | receipt |
+| `ShipmentEscrow.timeout.disputed` | 1 | 151607 | 151607 | 151607 | receipt |
+| `ShipmentEscrow.timeout.funded` | 2 | 123689 | 123689 | 123689 | receipt |
+| `ShipmentEscrow.timeout.transit` | 1 | 38489 | 38489 | 38489 | receipt |
+| `ShipmentEscrow.unpause` | 1 | 25121 | 25121 | 25121 | receipt |
+| `ShipmentEscrow.withdraw` | 10 | 36089 | 37511 | 36657.8 | receipt |
+| `ShipmentEscrow.withdrawTo` | 1 | 38535 | 38535 | 38535 | receipt |
+| `TelemetryRegistry.closeTelemetry` | 4 | 102192 | 102228 | 102210 | receipt |
+| `TelemetryRegistry.commitPacket` | 96 | 122038 | 156908 | 123501.04 | receipt |
+| `TelemetryRegistry.grantRole` | 2 | 51636 | 51636 | 51636 | receipt |
+| `TelemetryRegistry.pause` | 1 | 29919 | 29919 | 29919 | receipt |
+| `TelemetryRegistry.registerModel` | 1 | 71285 | 71285 | 71285 | receipt |
+| `TelemetryRegistry.renounceRole` | 1 | 25180 | 25180 | 25180 | receipt |
+| `TelemetryRegistry.replaceOracle` | 1 | 58289 | 58289 | 58289 | receipt |
+| `TelemetryRegistry.revokeRole` | 1 | 29627 | 29627 | 29627 | receipt |
+| `TelemetryRegistry.submitForecast` | 4 | 138776 | 138800 | 138794 | receipt |
+| `TelemetryRegistry.unpause` | 1 | 29877 | 29877 | 29877 | receipt |

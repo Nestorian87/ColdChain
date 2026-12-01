@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "shipmentId",
+    "reason"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "coldchain-v1"
+    },
+    "kind": {
+      "const": "challenge"
+    },
+    "shipmentId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[\\u0000-\\u007f]+$"
+    }
+  }
+}

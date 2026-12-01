@@ -1,0 +1,77 @@
+{
+  "specVersion": "1.0",
+  "origin": "local-hardhat-snapshot",
+  "chainId": 31337,
+  "shipmentId": "8",
+  "blockNumber": "403",
+  "transactionHash": "0x485e2a91875291389cad219a717e9262d8a95145c54b4c27fd7afa77fb7c9493",
+  "blockHash": "0x55ccabfac16d4469b323a3bb141b821e6603b3f9178913b95b40524f1460d41e",
+  "telemetryRegistry": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "shipmentEscrow": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "batchRegistry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "state": "Cancelled",
+  "shipment": {
+    "batchId": "8",
+    "buyer": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "carrier": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+    "fee": "1001",
+    "state": "6",
+    "terms": {
+      "agreedFee": "1001",
+      "minTempDeciC": "20",
+      "maxTempDeciC": "80",
+      "breachLimitSeconds": "7200",
+      "penaltyBps": "3000",
+      "riskThresholdBps": "4250",
+      "minValidBps": "9000",
+      "sampleStepSeconds": "600",
+      "maxGapSeconds": "1200",
+      "startBy": "1902167302",
+      "deadline": "1902253702",
+      "modelHash": "0xa1b787a5dfbf27ca9004c08a3383c36c45a28235be572debfc06b53dd95cd11e"
+    },
+    "startedAt": "0",
+    "deliveredAt": "0",
+    "challengeUntil": "0",
+    "disputedAt": "0",
+    "buyerCredit": "1001",
+    "carrierCredit": "0"
+  },
+  "batch": {
+    "supplier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "custodian": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "metadataHash": "0xf0dda328bd1ad0618c78a8c3daa2d7c14aac0d817c94ca5c5b58aab502779ac1"
+  },
+  "evidence": {
+    "proofHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "modelHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "featuresHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "scoreBps": "0",
+    "validBps": "0",
+    "breachSeconds": "0",
+    "maxGapSeconds": "0",
+    "observedUntil": "0",
+    "from": "0",
+    "to": "0",
+    "closed": false,
+    "hasForecast": false,
+    "packetsRoot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "activeShipmentForBatch": "0",
+  "credits": {
+    "buyer": "1001",
+    "carrier": "0"
+  },
+  "events": [
+    {
+      "name": "Cancelled",
+      "signature": "Cancelled(uint256,uint256)",
+      "args": {
+        "shipmentId": "8",
+        "buyerRefund": "1001"
+      },
+      "logIndex": 0
+    }
+  ],
+  "expectedError": "InvalidState"
+}

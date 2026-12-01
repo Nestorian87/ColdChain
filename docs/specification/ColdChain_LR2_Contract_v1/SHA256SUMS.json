@@ -1,0 +1,8 @@
+{
+  "README.md": "825381cccf8431572cdc5e93ff880dfc2e59a874b903cbf35d90568d135c8e2e",
+  "SPECIFICATION.md": "cb318dfb79ed68e9894a965b0bb8ae484f0d166c42b5e45439676ec9c6399502",
+  "shared/abi/TelemetryRegistry.json": "994bef1641b4eb21307039f66db120e52bd35ad7e86271a1c0e186d881ddca11",
+  "shared/abi/ShipmentEscrow.json": "41545077b9417bec7cfa4e2f9e6debcc293f1582193c2eef2f85ba52aa340bf8",
+  "shared/abi/BatchRegistry.json": "8debc2fcaa3f769e637c33525c25ea25db83f76ef0eeb553d486b294a5b5874b",
+  "shared/interfaces/ColdChainV1.sol": "c5f248cfd716be049ca6c37652a42ec63f4872915af98f1cfa5307425e88dafe"
+}

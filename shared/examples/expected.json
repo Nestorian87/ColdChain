@@ -1,0 +1,165 @@
+{
+  "domain": {
+    "schemaVersion": "coldchain-v1",
+    "chainId": 31337,
+    "telemetryRegistry": "0x1111111111111111111111111111111111111111",
+    "shipmentId": "1"
+  },
+  "startedAt": 1800000000,
+  "packetRootAfterEach": [
+    "0x63f65dfd9092e8bc96017dd830499c24831036142b20191c0012d3e77233bf4c",
+    "0x0aba55ca6b6622d6e130eb8f2680487114cf113270fd89aa67f9e02d18b7543b",
+    "0x9dd9430a49ef501540441158145452ff3696dd895fe44859aedff137da43712c",
+    "0x7f891d3902867454fb2d2f0575daef5bd98828f892a9c00bacd83c9d16815458",
+    "0xeca9dbbcdf97f33f54d8708241a9fbcdce2302204ba51d23e9e597d58e4caf3f",
+    "0x882d76a0df5025f89ad0c2fbe5882f003c0a5ee7168e70f57356a23d4db31303",
+    "0x524ee02ba3d8639ccbe6c938ce1cb518b13d63fd238a6e91aa22779a7d7d7f59",
+    "0x5acc0a07556f82ffa6d84bf8abf6e417dac050cb36cc8b24950d7c07bc67b986",
+    "0x473a549062b8766c573ff0be4d730a91dc8bbf2b657293fc6502884dd535c4df",
+    "0x991f1aad7faad3648bd17a63a836ac9854782835a49894d0d123cb0f81449892",
+    "0xc1f989992b05f183f9d51f35d7b83ed927498a35b86b27a27ae79f99d323010f",
+    "0x2cb5208edd136af90b9ea5c92ace8ad106750d4185f44064921b72248fc067e7",
+    "0x8be203e00f9a0f1a5c13e3c231c3249639b2807d54cc6ffbf77ecb488d6090b0",
+    "0x4e2ffa7b213d47ea7b0f87b52d73f65558beee73a4cd6f677863c4c287280235",
+    "0x946c31dbc120ef23e1eef6e2af33f662eb4698118e711c6602ad2204f775d614",
+    "0xb7b12ee4edd0e5e288c654b6276901017c8a551947e886b7039c8eb8a513a712",
+    "0xcb930ad083f1d061b59ea2203991d0dce02c139219516a003c43972e32457814",
+    "0x6aa3df57741c5f1ef37b3dcfd3ef67fd389c5edbd4eee6dad8f1b829ec92c8ab",
+    "0xf214d629f091f71aabf3e52aade7d2e55be3a7819d49b1b75abf414fdc4e1ab6",
+    "0xf1ac601fb5349bc59593025a903a745bba3fa6351efbfd9c3d9470e340607a45",
+    "0xc877b6018c132528e66d206193cecf137a9c07c470ddf2e55c4934b76414d571",
+    "0xa3f91900eed8c9e9ffbbdae6aa241cc7777770a39b015ac019d57cc87a93bdd3",
+    "0x52bef68e9cf657d03dd7f7ba226fc6e99065cfa400fd2945333dbb1a98b544d3",
+    "0xe9f5b1e8fe8798813d79cc09b0090657b2816a759f0f72677dacaba20f4e32db"
+  ],
+  "packetsRoot": "0xe9f5b1e8fe8798813d79cc09b0090657b2816a759f0f72677dacaba20f4e32db",
+  "documents": [
+    {
+      "file": "batch-metadata.json",
+      "hash": "0xdeb0a3c7a4c626532354ea076cbf41dcadaa33f294e17c31686a864e9cadb373"
+    },
+    {
+      "file": "forecast-input.json",
+      "hash": "0x778cad2414e16214db8e513d71efc17475243c4d8e472aa133b8003caa3d2839"
+    },
+    {
+      "file": "proof.json",
+      "hash": "0x2027a5b779bcbdc52edd67a1ab8d09e3b138ae65b50c92915858ffb962da5dc4"
+    },
+    {
+      "file": "model-manifest.json",
+      "hash": "0x144f392a07558340dbfe14a646ebce67b97ba4af2b92a2f1fe34f8e5b2b0d2d4"
+    },
+    {
+      "file": "packets/00.json",
+      "hash": "0xc4b855f78302385d8311f51b016cc386b3d5fed0440660ba6dd4b8cf7f4be345"
+    },
+    {
+      "file": "packets/01.json",
+      "hash": "0x32c35a026f549426e7b13cce276088763912e8020ba1b633dcccd144b373efe4"
+    },
+    {
+      "file": "packets/02.json",
+      "hash": "0x62bbe69530efe4b6993a585dddc1848bc5926365cfa3778a4d9bee04288c00de"
+    },
+    {
+      "file": "packets/03.json",
+      "hash": "0x52ae5a9f67ab8c3175f551d7c200afb4bfbfc670493bc76251124a96f1bcc484"
+    },
+    {
+      "file": "packets/04.json",
+      "hash": "0x6a9d9b8aa292cd9622b8f5b0a03c0636511e7a9f3a14ddad57f28e4f0fd8f029"
+    },
+    {
+      "file": "packets/05.json",
+      "hash": "0xab4cdf4fd3f5aaf5c6ee777e6a49a4851a9543d3bb6deed062838de953fbab6f"
+    },
+    {
+      "file": "packets/06.json",
+      "hash": "0x581bef9ebe8f6dd9c2631fd9f0d1d95502769a82e06015fa85bbbbeebfa91adc"
+    },
+    {
+      "file": "packets/07.json",
+      "hash": "0xb09c3d92268849d0a82c2ef01e9577f8af9024c6dcf4623dbd60afbb7b9ee890"
+    },
+    {
+      "file": "packets/08.json",
+      "hash": "0xe2922c05682c5d7d83084319e49685f49b8daefb3b5a26e33b4c93d354533729"
+    },
+    {
+      "file": "packets/09.json",
+      "hash": "0xce2e2a22854ce91e015b0db157a525609fc95b4a63b646b064ed8fbe17f95e0a"
+    },
+    {
+      "file": "packets/10.json",
+      "hash": "0x0a13944b0c63dcfdce1050c546d938da13981b4e7e80407ef41f562bc971cc64"
+    },
+    {
+      "file": "packets/11.json",
+      "hash": "0xe4f2aaca8a41d50d0b9ed6d4cdce2d5058bde2061dbd42132f863b77764ceb3c"
+    },
+    {
+      "file": "packets/12.json",
+      "hash": "0x0f62ee91228ad149cfb942c8f39e06450785258e390fe4427b02dce5e718163b"
+    },
+    {
+      "file": "packets/13.json",
+      "hash": "0x5ff9c6bb719de34f9bdc68c6d18ecada23c7acfcf4ae3dc18b2f020f19ec3291"
+    },
+    {
+      "file": "packets/14.json",
+      "hash": "0x238a961345e10604c837c786c25a25d113a4704129a37096c9feb3a9e796d536"
+    },
+    {
+      "file": "packets/15.json",
+      "hash": "0xf307dcecf56cf5f85cfae7de765bfd6a9648de88adef1effd9d2ff85fe10a1ce"
+    },
+    {
+      "file": "packets/16.json",
+      "hash": "0x095536922fea9314f2e9d28446537b5ebfec03d428a553194534f0bf31ed5789"
+    },
+    {
+      "file": "packets/17.json",
+      "hash": "0x6ed43498986d3825244feb933aeebb6f43997db1c822837c316a80ee172f3785"
+    },
+    {
+      "file": "packets/18.json",
+      "hash": "0xbf3ded86410038434631dad1efe792d0ac9ab22641978bbb0374fb5177190422"
+    },
+    {
+      "file": "packets/19.json",
+      "hash": "0x3e23fc0ff7caa34ef547cf50bd200e5e3c8c0cc30abc205ba9e81223098ccfb4"
+    },
+    {
+      "file": "packets/20.json",
+      "hash": "0x3ed37da9a7b51175fc8ef2b9bc346fed765b3d72d280c31f4cf61609ed11d5b0"
+    },
+    {
+      "file": "packets/21.json",
+      "hash": "0x211a1261668a160b959ce2e589a9ccf55e8c0db1560f2a1d2ae45137ce0d1225"
+    },
+    {
+      "file": "packets/22.json",
+      "hash": "0x5e81c87acb0f52fb1bb14f59c1e57c6a590f561b1554b571aadad90c8123e7ae"
+    },
+    {
+      "file": "packets/23.json",
+      "hash": "0x4c7c7aa5cb8d8dd2361b7129e70497a2fd602c6fd69384f833371b292388f534"
+    },
+    {
+      "file": "stub-v1.json",
+      "hash": "0xa1b787a5dfbf27ca9004c08a3383c36c45a28235be572debfc06b53dd95cd11e"
+    }
+  ],
+  "positive": {
+    "file": "proof.json",
+    "expectedHash": "0x2027a5b779bcbdc52edd67a1ab8d09e3b138ae65b50c92915858ffb962da5dc4",
+    "outcome": "INTEGRITY_OK"
+  },
+  "negative": {
+    "file": "proof-tampered.json",
+    "expectedHash": "0x2027a5b779bcbdc52edd67a1ab8d09e3b138ae65b50c92915858ffb962da5dc4",
+    "actualHash": "0xaf5dd4e2833799eb22d57e9c436c25e437fc446514b6c83d279c667c1c140823",
+    "outcome": "INTEGRITY_MISMATCH"
+  }
+}

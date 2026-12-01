@@ -1,0 +1,280 @@
+Slither 0.11.6
+slither . --compile-force-framework hardhat --hardhat-ignore-compile --fail-none --json -
+
+
+1. incorrect-exp | High | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) has bitwise-xor operator ^ instead of the exponentiation operator **:
+	 - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)
+
+2. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#265)
+
+3. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#261)
+
+4. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#264)
+
+5. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#266)
+
+6. divide-before-multiply | Medium | Medium
+Math.invMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#315-361) performs a multiplication on the result of a division:
+	- quotient = gcd / remainder (node_modules/@openzeppelin/contracts/utils/math/Math.sol#337)
+	- (gcd,remainder) = (remainder,gcd - remainder * quotient) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#339-346)
+
+7. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#262)
+
+8. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)
+
+9. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)
+	- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#263)
+
+10. divide-before-multiply | Medium | Medium
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:
+	- low = low / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#245)
+	- result = low * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#272)
+
+11. unused-return | Medium | Medium
+UnavailableRecipient.create(IShipmentEscrowV1,uint256,address,Terms) (contracts/test/WithdrawalProbe.sol#21-23) ignores return value by escrow.createShipment{value: msg.value}(batchId,carrier,terms) (contracts/test/WithdrawalProbe.sol#22)
+
+12. unused-return | Medium | Medium
+TelemetryRegistry.getPacket(uint256,uint64) (contracts/TelemetryRegistry.sol#192-197) ignores return value by _escrow.getShipment(shipmentId) (contracts/TelemetryRegistry.sol#193)
+
+13. unused-return | Medium | Medium
+TelemetryRegistry.nextPacketSeq(uint256) (contracts/TelemetryRegistry.sol#200-203) ignores return value by _escrow.getShipment(shipmentId) (contracts/TelemetryRegistry.sol#201)
+
+14. reentrancy-events | Low | Medium
+Reentrancy in ShipmentEscrow.createShipment(uint256,address,Terms) (contracts/ShipmentEscrow.sol#77-101):
+	External calls:
+	- _batchRegistry.consumeShipmentAuthorization(batchId,msg.sender,carrier,keccak256(bytes)(abi.encode(terms))) (contracts/ShipmentEscrow.sol#99)
+	Event emitted after the call(s):
+	- ShipmentCreated(shipmentId,batchId,msg.sender,carrier,msg.value) (contracts/ShipmentEscrow.sol#100)
+
+15. timestamp | Low | Medium
+ShipmentEscrow._withinGrace(Shipment) (contracts/ShipmentEscrow.sol#245-247) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > uint256(shipment.terms.deadline) + GRACE (contracts/ShipmentEscrow.sol#246)
+
+16. timestamp | Low | Medium
+ShipmentEscrow.startShipment(uint256) (contracts/ShipmentEscrow.sol#104-112) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > shipment.terms.startBy (contracts/ShipmentEscrow.sol#107)
+
+17. timestamp | Low | Medium
+TelemetryRegistry.submitForecast(uint256,uint16,bytes32,bytes32,uint64) (contracts/TelemetryRegistry.sol#133-155) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < observedUntil (contracts/TelemetryRegistry.sol#146)
+	- block.timestamp >= uint256(shipment.startedAt) + 86400 (contracts/TelemetryRegistry.sol#147)
+
+18. timestamp | Low | Medium
+ShipmentEscrow.markDelivered(uint256) (contracts/ShipmentEscrow.sol#115-123) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < uint256(shipment.startedAt) + TRIP (contracts/ShipmentEscrow.sol#118)
+
+19. timestamp | Low | Medium
+ShipmentEscrow._checkTerms(Terms) (contracts/ShipmentEscrow.sol#236-243) uses timestamp for comparisons
+	Dangerous comparisons:
+	- terms.minTempDeciC >= terms.maxTempDeciC || terms.penaltyBps > BASIS || terms.riskThresholdBps > BASIS || terms.minValidBps == 0 || terms.minValidBps > BASIS || terms.breachLimitSeconds > TRIP || terms.sampleStepSeconds != 600 || terms.maxGapSeconds < 600 || terms.maxGapSeconds > TRIP || terms.maxGapSeconds % 600 != 0 || terms.startBy < block.timestamp || terms.deadline < uint256(terms.startBy) + TRIP || terms.deadline > type()(uint64).max - GRACE || terms.modelHash == bytes32(0) || ! _telemetry.getModel(terms.modelHash).registered (contracts/ShipmentEscrow.sol#237-242)
+
+20. timestamp | Low | Medium
+ShipmentEscrow.resolveDispute(uint256,uint16) (contracts/ShipmentEscrow.sol#168-173) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= uint256(shipment.disputedAt) + ARBITRATION (contracts/ShipmentEscrow.sol#171)
+
+21. timestamp | Low | Medium
+ShipmentEscrow.challenge(uint256,bytes32) (contracts/ShipmentEscrow.sol#146-153) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= shipment.challengeUntil (contracts/ShipmentEscrow.sol#150)
+
+22. timestamp | Low | Medium
+ShipmentEscrow.timeout(uint256) (contracts/ShipmentEscrow.sol#176-196) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= shipment.terms.startBy (contracts/ShipmentEscrow.sol#180)
+	- block.timestamp <= uint256(shipment.terms.deadline) + GRACE (contracts/ShipmentEscrow.sol#184)
+	- block.timestamp < uint256(shipment.disputedAt) + ARBITRATION (contracts/ShipmentEscrow.sol#187)
+	- block.timestamp < uint256(shipment.challengeUntil) + ARBITRATION (contracts/ShipmentEscrow.sol#191)
+
+23. timestamp | Low | Medium
+ShipmentEscrow._finalizeProposal(uint256,Shipment) (contracts/ShipmentEscrow.sol#160-165) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < shipment.challengeUntil (contracts/ShipmentEscrow.sol#161)
+
+24. timestamp | Low | Medium
+TelemetryRegistry.commitPacket(uint256,uint64,bytes32,uint64,uint64,uint16) (contracts/TelemetryRegistry.sol#112-130) uses timestamp for comparisons
+	Dangerous comparisons:
+	- to > block.timestamp (contracts/TelemetryRegistry.sol#123)
+
+25. assembly | Informational | High
+SafeCast.toUint(bool) (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1157-1161) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1158-1160)
+
+26. assembly | Informational | High
+Math.tryModExp(bytes,bytes,bytes) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#449-471) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#461-470)
+
+27. assembly | Informational | High
+Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#227-234)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#240-249)
+
+28. assembly | Informational | High
+Panic.panic(uint256) (node_modules/@openzeppelin/contracts/utils/Panic.sol#50-56) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Panic.sol#51-55)
+
+29. assembly | Informational | High
+Math.mul512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#37-46) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#41-45)
+
+30. assembly | Informational | High
+Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#648-650)
+
+31. assembly | Informational | High
+Math.tryMul(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#73-84) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#76-80)
+
+32. assembly | Informational | High
+Math.tryMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#102-110) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#105-108)
+
+33. assembly | Informational | High
+Math.tryModExp(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#409-433) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#411-432)
+
+34. assembly | Informational | High
+Math.tryDiv(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#89-97) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#92-95)
+
+35. assembly | Informational | High
+Math.add512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#25-30) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#26-29)
+
+36. pragma | Informational | High
+5 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)
+	- Version constraint >=0.8.4 is used by:
+		->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+	- Version constraint >=0.4.16 is used by:
+		->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+	- Version constraint 0.8.28 is used by:
+		-0.8.28 (contracts/BatchRegistry.sol#2)
+		-0.8.28 (contracts/ColdChainAccess.sol#2)
+		-0.8.28 (contracts/ShipmentEscrow.sol#2)
+		-0.8.28 (contracts/TelemetryRegistry.sol#2)
+		-0.8.28 (contracts/interfaces.sol#2)
+		-0.8.28 (contracts/test/WithdrawalProbe.sol#2)
+	- Version constraint ^0.8.28 is used by:
+		-^0.8.28 (shared/interfaces/ColdChainV1.sol#2)
+
+37. cyclomatic-complexity | Informational | High
+TelemetryRegistry.submitForecast(uint256,uint16,bytes32,bytes32,uint64) (contracts/TelemetryRegistry.sol#133-155) has a high cyclomatic complexity (12).
+
+38. solc-version | Informational | High
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)
+
+39. solc-version | Informational | High
+Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables.
+It is used by:
+	- >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+
+40. solc-version | Informational | High
+Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- DirtyBytesArrayToStorage
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching
+	- EmptyByteArrayCopy
+	- DynamicArrayCleanup
+	- ImplicitConstructorCallvalueCheck
+	- TupleAssignmentMultiStackSlotComponents
+	- MemoryArrayCreationOverflow
+	- privateCanBeOverridden
+	- SignedArrayStorageCopy
+	- ABIEncoderV2StorageArrayWithMultiSlotElement
+	- DynamicConstructorArgumentsClippedABIV2
+	- UninitializedFunctionPointerInConstructor_0.4.x
+	- IncorrectEventSignatureInLibraries_0.4.x
+	- ExpExponentCleanup
+	- NestedArrayFunctionCallDecoder
+	- ZeroFunctionSelector.
+It is used by:
+	- >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+
+41. low-level-calls | Informational | High
+Low level call in ShipmentEscrow._withdraw(address) (contracts/ShipmentEscrow.sol#209-217):
+	- (success,None) = recipient.call{value: amount}() (contracts/ShipmentEscrow.sol#214)
+
+42. low-level-calls | Informational | High
+Low level call in ColdChainAccess._references(address,bytes4,address) (contracts/ColdChainAccess.sol#29-32):
+	- (success,result) = target.staticcall(abi.encodeWithSelector(selector)) (contracts/ColdChainAccess.sol#30)
+
+43. naming-convention | Informational | High
+Function ITelemetryRegistryV1.ORACLE_ROLE() (shared/interfaces/ColdChainV1.sol#166) is not in mixedCase
+
+44. naming-convention | Informational | High
+Function IShipmentEscrowV1.ARBITER_ROLE() (shared/interfaces/ColdChainV1.sol#213) is not in mixedCase
+
+45. naming-convention | Informational | High
+Function IColdChainControlV1.DEFAULT_ADMIN_ROLE() (shared/interfaces/ColdChainV1.sol#83) is not in mixedCase
+
+46. naming-convention | Informational | High
+Function IBatchRegistryV1.SUPPLIER_ROLE() (shared/interfaces/ColdChainV1.sol#120) is not in mixedCase
+
+47. too-many-digits | Informational | Medium
+Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses literals with too many digits:
+	- r = r | byte(uint256,uint256)(x >> r,0x0000010102020202030303030303030300000000000000000000000000000000) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#649)
+
+48. unindexed-event-address | Informational | High
+Event IColdChainControlV1.Paused(address) (shared/interfaces/ColdChainV1.sol#77) has address parameters but no indexed parameters
+
+49. unindexed-event-address | Informational | High
+Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
+
+50. unindexed-event-address | Informational | High
+Event IColdChainControlV1.Unpaused(address) (shared/interfaces/ColdChainV1.sol#78) has address parameters but no indexed parameters
+
+51. unindexed-event-address | Informational | High
+Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters

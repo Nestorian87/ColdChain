@@ -1,0 +1,33 @@
+name: ColdChain LR2
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.12.0"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run compile
+      - run: npm test
+      - run: npm run coverage
+      - run: pip install slither-analyzer==0.11.6
+      - run: npm run security
+      - run: npm run shared
+      - run: python scripts/check-examples.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lr2-verification
+          path: |
+            coverage/
+            docs/results/coverage.lcov
+            docs/results/coverage-summary.json
+            docs/results/slither*.json
+            docs/results/slither.txt

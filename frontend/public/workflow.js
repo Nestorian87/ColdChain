@@ -2,21 +2,21 @@ import { api } from "./api.js";
 import { el, feedback } from "./ui/components.js";
 
 const walletSteps = {
-  model: ["Зареєструвати модель", "адміністратор", "admin"],
-  batch: ["Зареєструвати партію", "постачальник", "supplier"],
-  authorize: ["Дозволити перевезення", "постачальник", "supplier"],
-  create: ["Створити рейс і внести депозит", "покупець", "buyer"],
-  offerCarrier: ["Запропонувати передачу партії", "постачальник", "supplier"],
-  acceptCarrier: ["Прийняти партію", "перевізник", "carrier"],
-  start: ["Почати рейс", "перевізник", "carrier"],
-  deliver: ["Підтвердити доставку", "перевізник", "carrier"],
-  offerBuyer: ["Передати партію покупцеві", "перевізник", "carrier"],
-  acceptBuyer: ["Прийняти доставлену партію", "покупець", "buyer"],
-  propose: ["Запропонувати розрахунок", "покупець", "buyer"],
-  finalize: ["Завершити розрахунок", "покупець", "buyer"],
-  resolve: ["Вирішити спір", "арбітр", "arbiter"],
-  withdrawBuyer: ["Вивести нарахування покупця", "покупець", "buyer"],
-  withdrawCarrier: ["Вивести нарахування перевізника", "перевізник", "carrier"],
+  model: ["Зареєструвати модель прогнозування", "Адміністратор", "admin"],
+  batch: ["Зареєструвати партію", "Постачальник", "supplier"],
+  authorize: ["Підтвердити дозвіл на перевезення", "Постачальник", "supplier"],
+  create: ["Створити рейс і внести депозит", "Покупець", "buyer"],
+  offerCarrier: ["Передати партію перевізнику", "Постачальник", "supplier"],
+  acceptCarrier: ["Прийняти партію", "Перевізник", "carrier"],
+  start: ["Почати рейс", "Перевізник", "carrier"],
+  deliver: ["Підтвердити доставку", "Перевізник", "carrier"],
+  offerBuyer: ["Передати партію покупцеві", "Перевізник", "carrier"],
+  acceptBuyer: ["Прийняти доставлену партію", "Покупець", "buyer"],
+  propose: ["Запропонувати розрахунок", "Покупець", "buyer"],
+  finalize: ["Завершити розрахунок", "Покупець", "buyer"],
+  resolve: ["Підтвердити рішення за спором", "Арбітр", "arbiter"],
+  withdrawBuyer: ["Вивести нарахування покупця", "Покупець", "buyer"],
+  withdrawCarrier: ["Вивести нарахування перевізника", "Перевізник", "carrier"],
 };
 const sequence = ["model", "batch", "authorize", "create", "offerCarrier", "acceptCarrier", "start",
   "forecast", "proof", "deliver", "offerBuyer", "acceptBuyer", "propose",
@@ -47,34 +47,48 @@ export async function bindWorkflow(health, onOpen) {
   const action = () => sequence[draft.index];
   const plan = (step) => walletSteps[step === "settlement" ? draft.settlement : step];
   const address = (role) => draft[role] || config[role];
+  const role = el("workflow-role");
+  const signer = el("workflow-signer");
+  const status = el("workflow-status");
+
   function render() {
     form.hidden = Boolean(draft);
     el("workflow-step").hidden = !draft;
+    el("workflow-title").textContent = draft?.shipment ? `Рейс №${draft.shipment}` : "Новий рейс";
+    status.hidden = !draft;
     if (!draft) return;
+
     const step = action();
     const info = plan(step);
-    const label = draft.pending ? "Перевірити підтвердження" : info?.[0] || oracle[step]?.[0];
-    next.hidden = !label;
+    const engine = oracle[step];
+    const stepLabel = info?.[0] || engine?.[0] || (step === "settlement" ? "Розрахунок" : "");
+    next.hidden = !stepLabel && !draft.pending;
     next.disabled = busy;
-    next.textContent = label || "";
+    next.textContent = draft.pending ? "Перевірити статус" : stepLabel;
     el("workflow-reset").disabled = busy;
     el("workflow-open").hidden = !draft.shipment;
-    el("workflow-role").textContent = info
-      ? `Акаунт у MetaMask — ${info[1]} (${address(info[2])}).`
-      : oracle[step] ? `Прогноз і звіт готує оракул. Підтвердь запит акаунтом покупця або перевізника.`
-        : `Рейс №${draft.shipment} завершено.`;
+
+    status.update(draft.pending ? "Очікує підтвердження" : !step ? "Завершено" :
+      draft.shipment ? "У роботі" : "Підготовка", !step ? "good" : "");
+    role.hidden = !info && !engine;
+    el("workflow-role-label").textContent = engine ? "Хто може підписати" : "Відповідальна сторона";
+    el("workflow-role-name").textContent = info?.[1] ?? "Покупець або перевізник";
+    const signerAddress = info ? address(info[2]) : "";
+    signer.hidden = !signerAddress;
+    signer.textContent = signerAddress ? `${signerAddress.slice(0, 6)}…${signerAddress.slice(-4)}` : "";
+    signer.title = signerAddress;
     link.hidden = config.local || !draft.lastTx;
     if (!link.hidden) link.href = `https://sepolia.etherscan.io/tx/${draft.lastTx}`;
   }
   async function account() {
     const provider = window.ethereum;
-    if (!provider) throw new Error("Відкрий сайт у браузері з MetaMask.");
+    if (!provider) throw new Error("Гаманець у браузері недоступний.");
     const [sender] = await provider.request({ method: "eth_requestAccounts" });
     const chainId = await provider.request({ method: "eth_chainId" });
     if (Number(chainId) !== health.chainId) {
-      throw new Error(config.local ? "Вибери локальну мережу Hardhat у MetaMask." : "Вибери Sepolia у MetaMask.");
+      throw new Error(config.local ? "Мережа гаманця не збігається з мережею рейсу (Hardhat)." : "Мережа гаманця не збігається з мережею рейсу (Sepolia).");
     }
-    if (!sender) throw new Error("Підключи акаунт MetaMask.");
+    if (!sender) throw new Error("Гаманець не підключено.");
     return [provider, sender];
   }
   function advance() {
@@ -113,7 +127,7 @@ export async function bindWorkflow(health, onOpen) {
       feedback("workflow-feedback", "Транзакцію підтверджено.");
       return;
     }
-    throw new Error("Транзакція ще очікує підтвердження. Перевір її повторно.");
+    throw new Error("Транзакція ще очікує підтвердження.");
   }
   async function runOracle(step, provider, sender) {
     const [, hour] = oracle[step];
@@ -121,14 +135,14 @@ export async function bindWorkflow(health, onOpen) {
     const available = progress.startedAt + hour * 3600;
     if (!config.local && progress.now < available) throw new Error(`Доступно з ${localTime(available)}.`);
     if (![draft.buyer, draft.carrier].some((item) => item.toLowerCase() === sender.toLowerCase())) {
-      throw new Error("Вибери акаунт покупця або перевізника.");
+      throw new Error("Для цього запиту потрібен підпис покупця або перевізника рейсу.");
     }
     const path = `/workflow/${draft.shipment}`;
     const { message } = await api(`${path}/message/${hour}`);
     const bytes = new TextEncoder().encode(message);
     const data = "0x" + Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
     const signature = await provider.request({ method: "personal_sign", params: [data, sender] });
-    feedback("workflow-feedback", "Оракул обробляє вимірювання…");
+    feedback("workflow-feedback", "Обробка вимірювань…");
     for (let attempt = 0; attempt < 60; attempt++) {
       const outcome = await post(`${path}/oracle`, { hour, signature });
       if (outcome.status === "confirmed" || (step === "forecast" && outcome.status === "skipped_insufficient_data")) {
@@ -138,9 +152,9 @@ export async function bindWorkflow(health, onOpen) {
       }
       if (["waiting_for_packets", "retry_pending", "submitted"].includes(outcome.status)) { await pause(4000); continue; }
       if (outcome.availableAt) throw new Error(`Доступно з ${localTime(outcome.availableAt)}.`);
-      throw new Error("Оракул ще не підтвердив результат. Перевір стан рейсу.");
+      throw new Error("Підготовку результату не підтверджено.");
     }
-    throw new Error("Оракул очікує підтвердження. Натисни кнопку повторно, щоб продовжити.");
+    throw new Error("Обробка триває. Підтвердження ще не надійшло.");
   }
   async function operate(task) {
     if (busy) return;
@@ -148,7 +162,7 @@ export async function bindWorkflow(health, onOpen) {
     next.disabled = true;
     feedback("workflow-feedback");
     try { await task(); }
-    catch (error) { feedback("workflow-feedback", error.code === 4001 ? "Дію скасовано в MetaMask." : error.message, true); }
+    catch (error) { feedback("workflow-feedback", error.code === 4001 ? "Запит на підпис скасовано." : error.message, true); }
     finally { busy = false; render(); }
   }
   form.addEventListener("submit", (event) => {
@@ -168,7 +182,7 @@ export async function bindWorkflow(health, onOpen) {
     const [provider, sender] = await account();
     if (oracle[step]) { await runOracle(step, provider, sender); return; }
     const [,, role] = plan(step);
-    if (sender.toLowerCase() !== address(role).toLowerCase()) throw new Error(`Перемкни MetaMask на акаунт ${plan(step)[1]}.`);
+    if (sender.toLowerCase() !== address(role).toLowerCase()) throw new Error("Підключений гаманець не відповідає учаснику цього етапу.");
     const tx = await post("/workflow/transactions", {
       draft: draft.draft, account: sender, action: step === "settlement" ? draft.settlement : step,
       batch: draft.batch, shipment: draft.shipment,
@@ -180,7 +194,7 @@ export async function bindWorkflow(health, onOpen) {
   }));
   el("workflow-open").addEventListener("click", () => operate(() => onOpen(draft.shipment)));
   el("workflow-reset").addEventListener("click", () => {
-    if (action() && !window.confirm("Почати новий сценарій? Поточні транзакції залишаться в мережі.")) return;
+    if (action() && !window.confirm("Відкрити нову чернетку? Підтверджені дії поточного рейсу буде збережено.")) return;
     draft = null;
     save();
     feedback("workflow-feedback");

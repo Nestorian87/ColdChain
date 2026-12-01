@@ -1,5 +1,6 @@
 export function bindWallet(button, status, expectedChainId) {
   const provider = window.ethereum;
+  const network = { 31337: "Hardhat", 11155111: "Sepolia" }[expectedChainId] ?? "мережа рейсу";
   let accounts = [];
   let chainId;
   function update() {
@@ -11,8 +12,8 @@ export function bindWallet(button, status, expectedChainId) {
     const address = accounts[0];
     button.textContent = `${address.slice(0, 6)}…${address.slice(-4)}`;
     status.textContent = Number(chainId) === expectedChainId
-      ? `Мережа ${expectedChainId} підключена.`
-      : `Виберіть мережу ${expectedChainId} у гаманці. Поточна мережа ${Number(chainId)}.`;
+      ? ""
+      : `Мережі гаманця й системи не збігаються. Мережа системи — ${network}.`;
   }
   if (provider?.on) {
     provider.on("accountsChanged", (next) => { accounts = next; update(); });

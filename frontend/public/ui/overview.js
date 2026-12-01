@@ -35,7 +35,7 @@ function renderForecast(forecast) {
   hidden("forecast-event", !forecast?.transactionHash);
 }
 
-export function renderShipment(shipment, role, busy, replayEnabled) {
+export function renderShipment(shipment, busy, replayEnabled) {
   const hasProof = Boolean(shipment.proofHash);
   el("shipment-state").update({
     value: shipmentStage(shipment.state, hasProof),
@@ -49,7 +49,7 @@ export function renderShipment(shipment, role, busy, replayEnabled) {
   const forecastResolved = ["confirmed", "skipped_insufficient_data", "failed"].includes(shipment.forecast?.status);
   hidden("run-12", forecastResolved || hasProof);
   hidden("run-24", !forecastResolved || hasProof);
-  hidden("carrier-panel", !replayEnabled || role !== "carrier" || hasProof);
+  hidden("carrier-panel", !replayEnabled || hasProof);
   el("run-12").disabled = busy;
   el("run-24").disabled = busy;
   text("carrier-action", forecastResolved ? "Звіт про рейс" : "Вимірювання рейсу");

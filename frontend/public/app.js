@@ -9,7 +9,7 @@ import { bindAudit, showEvent } from "./ui/audit.js";
 import { bindTemperature } from "./ui/temperature.js";
 import { bindShipments } from "./ui/shipments.js";
 
-const state = { role: "buyer", shipment: "1", tab: "overview", snapshot: null, busy: false, replay: false };
+const state = { shipment: "1", tab: "overview", snapshot: null, busy: false, replay: false };
 const endpoint = () => `/shipments/${state.shipment}`;
 const updateAudit = bindAudit(openEvent);
 const updateTemperature = bindTemperature();
@@ -23,7 +23,7 @@ function showTab(tab) {
   });
   for (const name of ["shipments", "overview", "audit", "workflow"]) hidden(name, name !== tab);
   hidden("shipment-picker", tab === "shipments" || tab === "workflow");
-  hidden("shipment-title", tab === "workflow");
+  hidden("shipment-heading", tab === "workflow");
   text("shipment-title", tab === "shipments" ? "Рейси" : `Рейс №${state.shipment}`);
 }
 
@@ -34,7 +34,7 @@ async function load(shipmentId = state.shipment) {
   state.shipment = shipmentId;
   state.snapshot = shipment;
   shipments.update(shipment);
-  renderShipment(shipment, state.role, state.busy, state.replay);
+  renderShipment(shipment, state.busy, state.replay);
   updateAudit(events, changed);
   updateTemperature(shipment);
   showTab(state.tab);
@@ -57,7 +57,7 @@ async function selectShipment(shipmentId) {
   } finally {
     state.busy = false;
     shipments.setBusy(false);
-    if (state.snapshot) renderShipment(state.snapshot, state.role, false, state.replay);
+    if (state.snapshot) renderShipment(state.snapshot, false, state.replay);
     showTab(state.tab);
   }
 }
@@ -76,8 +76,7 @@ async function replay(hour) {
   if (state.busy) return;
   state.busy = true;
   shipments.setBusy(true);
-  el("role").disabled = true;
-  renderShipment(state.snapshot, state.role, state.busy, state.replay);
+  renderShipment(state.snapshot, state.busy, state.replay);
   feedback("notice", "Обробляємо вимірювання…");
   try {
     const result = await api(`${endpoint()}/replay/${hour}`, { method: "POST" });
@@ -90,8 +89,7 @@ async function replay(hour) {
   } finally {
     state.busy = false;
     shipments.setBusy(false);
-    el("role").disabled = false;
-    renderShipment(state.snapshot, state.role, state.busy, state.replay);
+    renderShipment(state.snapshot, state.busy, state.replay);
   }
 }
 
@@ -117,12 +115,12 @@ async function init() {
   const health = await api("/health");
   state.replay = health.mode === "simulated";
   bindWallet(el("wallet"), el("wallet-status"), health.chainId);
+  const role = state.replay ? "carrier" : "buyer";
   const session = await api("/session").catch((error) => {
     if (error.status !== 401) throw error;
-    return setSession(state.role);
+    return null;
   });
-  state.role = session.role;
-  el("role").value = state.role;
+  if (session?.role !== role) await setSession(role);
   const entries = await api("/shipments");
   shipments = bindShipments(entries, selectShipment);
   if (health.workflow) {
@@ -139,21 +137,6 @@ async function init() {
   else showTab("shipments");
 }
 
-el("role").addEventListener("change", async (event) => {
-  const select = event.target;
-  select.disabled = true;
-  try {
-    const session = await setSession(select.value);
-    state.role = session.role;
-    if (state.snapshot) renderShipment(state.snapshot, state.role, state.busy, state.replay);
-    feedback("notice");
-  } catch (error) {
-    select.value = state.role;
-    feedback("notice", error.message, true);
-  } finally {
-    select.disabled = false;
-  }
-});
 document.querySelectorAll("[data-tab]").forEach((button) => {
   button.addEventListener("click", () => showTab(button.dataset.tab));
 });

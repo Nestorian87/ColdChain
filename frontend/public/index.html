@@ -16,9 +16,6 @@
     <div class="app-bar">
       <a class="brand" href="/" aria-label="ColdChain Monitor, головна">ColdChain <span>Monitor</span></a>
       <div class="header-actions">
-        <label class="field inline">Роль
-          <select id="role"><option value="buyer">Покупець</option><option value="carrier">Перевізник</option></select>
-        </label>
         <button class="button secondary" id="wallet" type="button">Підключити гаманець</button>
         <span id="wallet-status" class="wallet-status" role="status"></span>
       </div>
@@ -33,7 +30,7 @@
   <main>
     <div class="content">
       <p id="notice" class="notice" role="status" hidden></p>
-      <header class="heading">
+      <header class="heading" id="shipment-heading">
         <h1 id="shipment-title" tabindex="-1">Рейс</h1>
         <div class="shipment-picker" id="shipment-picker">
           <button class="button secondary" id="shipment-select" type="button" aria-expanded="false" aria-controls="shipment-options" disabled>Змінити рейс</button>
@@ -47,21 +44,29 @@
 
       <section id="workflow" hidden aria-labelledby="workflow-title">
         <div class="workflow-card">
-          <h2 id="workflow-title">Новий рейс</h2>
+          <header class="workflow-header">
+            <h1 id="workflow-title">Новий рейс</h1>
+            <cc-status id="workflow-status" hidden></cc-status>
+          </header>
           <form id="workflow-form">
-            <label class="field">Гаманець покупця <input name="buyer" required pattern="0x[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false"></label>
-            <label class="field">Гаманець перевізника <input name="carrier" required pattern="0x[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false"></label>
-            <label class="field">Вимірювання <select name="scenario"><option value="normal">Стандартні</option><option value="missing">З пропусками</option></select></label>
-            <button class="button primary" type="submit">Почати створення</button>
+            <label class="field">Адреса покупця <input name="buyer" required pattern="0x[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false"></label>
+            <label class="field">Адреса перевізника <input name="carrier" required pattern="0x[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false"></label>
+            <label class="field">Дані вимірювань <select name="scenario"><option value="normal">Стандартні</option><option value="missing">З пропусками</option></select></label>
+            <button class="button primary" type="submit">Підготувати рейс</button>
           </form>
           <div id="workflow-step" hidden>
-            <p id="workflow-role"></p>
+            <div class="workflow-assignment" id="workflow-role" hidden>
+              <span id="workflow-role-label"></span>
+              <div><strong id="workflow-role-name"></strong><span id="workflow-signer" hidden></span></div>
+            </div>
             <div class="actions">
               <button type="button" class="button primary" id="workflow-next"></button>
-              <button type="button" class="button secondary" id="workflow-open" hidden>Відкрити рейс</button>
-              <button type="button" class="button secondary" id="workflow-reset">Новий рейс</button>
+              <button type="button" class="button secondary" id="workflow-open" hidden>Огляд рейсу</button>
             </div>
-            <a id="workflow-tx" target="_blank" rel="noopener noreferrer" hidden>Транзакція в Sepolia Etherscan</a>
+            <div class="workflow-links">
+              <a class="text-button" id="workflow-tx" target="_blank" rel="noopener noreferrer" hidden>Запис в Etherscan</a>
+              <button type="button" class="text-button" id="workflow-reset">Новий рейс</button>
+            </div>
           </div>
           <p id="workflow-feedback" class="result" role="status"></p>
         </div>

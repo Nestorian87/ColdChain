@@ -7,7 +7,7 @@ from pathlib import Path
 from secrets import token_urlsafe
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Request, Response
 from fastapi.responses import JSONResponse
 
 from coldchain.adapters.postgres import PostgresOracleStorage
@@ -19,6 +19,7 @@ from coldchain.api.schemas import (
 )
 from coldchain.api.sessions import COOKIE, TTL_SECONDS, DemoSessions, Role, active_role
 from coldchain.api.views import ShipmentViews
+from coldchain.api.workflow import DraftRequest, HASH, OracleStep, ShipmentWorkflow, WalletStep
 from coldchain.documents.canonical import sha256_hex
 from coldchain.oracle.chain import ChainRejected, ChainUnavailable
 from coldchain.oracle.integrity import verify_proof
@@ -31,6 +32,7 @@ def create_app(
     views: ShipmentViews,
     advance: Callable[[ShipmentRef, int], OperationStatus] | None,
     secret: str,
+    workflow: ShipmentWorkflow | None = None,
 ) -> FastAPI:
     app = FastAPI(title="ColdChain Monitor", version="1.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
     app.state.sessions = DemoSessions(secret)
@@ -53,7 +55,7 @@ def create_app(
 
     @app.get("/api/health")
     def health() -> dict:
-        return {"status": "ready", "mode": "simulated" if advance else "ethereum", "chainId": views.chain_id}
+        return {"status": "ready", "mode": "simulated" if advance else "ethereum", "chainId": views.chain_id, **({"workflow": True} if workflow else {})}
 
     @app.post("/api/session")
     def open_session(payload: SessionRequest, response: Response) -> SessionView:
@@ -137,6 +139,39 @@ def create_app(
         await run_in_threadpool(verify_proof, views.store, shipment, evidence)
         return IntegrityView(status="verified", proofHash=evidence.proof_hash, packets=SHIPMENT_PACKETS)
 
+    if workflow:
+        @app.get("/api/workflow")
+        def workflow_settings(_: Role = Depends(active_role)):
+            return workflow.settings()
+
+        @app.post("/api/workflow/drafts")
+        def workflow_draft(payload: DraftRequest, _: Role = Depends(active_role)):
+            return workflow.new_draft(payload)
+
+        @app.post("/api/workflow/transactions")
+        def workflow_transaction(payload: WalletStep, _: Role = Depends(active_role)):
+            return workflow.transaction(payload)
+
+        @app.get("/api/workflow/receipts/{tx_hash}")
+        def workflow_receipt(tx_hash: str = PathParam(pattern=HASH), _: Role = Depends(active_role)):
+            return workflow.receipt(tx_hash)
+
+        @app.get("/api/workflow/{shipment_id}/progress")
+        def workflow_progress(shipment_id: int, _: Role = Depends(active_role)):
+            return workflow.progress(shipment_id)
+
+        @app.get("/api/workflow/{shipment_id}/message/{hour}")
+        def workflow_message(shipment_id: int, hour: int, _: Role = Depends(active_role)):
+            return {"message": workflow.message(shipment_id, hour)}
+
+        @app.post("/api/workflow/{shipment_id}/oracle")
+        def workflow_oracle(shipment_id: int, payload: OracleStep, _: Role = Depends(active_role)):
+            return workflow.run_oracle(shipment_id, payload)
+
+        @app.post("/api/workflow/{shipment_id}/settlement-clock", status_code=204)
+        def workflow_clock(shipment_id: int, _: Role = Depends(active_role)):
+            workflow.advance_settlement(shipment_id)
+
     return app
 
 
@@ -145,18 +180,20 @@ def build_app() -> FastAPI:
     model_dir = Path(os.environ.get("MODEL_DIR", "artifacts/lr3"))
     store = PostgresOracleStorage(dsn)
     manifest = os.environ.get("COLDCHAIN_DEPLOYMENT_MANIFEST")
+    workflow = None
     if manifest:
         from coldchain.adapters.ethereum import EthereumChain
 
         chain = EthereumChain(os.environ["RPC_URL"], Path(manifest), Path("shared/abi"))
-        views = ShipmentViews(chain.chain_id, chain.registry, chain, store, chain.registered_manifest, model_dir)
+        views = ShipmentViews(chain.chain_id, chain.registry, chain, store, chain.registered_manifest, model_dir, chain.shipment_ids)
+        workflow = ShipmentWorkflow(chain, store, model_dir, Path(manifest))
         advance = None
     else:
         chain = SimulatedChain(dsn, lambda: DEMO_START)
         runner = ReplayScenarios(dsn, store, model_dir, Path("data/raw/telemetry.csv"))
         views = ShipmentViews(31337, REGISTRY, chain, store, chain.registered_manifest, model_dir)
         advance = runner.advance
-    app = create_app(views, advance, os.environ.get("SESSION_SECRET") or token_urlsafe(48))
+    app = create_app(views, advance, os.environ.get("SESSION_SECRET") or token_urlsafe(48), workflow)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):

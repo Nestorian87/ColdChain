@@ -1,0 +1,10 @@
+services:
+  evm:
+    ports:
+      - "127.0.0.1:${COLDCHAIN_RPC_PORT:-8545}:8545"
+  model-init:
+    volumes:
+      - ./artifacts/lr3-wallet:/app/artifacts/lr3
+  api:
+    volumes:
+      - ./artifacts/lr3-wallet:/app/artifacts/lr3:ro

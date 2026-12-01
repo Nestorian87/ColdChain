@@ -9,7 +9,7 @@ from coldchain.forecasting.explanation import explain
 from coldchain.forecasting.release import ModelRelease
 from coldchain.oracle.chain import ChainRejected
 from coldchain.oracle.commands import TelemetryClosure
-from coldchain.oracle.storage import OperationStatus, OracleStorage
+from coldchain.oracle.storage import DocumentUnavailable, OperationStatus, OracleStorage
 from coldchain.shipments.domain import OracleShipment, ShipmentRef
 from coldchain.shipments.queries import ShipmentEvent, ShipmentQueries
 
@@ -19,7 +19,7 @@ SCENARIOS = {1: "№1 · Стандартний", 2: "№2 · Пропуски �
 class ShipmentViews:
     def __init__(
         self, chain_id: int, registry: str, queries: ShipmentQueries, store: OracleStorage,
-        model_manifest: Callable[[ShipmentRef, str], str | None], model_dir: Path,
+        model_manifest: Callable[[ShipmentRef, str], str | None], model_dir: Path, shipment_ids: Callable[[], list[int]] | None = None,
     ):
         self.chain_id = chain_id
         self.registry = registry
@@ -27,9 +27,10 @@ class ShipmentViews:
         self.store = store
         self.model_manifest = model_manifest
         self.model_dir = model_dir
+        self.shipment_ids = shipment_ids
 
     def ref(self, shipment_id: int) -> ShipmentRef:
-        if shipment_id not in SCENARIOS:
+        if shipment_id <= 0 or (not self.shipment_ids and shipment_id not in SCENARIOS):
             raise ChainRejected("UnknownShipment")
         return ShipmentRef(self.chain_id, self.registry, shipment_id)
 
@@ -42,19 +43,19 @@ class ShipmentViews:
             raise
 
     def scenarios(self) -> list[ScenarioView]:
-        return [self._summary(self.ref(shipment_id)) for shipment_id in SCENARIOS]
+        return [self._summary(self.ref(shipment_id)) for shipment_id in (self.shipment_ids() if self.shipment_ids else SCENARIOS)]
 
     def _summary(self, ref: ShipmentRef) -> ScenarioView:
         shipment = self._shipment(ref)
         return ScenarioView(
-            shipmentId=str(ref.shipment_id), name=SCENARIOS[ref.shipment_id],
+            shipmentId=str(ref.shipment_id), name=f"№{ref.shipment_id}" if self.shipment_ids else SCENARIOS[ref.shipment_id],
             state=shipment.state.name.lower() if shipment else "ready",
         )
 
     def detail(self, ref: ShipmentRef) -> ShipmentView:
         shipment = self._shipment(ref)
         summary = ScenarioView(
-            shipmentId=str(ref.shipment_id), name=SCENARIOS[ref.shipment_id],
+            shipmentId=str(ref.shipment_id), name=f"№{ref.shipment_id}" if self.shipment_ids else SCENARIOS[ref.shipment_id],
             state=shipment.state.name.lower() if shipment else "ready",
         )
         events = self.queries.events(ref) if shipment else []
@@ -111,7 +112,10 @@ class ShipmentViews:
 
     def _forecast(self, shipment: OracleShipment, event: ShipmentEvent | None) -> ForecastView:
         manifest_hash = self.model_manifest(shipment.ref, shipment.model_hash)
-        manifest = json.loads(self.store.get_document(manifest_hash)) if manifest_hash else {}
+        try:
+            manifest = json.loads(self.store.get_document(manifest_hash)) if manifest_hash else {}
+        except DocumentUnavailable:
+            manifest = {}
         common = {
             "thresholdBps": shipment.risk_threshold_bps, "modelHash": shipment.model_hash,
             "modelVersion": manifest.get("modelVersion"),
@@ -124,11 +128,13 @@ class ShipmentViews:
                 detail=operation.detail if operation else None,
             )
         payload = event.payload
-        features = json.loads(self.store.get_document(payload["features_hash"]))["features"]
         factors = []
-        if manifest_hash:
-            model = ModelRelease(self.model_dir, shipment.model_hash, manifest_hash)
-            factors = explain(model, features)
+        if manifest.get("modelVersion", "").startswith("lr-"):
+            try:
+                features = json.loads(self.store.get_document(payload["features_hash"]))["features"]
+                factors = explain(ModelRelease(self.model_dir, shipment.model_hash, manifest_hash), features)
+            except DocumentUnavailable:
+                pass
         return ForecastView(
             **common, status=OperationStatus.CONFIRMED, scoreBps=payload["score_bps"],
             observedUntil=payload["observed_until"], featuresHash=payload["features_hash"],

@@ -81,3 +81,9 @@ h2 { font-size: 1.14rem; letter-spacing: -.016em; }
 .temperature-chart:empty { display: none; }
 .temperature-chart canvas { display: block; width: 100%; height: 178px; }
 #temperature-summary { margin-top: 6px; font-size: .875rem; }
+
+.workflow-card { max-width: 42rem; padding: 1rem 0; }
+.workflow-card form { display: grid; gap: .75rem; margin-top: 1rem; }
+.workflow-card .actions { margin-block: .75rem; flex-wrap: wrap; }
+#workflow-create { margin-bottom: .75rem; }
+#workflow-next[hidden], #workflow-reset[hidden] { display: none; }

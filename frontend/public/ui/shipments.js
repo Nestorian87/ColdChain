@@ -82,6 +82,11 @@ export function bindShipments(entries, onSelect) {
   renderList();
 
   return {
+    replace(next) {
+      entries = next;
+      renderList();
+      trigger.disabled = busy || entries.length === 0;
+    },
     update(shipment) {
       selected = shipment.shipmentId;
       const entry = entries.find((item) => item.shipmentId === selected);

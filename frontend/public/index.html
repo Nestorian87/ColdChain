@@ -27,6 +27,7 @@
       <button type="button" data-tab="shipments">Рейси</button>
       <button type="button" data-tab="overview" aria-current="page">Огляд</button>
       <button type="button" data-tab="audit">Історія</button>
+      <button type="button" data-tab="workflow" hidden>Керування рейсом</button>
     </nav>
   </header>
   <main>
@@ -44,7 +45,30 @@
         </div>
       </header>
 
+      <section id="workflow" hidden aria-labelledby="workflow-title">
+        <div class="workflow-card">
+          <h2 id="workflow-title">Новий рейс</h2>
+          <form id="workflow-form">
+            <label class="field">Гаманець покупця <input name="buyer" required pattern="0x[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false"></label>
+            <label class="field">Гаманець перевізника <input name="carrier" required pattern="0x[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false"></label>
+            <label class="field">Вимірювання <select name="scenario"><option value="normal">Стандартні</option><option value="missing">З пропусками</option></select></label>
+            <button class="button primary" type="submit">Почати створення</button>
+          </form>
+          <div id="workflow-step" hidden>
+            <p id="workflow-role"></p>
+            <div class="actions">
+              <button type="button" class="button primary" id="workflow-next"></button>
+              <button type="button" class="button secondary" id="workflow-open" hidden>Відкрити рейс</button>
+              <button type="button" class="button secondary" id="workflow-reset">Новий рейс</button>
+            </div>
+            <a id="workflow-tx" target="_blank" rel="noopener noreferrer" hidden>Транзакція в Sepolia Etherscan</a>
+          </div>
+          <p id="workflow-feedback" class="result" role="status"></p>
+        </div>
+      </section>
+
       <section id="shipments" hidden>
+        <button type="button" id="workflow-create" class="button primary" hidden>Створити рейс</button>
         <label class="field search-field">Пошук рейсу
           <input id="shipments-search" type="search" placeholder="Номер або назва">
         </label>

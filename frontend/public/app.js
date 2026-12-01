@@ -1,5 +1,6 @@
 import { api, setSession } from "./api.js";
 import { bindWallet } from "./wallet.js";
+import { bindWorkflow } from "./workflow.js";
 
 import { el, feedback, hidden, text } from "./ui/components.js";
 import { operationNames } from "./ui/format.js";
@@ -20,8 +21,9 @@ function showTab(tab) {
     if (button.dataset.tab === tab) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
-  for (const name of ["shipments", "overview", "audit"]) hidden(name, name !== tab);
-  hidden("shipment-picker", tab === "shipments");
+  for (const name of ["shipments", "overview", "audit", "workflow"]) hidden(name, name !== tab);
+  hidden("shipment-picker", tab === "shipments" || tab === "workflow");
+  hidden("shipment-title", tab === "workflow");
   text("shipment-title", tab === "shipments" ? "Рейси" : `Рейс №${state.shipment}`);
 }
 
@@ -123,6 +125,16 @@ async function init() {
   el("role").value = state.role;
   const entries = await api("/shipments");
   shipments = bindShipments(entries, selectShipment);
+  if (health.workflow) {
+    await bindWorkflow(health, async (id) => {
+      shipments.replace(await api("/shipments"));
+      showTab("overview");
+      await selectShipment(id);
+    });
+    document.querySelector('[data-tab="workflow"]').hidden = false;
+    el("workflow-create").hidden = false;
+    el("workflow-create").addEventListener("click", () => showTab("workflow"));
+  }
   if (entries.length) await load(entries[0].shipmentId);
   else showTab("shipments");
 }

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from threading import Lock
 
 from requests import RequestException
 from web3 import Web3
@@ -40,7 +41,13 @@ class EthereumChain:
         if self.web3.eth.chain_id != self.chain_id:
             raise ValueError("RPC chain ID differs from the deployment manifest")
         self.signer = self.web3.eth.account.from_key(private_key) if private_key else None
+        self.unlocked_sender = None
+        self.log_span = 2000 if self.chain_id == 31337 else 10
         self.start_blocks = {}
+        self.shipment_blocks: dict[int, int] = {}
+        self.log_cache = {}
+        self.log_lock = Lock()
+        self.block_times = {}
         self.errors = {}
         contracts = {}
         for name in ("BatchRegistry", "ShipmentEscrow", "TelemetryRegistry"):
@@ -116,43 +123,71 @@ class EthereumChain:
             name, operation, payload, self.web3.to_hex(log.transactionHash), log.blockNumber, timestamp, False,
         )
 
-    def _logs(self, ref: ShipmentRef, contract, deployment: str, name: str, **filters):
-        event = getattr(contract.events, name)
-        latest = self._rpc(lambda: self.web3.eth.block_number)
-        for first in range(self.start_blocks[deployment], latest + 1, 2000):
-            yield from self._rpc(
-                event.get_logs, from_block=first, to_block=min(first + 1999, latest),
-                argument_filters={"shipmentId": ref.shipment_id, **filters},
-            )
+    def _cached_logs(self, key, from_block, **filters):
+        with self.log_lock:
+            latest = self._rpc(lambda: self.web3.eth.block_number)
+            previous_tip, stable = self.log_cache.get(key, (from_block - 1, []))
+            if previous_tip > latest:
+                previous_tip, stable = from_block - 1, []
+            logs = []
+            for first in range(previous_tip + 1, latest + 1, self.log_span):
+                logs.extend(self._rpc(
+                    self.web3.eth.get_logs,
+                    {**filters, "fromBlock": first, "toBlock": min(first + self.log_span - 1, latest)},
+                ))
+            # Read the latest public blocks again on each request in case of reorganization.
+            stable_tip = max(previous_tip, latest if self.chain_id == 31337 else latest - 6)
+            self.log_cache[key] = (stable_tip, stable + [log for log in logs if log.blockNumber <= stable_tip])
+            return stable + logs
+
+    def shipment_ids(self) -> list[int]:
+        event = self.escrow.events.ShipmentCreated
+        logs = self._cached_logs(
+            "shipments", self.start_blocks["ShipmentEscrow"], address=self.escrow.address, topics=[event.topic],
+        )
+        ids = []
+        for raw in logs:
+            log = event.process_log(raw)
+            self.shipment_blocks[log.args.shipmentId] = log.blockNumber
+            ids.append(log.args.shipmentId)
+        return ids
+
+    def _shipment_logs(self, ref: ShipmentRef):
+        events = {
+            event.topic: (name, event)
+            for contract, names in ((self.telemetry, OPERATIONS), (self.escrow, SHIPMENT_EVENTS))
+            for name in names
+            for event in [getattr(contract.events, name)]
+        }
+        start = self.shipment_blocks.get(ref.shipment_id, self.start_blocks["ShipmentEscrow"])
+        address = [self.telemetry.address, self.escrow.address]
+        shipment_topic = self.web3.to_hex(ref.shipment_id.to_bytes(32, "big"))
+        for raw in self._cached_logs(ref, start, address=address, topics=[list(events), shipment_topic]):
+            name, event = events[self.web3.to_hex(raw.topics[0])]
+            yield name, event.process_log(raw)
 
     def events(self, ref: ShipmentRef) -> list[ShipmentEvent]:
         self._domain(ref)
         records = []
-        timestamps = {}
-        for contract, deployment, names in (
-            (self.telemetry, "TelemetryRegistry", OPERATIONS), (self.escrow, "ShipmentEscrow", SHIPMENT_EVENTS),
-        ):
-            for name in names:
-                for log in self._logs(ref, contract, deployment, name):
-                    if log.blockNumber not in timestamps:
-                        timestamps[log.blockNumber] = self._rpc(self.web3.eth.get_block, log.blockNumber).timestamp
-                    records.append((log.blockNumber, log.logIndex, self._event(log, name, timestamps[log.blockNumber])))
-        return [event for _, _, event in sorted(records)]
+        for name, log in self._shipment_logs(ref):
+            if log.blockHash not in self.block_times:
+                self.block_times[log.blockHash] = self._rpc(self.web3.eth.get_block, log.blockHash).timestamp
+            records.append(self._event(log, name, self.block_times[log.blockHash]))
+        return records
 
     def confirmed_operation(self, ref: ShipmentRef, key: str) -> ConfirmedOperation | None:
         self._domain(ref)
         prefix, _, sequence = key.partition(":")
-        filters = {"seq": int(sequence)} if prefix == "packet-v1" else {}
-        for name, (operation, _, command) in OPERATIONS.items():
-            if operation != prefix:
+        for name, log in self._shipment_logs(ref):
+            if name not in OPERATIONS or OPERATIONS[name][0] != prefix:
                 continue
-            log = next(self._logs(ref, self.telemetry, "TelemetryRegistry", name, **filters), None)
-            if log is not None:
-                event = self._event(log, name, 0)
-                return ConfirmedOperation(
-                    command(**event.payload), Receipt(event.transaction_hash, ReceiptState.CONFIRMED, event.block_number),
-                )
-            break
+            if prefix == "packet-v1" and int(sequence) != log.args.seq:
+                continue
+            command = OPERATIONS[name][2]
+            event = self._event(log, name, 0)
+            return ConfirmedOperation(
+                command(**event.payload), Receipt(event.transaction_hash, ReceiptState.CONFIRMED, event.block_number),
+            )
         return None
 
     def submit(self, ref: ShipmentRef, command: OracleCommand) -> Receipt:
@@ -177,6 +212,8 @@ class EthereumChain:
                 self._rpc(self.web3.eth.send_raw_transaction, signed.raw_transaction)
             except ChainUnavailable as error:
                 raise ChainUnavailable("Broadcast result unknown", tx_hash) from error
+        elif self.chain_id == 31337 and self.unlocked_sender:
+            tx_hash = self.web3.to_hex(self._rpc(call.transact, {"from": self.unlocked_sender}))
         else:
             raise ChainRejected("OracleSignerRequired")
         try:

@@ -1,0 +1,12 @@
+services:
+  model-init:
+    volumes:
+      - ./artifacts/lr3-sepolia:/app/artifacts/lr3
+  api:
+    environment:
+      RPC_URL: ${SEPOLIA_RPC_URL:?Set SEPOLIA_RPC_URL in .env}
+      ORACLE_PRIVATE_KEY: ${ORACLE_PRIVATE_KEY:?Set ORACLE_PRIVATE_KEY in .env}
+      COLDCHAIN_DEPLOYMENT_MANIFEST: /deployment/11155111.json
+    volumes:
+      - ./artifacts/lr3-sepolia:/app/artifacts/lr3:ro
+      - ./shared/deployments/11155111.json:/deployment/11155111.json:ro

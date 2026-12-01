@@ -69,8 +69,9 @@ class OracleWorker:
             if status != OperationStatus.CONFIRMED:
                 return status
             if packet.seq == FORECAST_PACKETS - 1:
-                forecast_status = self._forecast(shipment, packets[:FORECAST_PACKETS])
-                if forecast_status not in TERMINAL:
+                forecast_status = self._forecast(shipment, packets[:FORECAST_PACKETS], now)
+                # Once the forecast window has closed, the remaining evidence can be committed independently.
+                if count < SHIPMENT_PACKETS and forecast_status not in TERMINAL:
                     return forecast_status
         if count < FORECAST_PACKETS:
             return self._note(ref, "forecast-v1", forecast_status)
@@ -84,7 +85,7 @@ class OracleWorker:
             proof["validBps"], proof["maxGapSeconds"], proof["from"], proof["to"],
         ))
 
-    def _forecast(self, shipment: OracleShipment, packets: Sequence[Packet]) -> OperationStatus:
+    def _forecast(self, shipment: OracleShipment, packets: Sequence[Packet], now: int) -> OperationStatus:
         ref = shipment.ref
         key = "forecast-v1"
         existing = self.storage.operation(ref, key)
@@ -104,6 +105,10 @@ class OracleWorker:
                 if not isinstance(command, ForecastSubmission) or command.model_hash != shipment.model_hash:
                     raise ChainRejected("CommittedPayloadMismatch")
                 return self.delivery.record_receipt(ref, key, existing or JournalEntry(OperationStatus.READY), confirmed.receipt)
+            if now >= shipment.started_at + SHIPMENT_PACKETS * PACKET_SECONDS and (
+                existing is None or existing.transaction_hash is None
+            ):
+                return self._note(ref, key, OperationStatus.FAILED, "ForecastWindowClosed")
             manifest_hash = self.chain.registered_manifest(ref, shipment.model_hash)
             if manifest_hash is None:
                 raise ChainRejected("ModelNotRegistered")
@@ -119,9 +124,9 @@ class OracleWorker:
             command = ForecastSubmission(
                 score, shipment.model_hash, self.storage.put_document(features), packets[-1].end
             )
-        except ChainUnavailable as error:
+        except (ChainUnavailable, DocumentUnavailable, FileNotFoundError) as error:
             return self._note(ref, key, OperationStatus.RETRY_PENDING, str(error))
-        except (OSError, ChainRejected, IntegrityError, DocumentUnavailable, KeyError, TypeError, ValueError) as error:
+        except (OSError, ChainRejected, IntegrityError, KeyError, TypeError, ValueError) as error:
             if existing is not None and existing.status == OperationStatus.CONFIRMED:
                 raise
             return self._note(ref, key, OperationStatus.FAILED, str(error))

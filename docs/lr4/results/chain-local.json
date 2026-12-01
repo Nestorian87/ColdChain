@@ -1,0 +1,908 @@
+{
+  "chainId": 31337,
+  "action": "registerBatch",
+  "latency": [
+    {
+      "repeat": 1,
+      "latencyMs": 77.9855,
+      "transactionHash": "0x9ca5162e2f15b90f411f8d2ed0899b7e52fb23f60081f7cd5477380fd8503133",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "repeat": 2,
+      "latencyMs": 77.5154,
+      "transactionHash": "0xa632220681ef51b0b16bf6e1e1a418d82afb6d4c64fd846acf91ecf9dbc177b9",
+      "blockNumber": 7,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1416818943"
+    },
+    {
+      "repeat": 3,
+      "latencyMs": 78.53949999999986,
+      "transactionHash": "0x57be8031266ea4bb1ba842d996cc92c26156667d8c1b3919cacc20d4c04fdbb8",
+      "blockNumber": 8,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1365063706"
+    },
+    {
+      "repeat": 4,
+      "latencyMs": 76.9046000000003,
+      "transactionHash": "0x010822dc317e6c2b9d924472b6cbaba8492047671c66b0bac704c9b6dd377188",
+      "blockNumber": 9,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1319734771"
+    },
+    {
+      "repeat": 5,
+      "latencyMs": 77.47760000000017,
+      "transactionHash": "0x5582ddddfde88cca916dc4da4061d66e7bda649f0261faad7410bb2fd61380ce",
+      "blockNumber": 10,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1280034203"
+    },
+    {
+      "repeat": 6,
+      "latencyMs": 75.60260000000017,
+      "transactionHash": "0xbdfa53553d9831827dbd391f7a1765ed34d12a7d2d2f1a15ca00a070e7a65ce3",
+      "blockNumber": 11,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1245263143"
+    },
+    {
+      "repeat": 7,
+      "latencyMs": 76.61459999999988,
+      "transactionHash": "0x7bf8dc7fd391acc4719ee67276d5c6d98f80403319e9fec13bd9054065af468d",
+      "blockNumber": 12,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1214809508"
+    },
+    {
+      "repeat": 8,
+      "latencyMs": 78.6552999999999,
+      "transactionHash": "0x80d1aa2f41c773416722ce1df1826f3846c9ef182650040ae3482608c1d429a2",
+      "blockNumber": 13,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1188137215"
+    },
+    {
+      "repeat": 9,
+      "latencyMs": 75.04419999999982,
+      "transactionHash": "0x6c98f5e4de7d8d533dbeefcba2d30ca1c90b782f7832f8f881bc9d5ef911e30b",
+      "blockNumber": 14,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1164776727"
+    },
+    {
+      "repeat": 10,
+      "latencyMs": 78.65650000000005,
+      "transactionHash": "0x311e2b54f77f0360315e9996013d91713d57e70d83d053a121b3682fd0d879c8",
+      "blockNumber": 15,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1144316864"
+    },
+    {
+      "repeat": 11,
+      "latencyMs": 76.5027,
+      "transactionHash": "0xfc80ee50902b97067db97c6d68dc55c3c8729e28ef25a64bd47d85c4b9af4dc4",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397445"
+    },
+    {
+      "repeat": 12,
+      "latencyMs": 75.83629999999994,
+      "transactionHash": "0xa48e6a97193e241a639c342455b8bd68640d7cb578302cec15f7919337fb3931",
+      "blockNumber": 17,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1110703030"
+    },
+    {
+      "repeat": 13,
+      "latencyMs": 79.33529999999973,
+      "transactionHash": "0xfa847ba2b09a7855d589f249a98c01309933b80e393cf235c259eaa087c1ef93",
+      "blockNumber": 18,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1096957335"
+    },
+    {
+      "repeat": 14,
+      "latencyMs": 75.9094,
+      "transactionHash": "0xca1b4bfa85eb288b271547b1493618f07ed8bdd5d0abaccec17d566ca50f5e96",
+      "blockNumber": 19,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1084918406"
+    },
+    {
+      "repeat": 15,
+      "latencyMs": 79.50729999999976,
+      "transactionHash": "0x3baae19c00c5e1d3ea7a09af8e1d51d6c98bb0dbff509f57c3bb07e13070d2ae",
+      "blockNumber": 20,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1074374327"
+    },
+    {
+      "repeat": 16,
+      "latencyMs": 77.68870000000015,
+      "transactionHash": "0xa171271315bfc2845c395d550760ad4db6afa4b2aa5117231b0bf0d09dead1df",
+      "blockNumber": 21,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1065139476"
+    },
+    {
+      "repeat": 17,
+      "latencyMs": 77.85899999999992,
+      "transactionHash": "0x85ab163a5274836fe4e83687e109bef19054d64b6514a65d60bcd6c0fe14347e",
+      "blockNumber": 22,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1057051291"
+    },
+    {
+      "repeat": 18,
+      "latencyMs": 78.11419999999998,
+      "transactionHash": "0x89dd57368c4659d44287054ce13b0eefd79f0b618b2fd5b55774cffad0b06582",
+      "blockNumber": 23,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1049967393"
+    },
+    {
+      "repeat": 19,
+      "latencyMs": 78.61929999999984,
+      "transactionHash": "0x06972601fbb412ff8d74ced460beddd9bdf0eb73e2bd2edc1dc11f25a89b438a",
+      "blockNumber": 24,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1043763083"
+    },
+    {
+      "repeat": 20,
+      "latencyMs": 76.80659999999989,
+      "transactionHash": "0x2b14a217d65c5fdb7bc11cd5e169fce604955e35f07dc138c94201c2f71f2adc",
+      "blockNumber": 25,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1038329140"
+    },
+    {
+      "repeat": 21,
+      "latencyMs": 79.43159999999989,
+      "transactionHash": "0xf4a8e2e18085650e285046398c9ade6e711a2675fa726bcea88207ac73feccbf",
+      "blockNumber": 26,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1033569919"
+    },
+    {
+      "repeat": 22,
+      "latencyMs": 74.42509999999993,
+      "transactionHash": "0xf2553c65e81f59ccea3cbad524ed102c88ba095379c7252aa5b511b69e1baabb",
+      "blockNumber": 27,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1029401637"
+    },
+    {
+      "repeat": 23,
+      "latencyMs": 79.19929999999977,
+      "transactionHash": "0x54d49dc58c6b6ada0784b00781dc46b00f47bbe8c47fb29eb75280cc290ff137",
+      "blockNumber": 28,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1025750916"
+    },
+    {
+      "repeat": 24,
+      "latencyMs": 78.22950000000037,
+      "transactionHash": "0x26cba1b42855b9a95baa5957b43cde9befba7a20dbfab812d4ce11ab4cc403ea",
+      "blockNumber": 29,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1022553498"
+    },
+    {
+      "repeat": 25,
+      "latencyMs": 75.92200000000003,
+      "transactionHash": "0xe14d74e82931eb0e925812b6072dc35b25fd39a981d282c1a4ef45991c1ae7a0",
+      "blockNumber": 30,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1019753094"
+    },
+    {
+      "repeat": 26,
+      "latencyMs": 75.36470000000008,
+      "transactionHash": "0x0752bef15538c2694fb8f77d6ce5925a4a0524746ee1ee57e3fef111716381af",
+      "blockNumber": 31,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1017300408"
+    },
+    {
+      "repeat": 27,
+      "latencyMs": 77.74340000000029,
+      "transactionHash": "0x1f41e1257233c2ec08d4d658d18bff0fb796890eda210db86cd1b7dbbcd4fe4f",
+      "blockNumber": 32,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1015152265"
+    },
+    {
+      "repeat": 28,
+      "latencyMs": 79.97729999999956,
+      "transactionHash": "0xcb3b34acd2fbd1aa7c65fb261fc098ef89d46edebb6b2daf7e3378affd6539c0",
+      "blockNumber": 33,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1013270850"
+    },
+    {
+      "repeat": 29,
+      "latencyMs": 77.93899999999985,
+      "transactionHash": "0x991d3485517d956363e004dac5a738cbf3c7a2a32eff9c7cbffb263a051d7e72",
+      "blockNumber": 34,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1011623046"
+    },
+    {
+      "repeat": 30,
+      "latencyMs": 77.63779999999952,
+      "transactionHash": "0x5e2cdb429540f6ba6f2393a10b0da7698d2feb0279a184c5373094347671042a",
+      "blockNumber": 35,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1010179846"
+    }
+  ],
+  "gas": [
+    {
+      "existingBatches": 0,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 76.40909999999985,
+      "transactionHash": "0xa0822ce5ae68f98c8e15fa17f1d06e3ea33676cdd602fb49d5a6f0d0d35c8228",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 77.58079999999973,
+      "transactionHash": "0xe03617fc8a41a8a484ccd3a43cebfa244bd769af95e7734a801b1881f6063cea",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 77.64620000000014,
+      "transactionHash": "0x0e69622413b8af123f6458066689c49c1b4aad9c11f56b79c2d77ddf1c00d4de",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 78.09209999999985,
+      "transactionHash": "0x4f401cd048ebf16c752af5e4691e6358c2b3c8b7b65d33bb942b9bc847db7ab9",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 79.05209999999988,
+      "transactionHash": "0xd78d48d425c4865c97ea080307c214b6838e233661f6988a3ee2ca3c4cdebaa4",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 77.6818000000003,
+      "transactionHash": "0x46c005b1e4c858d2c1c95e8124fee7b7cb31df9ef304b9abd4b6523752bae466",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 77.70389999999952,
+      "transactionHash": "0xe713dca63cde01a0164b126919442af2a260edf478944245cb62d8a036a64ca7",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 78.46579999999994,
+      "transactionHash": "0xc20a601ce31630f306de07a3f18dbc8edd79c33e184c8d5f53b683d947094980",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 77.90440000000035,
+      "transactionHash": "0x86ca85d0ba9e0b0ec19adcfacd24d443d64f68d7fcc278127d1d6cd358027b5c",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 76.73289999999997,
+      "transactionHash": "0xe84ea0bc076ce9ee51c7f6e47e67d270ea50648889a39219f5e15f59c06dd38b",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 79.34429999999975,
+      "transactionHash": "0x8c6eccdf828c4d35677b902bbb4e6605fe52e16842455501b1d3dda7522f453b",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 76.04029999999966,
+      "transactionHash": "0xf4b8c38e78fca7db745d5f78f62e43d8933f2628262cba5ff2bdc4b4c7857bcc",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 76.71669999999995,
+      "transactionHash": "0xccc17ebc312d066aee215f2af4371141d5e5f6cb1e70db1a81258d442ee2a507",
+      "blockNumber": 6,
+      "gasUsed": 117025,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 78.42070000000058,
+      "transactionHash": "0xd311ae8fc9015f1525bf024fd05f739f6ac3090119d052e3a78ffa109a3f1c5c",
+      "blockNumber": 6,
+      "gasUsed": 117037,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 0,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 77.56959999999981,
+      "transactionHash": "0x3cf4959389d816ed43988270b08ac6ccf1072ff2931d8e715f09b3da6bab821c",
+      "blockNumber": 6,
+      "gasUsed": 117025,
+      "effectiveGasPriceWei": "1475834123"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 77.30040000000008,
+      "transactionHash": "0xab6f6762b6fcf20a6e8a449819dc33b972bd1969644a6fcb5fbce5841c5fef2e",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 77.07450000000063,
+      "transactionHash": "0xdb0208ae41aa54b27196aa6685d0658b15fa784eac0ff979bf46c490e2274896",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 76.84919999999966,
+      "transactionHash": "0xda6dea758142b892f30259f35f73d8f5b3cd7ce9fd3786b089311400db1c5cd6",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 78.49259999999958,
+      "transactionHash": "0xf0fa6ef2a80c6b7800fc9872eee65e711041d831db473b41c920533ba6b0070c",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 77.04889999999978,
+      "transactionHash": "0x5908b49cbad901287213e73b0672223ed2e09d87f65a2fbe11d2d39f56d48729",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 77.6197000000002,
+      "transactionHash": "0x4e0016c6e5db45989cd576063741cb964c14d39bb63384be8038dfdff288f7f9",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 76.36009999999987,
+      "transactionHash": "0x127ec40bb4d20d2404de40f208ac5c5995137531a7f8a061fb8479f4c74bf9d8",
+      "blockNumber": 16,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 77.80250000000069,
+      "transactionHash": "0x12bcbb236e7146036cc3be9322460df035a212114da2ac7215af28a7e0472862",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 77.8101999999999,
+      "transactionHash": "0x0b7dd45bbb4dd15de7fb41f6e14987db22debca76f081a66cdc8fff1d1ce2b1c",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 77.20750000000044,
+      "transactionHash": "0xe26e656b7187a288cf39b0997b63c3acc63b62ce9ba5796f2a8d8a292311eac9",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 77.25540000000001,
+      "transactionHash": "0x9c518884d41ad5e9a9d435822f6b386e1e261b90a725e6db6fa6d3b0cbf72afb",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 77.1232,
+      "transactionHash": "0xbd5e9908a36b7119449d5a096a1fac4fec97ea3db2282165021de6e832583d62",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 77.78729999999996,
+      "transactionHash": "0xa32323e7bf473b22e5d5dec66a3021b5029c7d8f01056dcb0c8421e1cad093ba",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 76.83169999999973,
+      "transactionHash": "0x09d5e1937587e71d72ece0856becf2c8a61e3fb1be60b2c35a1730c73e485e24",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 10,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 76.8047000000006,
+      "transactionHash": "0xa4d767c33a3b3fd5d4da80cd050e08414e2582e29289857454df410276edcbcd",
+      "blockNumber": 16,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1126397460"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 77.88630000000012,
+      "transactionHash": "0xcefcdbafc22ac24fa71bf6521dc9ae7de7ea1795c1b6ce37037e448eb6831815",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 76.94909999999982,
+      "transactionHash": "0x3196f4baad3cbf4c3027fd9e64c48c99436d77a6be196f6ba345849b4143ada1",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 78.59699999999975,
+      "transactionHash": "0xf437178bc586782472e2b11cfd00aa7810fc7f5a1fded0031606d270ce9c94cd",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 78.67089999999916,
+      "transactionHash": "0x5e55c3a4730593eb2a9e60a4fcecd190aad5e008f6bcad936c12ee6fc56732c1",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 75.97479999999996,
+      "transactionHash": "0xa6723e5a04e3f873ff21b11d69a3b8d34edcecd4877c1dce6bfe228fa177dd93",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 78.01519999999982,
+      "transactionHash": "0x271283ea805e8b8971ff8a74b319120d81fc30e073f862100f110ec85c17c153",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 78.70569999999861,
+      "transactionHash": "0x529b59e1951553f6248fd44019c1fabc8a3f1d44aacab74ddad250b64d93b7ba",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 78.8682000000008,
+      "transactionHash": "0xa256351961c02745b96191d5660e7749c6250996e99eb6a7d32e8c5df448c09f",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 77.42749999999978,
+      "transactionHash": "0x63a658e75c81b83c27d22236470c89119668fffb41e14ff0cdc7b2e455b33696",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 77.85809999999947,
+      "transactionHash": "0x9ff51cf808028927780e66754947f303cb7435614d21bbbfc797e3187f16b80e",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 76.61030000000028,
+      "transactionHash": "0x67dc1f7b4af6379a237615cede81ad40b29b42c2ab696bb8659c735469606baf",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 77.2451000000001,
+      "transactionHash": "0x449dd16bdb28ffc7704d30565a7c0d003db32b7b8af85b7b2cb1f33704663ec7",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 79.92770000000019,
+      "transactionHash": "0x734f43c27690b0e903833c30974fdd1f837bdb475fe8921b947c35b4b395cef5",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 77.34239999999954,
+      "transactionHash": "0x584ce9b97b9a02e9ae5487723404f3af9be2739504d769030572a9080150417f",
+      "blockNumber": 56,
+      "gasUsed": 99913,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 50,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 78.60019999999895,
+      "transactionHash": "0xd66d393e45630e7e3dd0d56f096b37fa8fe4f22f2a40a4cfc36e76ccaf6fcf7c",
+      "blockNumber": 56,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000628912"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 78.87279999999737,
+      "transactionHash": "0xc239809000fa7f5b02cd72ccdf73181425adbf9c8fb0aa53d1abc468464a1969",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 79.23219999999856,
+      "transactionHash": "0x6035f93ed80edece7ccb49d45475b64f3197270e8c45bebc75abcbd48ae47893",
+      "blockNumber": 106,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 78.70990000000165,
+      "transactionHash": "0x0dea6c18cccb09c1c59db5bbadd0f1264c6e2c1305036274401bb350992b1622",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 78.89649999999892,
+      "transactionHash": "0x7741abf38d20d334afd94ea2c77092fad8e797a278d09b76f08ad6abbfe84d51",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 128,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 77.60489999999845,
+      "transactionHash": "0xba17cdde5835b20e365ea2c044a84be528a9ffde164005856558f627520013b8",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 77.92499999999927,
+      "transactionHash": "0x2abacbd525d3f8e871ea7663b02a0b972bacca3b18d8bb28a52e37c499bf7645",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 76.4987000000001,
+      "transactionHash": "0x80b1ac9b47ff29815e6f7e85987ffcb847f722d7ac8e087eea585fc4b05f68a0",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 76.77249999999913,
+      "transactionHash": "0xd7ab908c675a7dc0b7ba65d6371b1686114ee66d841484a4f88c847ac43ee4d3",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 77.47019999999975,
+      "transactionHash": "0x963545701dddd43c9b7f8562f0591b5d8b581148c8b79186ceda1e865f636a23",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 4096,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 76.33150000000023,
+      "transactionHash": "0xe08ce93eab2f8c6653a5c64b6fd62c9c83d0e273402891b03b38d32cb5f72c37",
+      "blockNumber": 106,
+      "gasUsed": 99925,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 1,
+      "latencyMs": 75.69460000000254,
+      "transactionHash": "0x9f741f583606ffd81bf2ff13b4a176140043b2c480cad61be59f3e63316b3181",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 2,
+      "latencyMs": 78.24120000000039,
+      "transactionHash": "0x53c1da3b542d081683fceede003ddd9061d579add6203f3ee00fdb43d420d8d7",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 3,
+      "latencyMs": 76.5106999999989,
+      "transactionHash": "0x88b10ab21c7bd1a99b9b1fc5beffead454a1e7ba58a27a005067e1a09925ca3a",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 4,
+      "latencyMs": 78.75909999999931,
+      "transactionHash": "0x0535b222ca3f5939028a4f3c27c8c60723306d7329707f9f5015f9c5c2c45b59",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    },
+    {
+      "existingBatches": 100,
+      "documentBytes": 65536,
+      "calldataBytes": 36,
+      "repeat": 5,
+      "latencyMs": 78.10640000000058,
+      "transactionHash": "0x71447d579ebdec05858ec1e43eafb6d94981272f2349a62463be7c2cf364c962",
+      "blockNumber": 106,
+      "gasUsed": 99937,
+      "effectiveGasPriceWei": "1000000835"
+    }
+  ]
+}

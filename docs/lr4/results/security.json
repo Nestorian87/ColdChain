@@ -1,0 +1,90 @@
+{
+  "contractChecks": [
+    "LR4 permission matrix",
+    "replaces the oracle atomically even while paused",
+    "emits the new root and rejects a replay",
+    "records the complete unique forecast event",
+    "leaves credit intact upon a failed transfer",
+    "verifies the live penalty proof, rejects one changed byte"
+  ],
+  "pythonChecks": [
+    "test_api.ApiTests.test_forged_role_is_denied",
+    "test_api.ApiTests.test_buyer_cannot_start_replay",
+    "test_api.ApiTests.test_tampered_and_empty_files_are_rejected",
+    "test_oracle_integration.OracleIntegrationTests.test_adapter_rejects_premature_packets_and_store_detects_tampering",
+    "test_model_release.ModelReleaseTests.test_loading_validates_artifact_before_using_it",
+    "test_telemetry.TelemetryTests.test_rounding_and_closed_window"
+  ],
+  "runs": [
+    {
+      "repeat": 1,
+      "suite": "contracts",
+      "passed": 29,
+      "elapsedMs": 4420.626199978869,
+      "permissionDenials": 167
+    },
+    {
+      "repeat": 1,
+      "suite": "api_storage_model",
+      "passed": 6,
+      "elapsedMs": 18538.636700017378,
+      "permissionDenials": null
+    },
+    {
+      "repeat": 2,
+      "suite": "contracts",
+      "passed": 29,
+      "elapsedMs": 4518.493299983675,
+      "permissionDenials": 167
+    },
+    {
+      "repeat": 2,
+      "suite": "api_storage_model",
+      "passed": 6,
+      "elapsedMs": 18345.94780000043,
+      "permissionDenials": null
+    },
+    {
+      "repeat": 3,
+      "suite": "contracts",
+      "passed": 29,
+      "elapsedMs": 5623.292199976277,
+      "permissionDenials": 167
+    },
+    {
+      "repeat": 3,
+      "suite": "api_storage_model",
+      "passed": 6,
+      "elapsedMs": 20827.306299994234,
+      "permissionDenials": null
+    },
+    {
+      "repeat": 4,
+      "suite": "contracts",
+      "passed": 29,
+      "elapsedMs": 5568.153800006257,
+      "permissionDenials": 167
+    },
+    {
+      "repeat": 4,
+      "suite": "api_storage_model",
+      "passed": 6,
+      "elapsedMs": 20255.439200002,
+      "permissionDenials": null
+    },
+    {
+      "repeat": 5,
+      "suite": "contracts",
+      "passed": 29,
+      "elapsedMs": 6203.081999992719,
+      "permissionDenials": 167
+    },
+    {
+      "repeat": 5,
+      "suite": "api_storage_model",
+      "passed": 6,
+      "elapsedMs": 23499.732800002676,
+      "permissionDenials": null
+    }
+  ]
+}

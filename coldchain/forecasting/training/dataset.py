@@ -2,6 +2,7 @@
 
 import csv
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -83,9 +84,12 @@ def chronological_split(development: pd.DataFrame) -> tuple[pd.DataFrame, pd.Dat
     return train, validation
 
 
-def generate_holdout() -> pd.DataFrame:
+def generate_holdout(
+    seed: int = HOLDOUT_SEED,
+    perturb: Callable[[list[RawReading], int], list[RawReading]] | None = None,
+) -> pd.DataFrame:
     """Independent replay of the LR1 synthetic process with a fixed new seed."""
-    rng = np.random.default_rng(HOLDOUT_SEED)
+    rng = np.random.default_rng(seed)
     epoch = int(datetime(2026, 6, 1, tzinfo=timezone.utc).timestamp())
     rows = []
     labels = {}
@@ -112,6 +116,8 @@ def generate_holdout() -> pd.DataFrame:
             )
             for seq in range(FORECAST_SAMPLES)
         ]
+        if perturb is not None:
+            readings = perturb(readings, index)
         rows.append(_shipment_row(key, epoch + index // 5 * 86400, str(age), readings))
         labels[key] = label
     return _frame(rows, labels)

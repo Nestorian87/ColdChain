@@ -1,0 +1,217 @@
+[
+  {
+    "decision": "normal",
+    "state": "settled",
+    "buyerCreditWei": 0,
+    "carrierCreditWei": 1001,
+    "proofHash": "0xd9ff1d324143c32ab83b05e0970bd3b65a8601118c6bf2e1829bae5a69ed9721",
+    "validBps": 9791,
+    "maxGapSeconds": 600,
+    "breachSeconds": 0,
+    "shipmentId": "1001",
+    "repeat": 1,
+    "mode": "normal",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 186.76559999585152,
+      "oracleForecastWindow": 7329.676699999254,
+      "oracleCloseWindow": 6476.347099989653,
+      "settlement": 1045.9428999747615
+    },
+    "total_ms": 15038.74590000487
+  },
+  {
+    "decision": "disputed",
+    "state": "settled",
+    "buyerCreditWei": 351,
+    "carrierCreditWei": 650,
+    "proofHash": "0xe9cee64c36512c08a1a8530b9e8a171b76f25744b9735afe36d46212f1eb988c",
+    "validBps": 9166,
+    "maxGapSeconds": 5400,
+    "breachSeconds": 0,
+    "shipmentId": "1002",
+    "repeat": 1,
+    "mode": "missing",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 213.1103999854531,
+      "oracleForecastWindow": 4171.695700002601,
+      "oracleCloseWindow": 6745.7427000044845,
+      "settlement": 974.9749000184238,
+      "arbitration": 1081.5804000012577
+    },
+    "total_ms": 13187.122500006808
+  },
+  {
+    "decision": "normal",
+    "state": "settled",
+    "buyerCreditWei": 0,
+    "carrierCreditWei": 1001,
+    "proofHash": "0x64acb9592df8fb5a97136aa4bacfd26aac09b5205ccaef3ea84b3bcd596372e7",
+    "validBps": 9791,
+    "maxGapSeconds": 600,
+    "breachSeconds": 0,
+    "shipmentId": "1003",
+    "repeat": 2,
+    "mode": "normal",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 183.42570000095293,
+      "oracleForecastWindow": 4503.746299975319,
+      "oracleCloseWindow": 6553.227300028084,
+      "settlement": 1039.5875000103842
+    },
+    "total_ms": 12280.001499981154
+  },
+  {
+    "decision": "disputed",
+    "state": "settled",
+    "buyerCreditWei": 351,
+    "carrierCreditWei": 650,
+    "proofHash": "0x1d6c7375b43860e53de6a5fdf4e221467979f307b8138b09e125d1499d68d2d1",
+    "validBps": 9166,
+    "maxGapSeconds": 5400,
+    "breachSeconds": 0,
+    "shipmentId": "1004",
+    "repeat": 2,
+    "mode": "missing",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 169.41909998422489,
+      "oracleForecastWindow": 4059.2620999959763,
+      "oracleCloseWindow": 6328.576100000646,
+      "settlement": 938.5822999756783,
+      "arbitration": 985.9682000242174
+    },
+    "total_ms": 12481.824899994535
+  },
+  {
+    "decision": "normal",
+    "state": "settled",
+    "buyerCreditWei": 0,
+    "carrierCreditWei": 1001,
+    "proofHash": "0x7c70aab604c28365d2b0e4f74d8dfe144401fe0f992a82147e6008d594414826",
+    "validBps": 9791,
+    "maxGapSeconds": 600,
+    "breachSeconds": 0,
+    "shipmentId": "1005",
+    "repeat": 3,
+    "mode": "normal",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 178.66930001764558,
+      "oracleForecastWindow": 4155.1792999962345,
+      "oracleCloseWindow": 6229.433899978176,
+      "settlement": 953.6609999777284
+    },
+    "total_ms": 11516.958100022748
+  },
+  {
+    "decision": "disputed",
+    "state": "settled",
+    "buyerCreditWei": 351,
+    "carrierCreditWei": 650,
+    "proofHash": "0xffa8235d5574295ad357610147beb04302a5d74ffc6e68331a8b586f6a7d4e2a",
+    "validBps": 9166,
+    "maxGapSeconds": 5400,
+    "breachSeconds": 0,
+    "shipmentId": "1006",
+    "repeat": 3,
+    "mode": "missing",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 152.4232999945525,
+      "oracleForecastWindow": 3827.962400013348,
+      "oracleCloseWindow": 6082.0188999932725,
+      "settlement": 988.6068000050727,
+      "arbitration": 965.2813999855425
+    },
+    "total_ms": 12016.310400009388
+  },
+  {
+    "decision": "normal",
+    "state": "settled",
+    "buyerCreditWei": 0,
+    "carrierCreditWei": 1001,
+    "proofHash": "0xbee108f110e4da6997642708b0f6144e0ac5469a5da112b16ab3d470d3f02abd",
+    "validBps": 9791,
+    "maxGapSeconds": 600,
+    "breachSeconds": 0,
+    "shipmentId": "1007",
+    "repeat": 4,
+    "mode": "normal",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 166.93540001870133,
+      "oracleForecastWindow": 4041.5611999924295,
+      "oracleCloseWindow": 6318.1664000148885,
+      "settlement": 952.3274999810383
+    },
+    "total_ms": 11479.003599990392
+  },
+  {
+    "decision": "disputed",
+    "state": "settled",
+    "buyerCreditWei": 351,
+    "carrierCreditWei": 650,
+    "proofHash": "0x4076614ad28a6237b6229575b9973f7c54d88c5da396f858dffab3e31982cbcd",
+    "validBps": 9166,
+    "maxGapSeconds": 5400,
+    "breachSeconds": 0,
+    "shipmentId": "1008",
+    "repeat": 4,
+    "mode": "missing",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 149.5050999801606,
+      "oracleForecastWindow": 3677.1158000046853,
+      "oracleCloseWindow": 6259.066700004041,
+      "settlement": 926.8263999838382,
+      "arbitration": 944.7634000098333
+    },
+    "total_ms": 11957.296199980192
+  },
+  {
+    "decision": "normal",
+    "state": "settled",
+    "buyerCreditWei": 0,
+    "carrierCreditWei": 1001,
+    "proofHash": "0xd0e08482b5ead3bca65844b54072f1e92ec2d126c2f041a7636b74d6ed325f1c",
+    "validBps": 9791,
+    "maxGapSeconds": 600,
+    "breachSeconds": 0,
+    "shipmentId": "1009",
+    "repeat": 5,
+    "mode": "normal",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 165.96299997763708,
+      "oracleForecastWindow": 4267.643200000748,
+      "oracleCloseWindow": 6911.503799987258,
+      "settlement": 883.4177000098862
+    },
+    "total_ms": 12228.538900002604
+  },
+  {
+    "decision": "disputed",
+    "state": "settled",
+    "buyerCreditWei": 351,
+    "carrierCreditWei": 650,
+    "proofHash": "0x48bb5086b398e9bb7b6e15fdccb0224796ba93a7ea10d44a5e3b8f9dd97d4279",
+    "validBps": 9166,
+    "maxGapSeconds": 5400,
+    "breachSeconds": 0,
+    "shipmentId": "1010",
+    "repeat": 5,
+    "mode": "missing",
+    "architecture": "central",
+    "stages_ms": {
+      "shipmentStarted": 169.07989999162965,
+      "oracleForecastWindow": 3993.663100001868,
+      "oracleCloseWindow": 6165.060800005449,
+      "settlement": 954.8313999839593,
+      "arbitration": 863.8659999996889
+    },
+    "total_ms": 12146.519300004002
+  }
+]

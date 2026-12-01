@@ -1,0 +1,512 @@
+[
+  {
+    "number": 1,
+    "findingKey": "incorrect-exp|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) has bitwise-xor operator ^ instead of the exponentiation operator **: - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)",
+    "check": "incorrect-exp",
+    "impact": "High",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) has bitwise-xor operator ^ instead of the exponentiation operator **: ",
+    "classification": "false-positive",
+    "rationale": "XOR з 2 дає початкове наближення оберненого числа за модулем 2^4. Далі йдуть кроки Ньютона з подвоєнням точності."
+  },
+  {
+    "number": 2,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242) - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#265)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "У mulDiv ділення знаменника на його найбільший степінь двійки є точним. Множення входить до ітерації модульного обернення."
+  },
+  {
+    "number": 3,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242) - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#261)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "У mulDiv ділення знаменника на його найбільший степінь двійки є точним. Множення входить до ітерації модульного обернення."
+  },
+  {
+    "number": 4,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242) - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#264)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "У mulDiv ділення знаменника на його найбільший степінь двійки є точним. Множення входить до ітерації модульного обернення."
+  },
+  {
+    "number": 5,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242) - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#266)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "У mulDiv ділення знаменника на його найбільший степінь двійки є точним. Множення входить до ітерації модульного обернення."
+  },
+  {
+    "number": 6,
+    "findingKey": "divide-before-multiply|Math.invMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#315-361) performs a multiplication on the result of a division: - quotient = gcd / remainder (node_modules/@openzeppelin/contracts/utils/math/Math.sol#337) - (gcd,remainder) = (remainder,gcd - remainder * quotient) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#339-346)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.invMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#315-361) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "Алгоритм Евкліда навмисно використовує цілу частку для остачі. ColdChain не викликає Math.invMod."
+  },
+  {
+    "number": 7,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242) - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#262)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "У mulDiv ділення знаменника на його найбільший степінь двійки є точним. Множення входить до ітерації модульного обернення."
+  },
+  {
+    "number": 8,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242) - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "Після точного ділення знаменника на його найбільший степінь двійки непарний знаменник використовується в XOR-основі для модульної інверсії."
+  },
+  {
+    "number": 9,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242) - inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#263)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "У mulDiv ділення знаменника на його найбільший степінь двійки є точним. Множення входить до ітерації модульного обернення."
+  },
+  {
+    "number": 10,
+    "findingKey": "divide-before-multiply|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division: - low = low / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#245) - result = low * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#272)",
+    "check": "divide-before-multiply",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:",
+    "classification": "false-positive",
+    "rationale": "Точний добуток підготовлено відніманням остачі. Поділ на степінь двійки та множення на модульний інверс відновлюють повноточну частку."
+  },
+  {
+    "number": 11,
+    "findingKey": "unused-return|UnavailableRecipient.create(IShipmentEscrowV1,uint256,address,Terms) (contracts/test/WithdrawalProbe.sol#21-23) ignores return value by escrow.createShipment{value: msg.value}(batchId,carrier,terms) (contracts/test/WithdrawalProbe.sol#22)",
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "UnavailableRecipient.create(IShipmentEscrowV1,uint256,address,Terms) (contracts/test/WithdrawalProbe.sol#21-23) ignores return value by escrow.createShipment{value: msg.value}(batchId,carrier,terms) (contracts/test/WithdrawalProbe.sol#22)",
+    "classification": "false-positive",
+    "rationale": "Проба одержувача використовує виклик для створення угоди. ID перевіряється через стан ескроу у тесті, а revert поширюється."
+  },
+  {
+    "number": 12,
+    "findingKey": "unused-return|TelemetryRegistry.getPacket(uint256,uint64) (contracts/TelemetryRegistry.sol#192-197) ignores return value by _escrow.getShipment(shipmentId) (contracts/TelemetryRegistry.sol#193)",
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "TelemetryRegistry.getPacket(uint256,uint64) (contracts/TelemetryRegistry.sol#192-197) ignores return value by _escrow.getShipment(shipmentId) (contracts/TelemetryRegistry.sol#193)",
+    "classification": "false-positive",
+    "rationale": "getShipment перевіряє існування угоди через UnknownShipment(shipmentId). Пакет після цього читається зі сховища реєстру."
+  },
+  {
+    "number": 13,
+    "findingKey": "unused-return|TelemetryRegistry.nextPacketSeq(uint256) (contracts/TelemetryRegistry.sol#200-203) ignores return value by _escrow.getShipment(shipmentId) (contracts/TelemetryRegistry.sol#201)",
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "location": "TelemetryRegistry.nextPacketSeq(uint256) (contracts/TelemetryRegistry.sol#200-203) ignores return value by _escrow.getShipment(shipmentId) (contracts/TelemetryRegistry.sol#201)",
+    "classification": "false-positive",
+    "rationale": "getShipment перевіряє існування угоди через UnknownShipment(shipmentId). Курсор після цього читається зі сховища реєстру."
+  },
+  {
+    "number": 14,
+    "findingKey": "reentrancy-events|Reentrancy in ShipmentEscrow.createShipment(uint256,address,Terms) (contracts/ShipmentEscrow.sol#77-101): External calls: - _batchRegistry.consumeShipmentAuthorization(batchId,msg.sender,carrier,keccak256(bytes)(abi.encode(terms))) (contracts/ShipmentEscrow.sol#99) Event emitted after the call(s): - ShipmentCreated(shipmentId,batchId,msg.sender,carrier,msg.value) (contracts/ShipmentEscrow.sol#100)",
+    "check": "reentrancy-events",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "Reentrancy in ShipmentEscrow.createShipment(uint256,address,Terms) (contracts/ShipmentEscrow.sol#77-101):",
+    "classification": "false-positive",
+    "rationale": "Резервування партії та облік депозиту відбуваються до виклику BatchRegistry. Споживання дозволу атомарне. Порядок подій Consumed → Created збережено."
+  },
+  {
+    "number": 15,
+    "findingKey": "timestamp|ShipmentEscrow._withinGrace(Shipment) (contracts/ShipmentEscrow.sol#245-247) uses timestamp for comparisons Dangerous comparisons: - block.timestamp > uint256(shipment.terms.deadline) + GRACE (contracts/ShipmentEscrow.sol#246)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow._withinGrace(Shipment) (contracts/ShipmentEscrow.sol#245-247) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Час блоку визначає кінець періоду grace. Після границі відновлення переходить на гілку timeout."
+  },
+  {
+    "number": 16,
+    "findingKey": "timestamp|ShipmentEscrow.startShipment(uint256) (contracts/ShipmentEscrow.sol#104-112) uses timestamp for comparisons Dangerous comparisons: - block.timestamp > shipment.terms.startBy (contracts/ShipmentEscrow.sol#107)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow.startShipment(uint256) (contracts/ShipmentEscrow.sol#104-112) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Старт дозволено включно до startBy. Відправник залежить від включення транзакції до граничного блока."
+  },
+  {
+    "number": 17,
+    "findingKey": "timestamp|TelemetryRegistry.submitForecast(uint256,uint16,bytes32,bytes32,uint64) (contracts/TelemetryRegistry.sol#133-155) uses timestamp for comparisons Dangerous comparisons: - block.timestamp < observedUntil (contracts/TelemetryRegistry.sol#146) - block.timestamp >= uint256(shipment.startedAt) + 86400 (contracts/TelemetryRegistry.sol#147)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "TelemetryRegistry.submitForecast(uint256,uint16,bytes32,bytes32,uint64) (contracts/TelemetryRegistry.sol#133-155) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Прогноз приймається у напіввідкритому 12-годинному вікні. Затримка включення може залишити доказ без прогнозу."
+  },
+  {
+    "number": 18,
+    "findingKey": "timestamp|ShipmentEscrow.markDelivered(uint256) (contracts/ShipmentEscrow.sol#115-123) uses timestamp for comparisons Dangerous comparisons: - block.timestamp < uint256(shipment.startedAt) + TRIP (contracts/ShipmentEscrow.sol#118)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow.markDelivered(uint256) (contracts/ShipmentEscrow.sol#115-123) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Повні 86 400 секунд і grace беруться з часу блока. Затримка близько до дедлайну може спрямувати розрахунок у спір."
+  },
+  {
+    "number": 19,
+    "findingKey": "timestamp|ShipmentEscrow._checkTerms(Terms) (contracts/ShipmentEscrow.sol#236-243) uses timestamp for comparisons Dangerous comparisons: - terms.minTempDeciC >= terms.maxTempDeciC || terms.penaltyBps > BASIS || terms.riskThresholdBps > BASIS || terms.minValidBps == 0 || terms.minValidBps > BASIS || terms.breachLimitSeconds > TRIP || terms.sampleStepSeconds != 600 || terms.maxGapSeconds < 600 || terms.maxGapSeconds > TRIP || terms.maxGapSeconds % 600 != 0 || terms.startBy < block.timestamp || terms.deadline < uint256(terms.startBy) + TRIP || terms.deadline > type()(uint64).max - GRACE || terms.modelHash == bytes32(0) || ! _telemetry.getModel(terms.modelHash).registered (contracts/ShipmentEscrow.sol#237-242)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow._checkTerms(Terms) (contracts/ShipmentEscrow.sol#236-243) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Terms перевіряються за часом блока створення. Стартовий запас Sepolia дає час на включення, але не гарантує його."
+  },
+  {
+    "number": 20,
+    "findingKey": "timestamp|ShipmentEscrow.resolveDispute(uint256,uint16) (contracts/ShipmentEscrow.sol#168-173) uses timestamp for comparisons Dangerous comparisons: - block.timestamp >= uint256(shipment.disputedAt) + ARBITRATION (contracts/ShipmentEscrow.sol#171)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow.resolveDispute(uint256,uint16) (contracts/ShipmentEscrow.sol#168-173) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Арбітражне рішення приймається до завершення семи діб. Після цього доступний резервний поділ."
+  },
+  {
+    "number": 21,
+    "findingKey": "timestamp|ShipmentEscrow.challenge(uint256,bytes32) (contracts/ShipmentEscrow.sol#146-153) uses timestamp for comparisons Dangerous comparisons: - block.timestamp >= shipment.challengeUntil (contracts/ShipmentEscrow.sol#150)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow.challenge(uint256,bytes32) (contracts/ShipmentEscrow.sol#146-153) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Спір від сторони має бути включено до challengeUntil. Подача в останньому блоці залежить від включення транзакції."
+  },
+  {
+    "number": 22,
+    "findingKey": "timestamp|ShipmentEscrow.timeout(uint256) (contracts/ShipmentEscrow.sol#176-196) uses timestamp for comparisons Dangerous comparisons: - block.timestamp <= shipment.terms.startBy (contracts/ShipmentEscrow.sol#180) - block.timestamp <= uint256(shipment.terms.deadline) + GRACE (contracts/ShipmentEscrow.sol#184) - block.timestamp < uint256(shipment.disputedAt) + ARBITRATION (contracts/ShipmentEscrow.sol#187) - block.timestamp < uint256(shipment.challengeUntil) + ARBITRATION (contracts/ShipmentEscrow.sol#191)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow.timeout(uint256) (contracts/ShipmentEscrow.sol#176-196) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Пороги timeout беруть час блока. Proposed під паузою має додатковий вихід після challengeUntil + 604800, який застосовує вже запропоновані суми один раз."
+  },
+  {
+    "number": 23,
+    "findingKey": "timestamp|ShipmentEscrow._finalizeProposal(uint256,Shipment) (contracts/ShipmentEscrow.sol#160-165) uses timestamp for comparisons Dangerous comparisons: - block.timestamp < shipment.challengeUntil (contracts/ShipmentEscrow.sol#161)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "ShipmentEscrow._finalizeProposal(uint256,Shipment) (contracts/ShipmentEscrow.sol#160-165) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Звичайний finalize доступний від challengeUntil поза паузою. Під паузою аварійний timeout викликає той самий шлях від challengeUntil + 604800."
+  },
+  {
+    "number": 24,
+    "findingKey": "timestamp|TelemetryRegistry.commitPacket(uint256,uint64,bytes32,uint64,uint64,uint16) (contracts/TelemetryRegistry.sol#112-130) uses timestamp for comparisons Dangerous comparisons: - to > block.timestamp (contracts/TelemetryRegistry.sol#123)",
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "location": "TelemetryRegistry.commitPacket(uint256,uint64,bytes32,uint64,uint64,uint16) (contracts/TelemetryRegistry.sol#112-130) uses timestamp for comparisons",
+    "classification": "residual-risk",
+    "rationale": "Пакет приймається після закриття години. Запізнілий оракул може не встигнути зафіксувати прогноз."
+  },
+  {
+    "number": 25,
+    "findingKey": "assembly|SafeCast.toUint(bool) (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1157-1161) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1158-1160)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "SafeCast.toUint(bool) (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1157-1161) uses assembly",
+    "classification": "false-positive",
+    "rationale": "SafeCast.toUint(bool) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 26,
+    "findingKey": "assembly|Math.tryModExp(bytes,bytes,bytes) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#449-471) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#461-470)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.tryModExp(bytes,bytes,bytes) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#449-471) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.tryModExp(bytes,bytes,bytes) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 27,
+    "findingKey": "assembly|Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#227-234) - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#240-249)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) uses assembly",
+    "classification": "residual-risk",
+    "rationale": "Assembly належить зафіксованій реалізації повноточної арифметики OpenZeppelin. Окремий тест перевіряє добуток, який перевищує uint256."
+  },
+  {
+    "number": 28,
+    "findingKey": "assembly|Panic.panic(uint256) (node_modules/@openzeppelin/contracts/utils/Panic.sol#50-56) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/Panic.sol#51-55)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Panic.panic(uint256) (node_modules/@openzeppelin/contracts/utils/Panic.sol#50-56) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Panic.panic кодує стандартний revert Solidity. Ця ділянка не здійснює платежів або доступу до стану."
+  },
+  {
+    "number": 29,
+    "findingKey": "assembly|Math.mul512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#37-46) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#41-45)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.mul512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#37-46) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.mul512(uint256,uint256) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 30,
+    "findingKey": "assembly|Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#648-650)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.log2(uint256) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 31,
+    "findingKey": "assembly|Math.tryMul(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#73-84) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#76-80)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.tryMul(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#73-84) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.tryMul(uint256,uint256) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 32,
+    "findingKey": "assembly|Math.tryMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#102-110) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#105-108)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.tryMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#102-110) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.tryMod(uint256,uint256) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 33,
+    "findingKey": "assembly|Math.tryModExp(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#409-433) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#411-432)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.tryModExp(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#409-433) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.tryModExp(uint256,uint256,uint256) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 34,
+    "findingKey": "assembly|Math.tryDiv(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#89-97) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#92-95)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.tryDiv(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#89-97) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.tryDiv(uint256,uint256) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 35,
+    "findingKey": "assembly|Math.add512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#25-30) uses assembly - INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#26-29)",
+    "check": "assembly",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Math.add512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#25-30) uses assembly",
+    "classification": "false-positive",
+    "rationale": "Math.add512(uint256,uint256) містить assembly у зафіксованій залежності. Ця функція не викликається бізнес-логікою ColdChain."
+  },
+  {
+    "number": 36,
+    "findingKey": "pragma|5 different versions of Solidity are used: - Version constraint ^0.8.20 is used by: -^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4) -^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4) -^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4) -^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4) -^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4) -^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4) -^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4) -^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5) - Version constraint >=0.8.4 is used by: ->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4) - Version constraint >=0.4.16 is used by: ->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4) - Version constraint 0.8.28 is used by: -0.8.28 (contracts/BatchRegistry.sol#2) -0.8.28 (contracts/ColdChainAccess.sol#2) -0.8.28 (contracts/ShipmentEscrow.sol#2) -0.8.28 (contracts/TelemetryRegistry.sol#2) -0.8.28 (contracts/interfaces.sol#2) -0.8.28 (contracts/test/WithdrawalProbe.sol#2) - Version constraint ^0.8.28 is used by: -^0.8.28 (shared/interfaces/ColdChainV1.sol#2)",
+    "check": "pragma",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "5 different versions of Solidity are used:",
+    "classification": "false-positive",
+    "rationale": "Широкі pragma містяться у вихідниках залежностей та в оригінальному інтерфейсі. Усі артефакти побудовано єдиним зафіксованим solc 0.8.28."
+  },
+  {
+    "number": 37,
+    "findingKey": "cyclomatic-complexity|TelemetryRegistry.submitForecast(uint256,uint16,bytes32,bytes32,uint64) (contracts/TelemetryRegistry.sol#133-155) has a high cyclomatic complexity (12).",
+    "check": "cyclomatic-complexity",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "TelemetryRegistry.submitForecast(uint256,uint16,bytes32,bytes32,uint64) (contracts/TelemetryRegistry.sol#133-155) has a high cyclomatic complexity (12).",
+    "classification": "residual-risk",
+    "rationale": "Дванадцять гілок відповідають стану, моделі, часу та пакетам. Перевірки окремі, а branch coverage фіксує обидва результати."
+  },
+  {
+    "number": 38,
+    "findingKey": "solc-version|Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html) - VerbatimInvalidDeduplication - FullInlinerNonExpressionSplitArgumentEvaluationOrder - MissingSideEffectsOnSelectorAccess. It is used by: - ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4) - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4) - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4) - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4) - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4) - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4) - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4) - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)",
+    "check": "solc-version",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)",
+    "classification": "false-positive",
+    "rationale": "Звіт стосується діапазону pragma залежності. Збірка використовує точний solc 0.8.28 поза діапазонами перелічених помилок."
+  },
+  {
+    "number": 39,
+    "findingKey": "solc-version|Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html) - FullInlinerNonExpressionSplitArgumentEvaluationOrder - MissingSideEffectsOnSelectorAccess - AbiReencodingHeadOverflowWithStaticArrayCleanup - DirtyBytesArrayToStorage - DataLocationChangeInInternalOverride - NestedCalldataArrayAbiReencodingSizeValidation - SignedImmutables. It is used by: - >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)",
+    "check": "solc-version",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)",
+    "classification": "false-positive",
+    "rationale": "Широкий pragma файлу IAccessControl охоплює старі компілятори. Lock-файл і записи build-info фіксують один solc 0.8.28."
+  },
+  {
+    "number": 40,
+    "findingKey": "solc-version|Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html) - DirtyBytesArrayToStorage - ABIDecodeTwoDimensionalArrayMemory - KeccakCaching - EmptyByteArrayCopy - DynamicArrayCleanup - ImplicitConstructorCallvalueCheck - TupleAssignmentMultiStackSlotComponents - MemoryArrayCreationOverflow - privateCanBeOverridden - SignedArrayStorageCopy - ABIEncoderV2StorageArrayWithMultiSlotElement - DynamicConstructorArgumentsClippedABIV2 - UninitializedFunctionPointerInConstructor_0.4.x - IncorrectEventSignatureInLibraries_0.4.x - ExpExponentCleanup - NestedArrayFunctionCallDecoder - ZeroFunctionSelector. It is used by: - >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)",
+    "check": "solc-version",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)",
+    "classification": "false-positive",
+    "rationale": "Широкий pragma декларації IERC165 не вибирає старий компілятор. Окремої збірки інтерфейсу немає."
+  },
+  {
+    "number": 41,
+    "findingKey": "low-level-calls|Low level call in ShipmentEscrow._withdraw(address) (contracts/ShipmentEscrow.sol#209-217): - (success,None) = recipient.call{value: amount}() (contracts/ShipmentEscrow.sol#214)",
+    "check": "low-level-calls",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Low level call in ShipmentEscrow._withdraw(address) (contracts/ShipmentEscrow.sol#209-217):",
+    "classification": "residual-risk",
+    "rationale": "Guard на withdraw і withdrawTo, списання до call та відкат на невдачі захищають облік. Власник контрактного кредиту може спрямувати його на іншу платіжну адресу."
+  },
+  {
+    "number": 42,
+    "findingKey": "low-level-calls|Low level call in ColdChainAccess._references(address,bytes4,address) (contracts/ColdChainAccess.sol#29-32): - (success,result) = target.staticcall(abi.encodeWithSelector(selector)) (contracts/ColdChainAccess.sol#30)",
+    "check": "low-level-calls",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Low level call in ColdChainAccess._references(address,bytes4,address) (contracts/ColdChainAccess.sol#29-32):",
+    "classification": "residual-risk",
+    "rationale": "Staticcall під час конфігурації перевіряє статус, довжину відповіді та зворотну адресу. Адміністратор має використовувати задокументовані контракти."
+  },
+  {
+    "number": 43,
+    "findingKey": "naming-convention|Function ITelemetryRegistryV1.ORACLE_ROLE() (shared/interfaces/ColdChainV1.sol#166) is not in mixedCase",
+    "check": "naming-convention",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Function ITelemetryRegistryV1.ORACLE_ROLE() (shared/interfaces/ColdChainV1.sol#166) is not in mixedCase",
+    "classification": "false-positive",
+    "rationale": "Верхній регістр ORACLE_ROLE() визначено в еталонному v1 ABI; геттер відкриває сталий ідентифікатор ролі."
+  },
+  {
+    "number": 44,
+    "findingKey": "naming-convention|Function IShipmentEscrowV1.ARBITER_ROLE() (shared/interfaces/ColdChainV1.sol#213) is not in mixedCase",
+    "check": "naming-convention",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Function IShipmentEscrowV1.ARBITER_ROLE() (shared/interfaces/ColdChainV1.sol#213) is not in mixedCase",
+    "classification": "false-positive",
+    "rationale": "Верхній регістр ARBITER_ROLE() визначено в еталонному v1 ABI; геттер відкриває сталий ідентифікатор ролі."
+  },
+  {
+    "number": 45,
+    "findingKey": "naming-convention|Function IColdChainControlV1.DEFAULT_ADMIN_ROLE() (shared/interfaces/ColdChainV1.sol#83) is not in mixedCase",
+    "check": "naming-convention",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Function IColdChainControlV1.DEFAULT_ADMIN_ROLE() (shared/interfaces/ColdChainV1.sol#83) is not in mixedCase",
+    "classification": "false-positive",
+    "rationale": "Верхній регістр DEFAULT_ADMIN_ROLE() визначено в еталонному v1 ABI та збігається з геттером OpenZeppelin."
+  },
+  {
+    "number": 46,
+    "findingKey": "naming-convention|Function IBatchRegistryV1.SUPPLIER_ROLE() (shared/interfaces/ColdChainV1.sol#120) is not in mixedCase",
+    "check": "naming-convention",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Function IBatchRegistryV1.SUPPLIER_ROLE() (shared/interfaces/ColdChainV1.sol#120) is not in mixedCase",
+    "classification": "false-positive",
+    "rationale": "Верхній регістр SUPPLIER_ROLE() визначено в еталонному v1 ABI; геттер відкриває сталий ідентифікатор ролі."
+  },
+  {
+    "number": 47,
+    "findingKey": "too-many-digits|Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses literals with too many digits: - r = r | byte(uint256,uint256)(x >> r,0x0000010102020202030303030303030300000000000000000000000000000000) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#649)",
+    "check": "too-many-digits",
+    "impact": "Informational",
+    "confidence": "Medium",
+    "location": "Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses literals with too many digits:",
+    "classification": "false-positive",
+    "rationale": "Великий літерал є таблицею пошуку для log2 у залежності. Ескроу використовує лише mulDiv."
+  },
+  {
+    "number": 48,
+    "findingKey": "unindexed-event-address|Event IColdChainControlV1.Paused(address) (shared/interfaces/ColdChainV1.sol#77) has address parameters but no indexed parameters",
+    "check": "unindexed-event-address",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Event IColdChainControlV1.Paused(address) (shared/interfaces/ColdChainV1.sol#77) has address parameters but no indexed parameters",
+    "classification": "residual-risk",
+    "rationale": "Еталонна декларація дублює ABI фактичної події OpenZeppelin. Індексатор читає account з data за сигнатурою Paused."
+  },
+  {
+    "number": 49,
+    "findingKey": "unindexed-event-address|Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters",
+    "check": "unindexed-event-address",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters",
+    "classification": "residual-risk",
+    "rationale": "Стандартна подія OpenZeppelin повертає адресу в даних. Індексатор фільтрує за адресою контракту й сигнатурою, потім декодує account."
+  },
+  {
+    "number": 50,
+    "findingKey": "unindexed-event-address|Event IColdChainControlV1.Unpaused(address) (shared/interfaces/ColdChainV1.sol#78) has address parameters but no indexed parameters",
+    "check": "unindexed-event-address",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Event IColdChainControlV1.Unpaused(address) (shared/interfaces/ColdChainV1.sol#78) has address parameters but no indexed parameters",
+    "classification": "residual-risk",
+    "rationale": "Еталонна декларація дублює ABI фактичної події OpenZeppelin. Індексатор читає account з data за сигнатурою Unpaused."
+  },
+  {
+    "number": 51,
+    "findingKey": "unindexed-event-address|Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters",
+    "check": "unindexed-event-address",
+    "impact": "Informational",
+    "confidence": "High",
+    "location": "Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters",
+    "classification": "residual-risk",
+    "rationale": "Стандартна подія OpenZeppelin повертає адресу в даних. Індексатор фільтрує за адресою контракту й сигнатурою, потім декодує account."
+  }
+]

@@ -4,6 +4,7 @@ const messages = {
   INTEGRITY_MISMATCH: "Файл відрізняється від оригіналу. Завантажте звіт і перевірте його повторно.",
   PROOF_UNAVAILABLE: "Звіт ще не готовий.",
   DATA_UNAVAILABLE: "Частини даних немає.",
+  STORAGE_UNAVAILABLE: "Сховище тимчасово недоступне. Спробуйте ще раз.",
   SESSION_REQUIRED: "Оберіть роль повторно.",
   TRANSACTION_UNAVAILABLE: "Запис не знайдено.",
   DOCUMENT_TOO_LARGE: "Виберіть файл розміром до 128 КіБ.",

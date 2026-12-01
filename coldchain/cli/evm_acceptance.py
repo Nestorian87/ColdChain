@@ -3,7 +3,7 @@
 import json
 import os
 from pathlib import Path
-from time import time
+from time import perf_counter, time
 
 from web3.logs import DISCARD
 
@@ -26,12 +26,15 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def accept(chain: EthereumChain, store: PostgresOracleStorage, missing: bool) -> dict:
+def accept(
+    chain: EthereumChain, store: PostgresOracleStorage, missing: bool, *,
+    model_dir: Path = MODEL_DIR, observe=None,
+) -> dict:
     web3 = chain.web3
     admin, supplier, arbiter, _, buyer, carrier = web3.eth.accounts[:6]
     batches, escrow, registry = chain.batches, chain.escrow, chain.telemetry
-    release = json.loads((MODEL_DIR / "release.json").read_bytes())
-    manifest_hash = store.put_document((MODEL_DIR / "model-manifest.json").read_bytes())
+    release = json.loads((model_dir / "release.json").read_bytes())
+    manifest_hash = store.put_document((model_dir / "model-manifest.json").read_bytes())
     require(manifest_hash == release["manifestHash"], "Manifest digest mismatch")
     readings, age = csv_replay(Path("data/raw/telemetry.csv"), 0)
     metadata_hash = store.put_document(canonical_json({
@@ -39,8 +42,17 @@ def accept(chain: EthereumChain, store: PostgresOracleStorage, missing: bool) ->
     }))
     receipts = {}
 
+    def measure(label, action, *args):
+        begin = perf_counter()
+        result = action(*args)
+        if observe:
+            observe(label, (perf_counter() - begin) * 1000)
+        return result
+
     def send(label, call, sender, value=0):
-        receipt = web3.eth.wait_for_transaction_receipt(call.transact({"from": sender, "value": value}))
+        receipt = measure(label, lambda: web3.eth.wait_for_transaction_receipt(
+            call.transact({"from": sender, "value": value})
+        ))
         require(receipt.status == 1, f"{label} reverted")
         receipts[label] = web3.to_hex(receipt.transactionHash)
         return receipt
@@ -73,12 +85,12 @@ def accept(chain: EthereumChain, store: PostgresOracleStorage, missing: bool) ->
     send("shipmentStarted", escrow.functions.startShipment(ship_id), carrier)
     start = chain.shipment(ref).started_at
 
-    worker = OracleWorker(chain, store, MODEL_DIR, lambda: int(time()))
+    worker = OracleWorker(chain, store, model_dir, lambda: int(time()))
     if missing:
         readings = tuple(item for item in readings if not 10 <= item.sample_seq < 19)
     move_to(start + 43200)
     expected = OperationStatus.SKIPPED_INSUFFICIENT_DATA if missing else OperationStatus.CONFIRMED
-    require(worker.run_shipment(ref, readings) == expected, "Unexpected forecast outcome")
+    require(measure("oracleForecastWindow", worker.run_shipment, ref, readings) == expected, "Unexpected forecast outcome")
     if not missing:
         forecast = chain.confirmed_operation(ref, "forecast-v1")
         require(forecast is not None, "Forecast event is missing")
@@ -87,12 +99,12 @@ def accept(chain: EthereumChain, store: PostgresOracleStorage, missing: bool) ->
         require(chain.confirmed_operation(ref, "forecast-v1") is None, "Unexpected forecast")
 
     move_to(start + 86400)
-    require(worker.run_shipment(ref, readings) == OperationStatus.CONFIRMED, "Proof submission failed")
-    require(worker.run_shipment(ref, readings) == OperationStatus.CONFIRMED, "Proof did not reconcile")
+    require(measure("oracleCloseWindow", worker.run_shipment, ref, readings) == OperationStatus.CONFIRMED, "Proof submission failed")
+    require(measure("oracleReconciliation", worker.run_shipment, ref, readings) == OperationStatus.CONFIRMED, "Proof did not reconcile")
     proof_operation = chain.confirmed_operation(ref, "close-v1")
     require(proof_operation is not None and isinstance(proof_operation.command, TelemetryClosure), "Proof event missing")
     receipts["telemetryClosed"] = proof_operation.receipt.tx_hash
-    proof = verify_proof(store, chain.shipment(ref), proof_operation.command)
+    proof = measure("proofVerified", verify_proof, store, chain.shipment(ref), proof_operation.command)
     try:
         class AlteredProof:
             def get_document(self, digest):
@@ -130,6 +142,9 @@ def accept(chain: EthereumChain, store: PostgresOracleStorage, missing: bool) ->
         "shipmentId": str(ship_id), "chainId": chain.chain_id, "mode": "missing" if missing else "normal",
         "receipts": receipts, "events": len(events), "proofHash": proof_operation.command.proof_hash,
         "modelHash": release["modelHash"], "manifestHash": manifest_hash,
+        "validBps": proof_operation.command.valid_bps, "maxGapSeconds": proof_operation.command.max_gap_seconds,
+        "breachSeconds": proof_operation.command.breach_seconds,
+        "buyerCreditWei": shipment[10], "carrierCreditWei": shipment[11],
     }
 
 

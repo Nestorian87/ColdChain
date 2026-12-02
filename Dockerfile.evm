@@ -3,8 +3,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY hardhat.config.js ./
-COPY contracts/ contracts/
-COPY scripts/ scripts/
+COPY src/contracts/ src/contracts/
+COPY src/scripts/ src/scripts/
+COPY src/shared/interfaces/ src/shared/interfaces/
 COPY shared/ shared/
 RUN npm run compile
 CMD ["npm", "run", "node", "--", "--hostname", "0.0.0.0"]

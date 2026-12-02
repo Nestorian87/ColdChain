@@ -7,17 +7,17 @@
 
 | Шлях | Матеріали |
 |---|---|
-| `ml/notebooks/01_eda.ipynb` | Ноутбук із виконаними клітинками, результатами та графіками |
-| `ml/src/reproduce.py` | Генератор синтетичних даних, обробка, навчання й оцінювання моделей |
+| `src/ml/notebooks/01_eda.ipynb` | Ноутбук із виконаними клітинками, результатами та графіками |
+| `src/ml/reproduce.py` | Генератор синтетичних даних, обробка, навчання й оцінювання моделей |
 | `data/raw/` | Телеметрія та симуляційні результати 600 перевезень |
 | `data/processed/` | Ознаки партій і поділ train/validation/test |
 | `reports/figures/` | 7 графіків у PNG |
 | `reports/results/summary.json` | Числові результати експерименту |
 | `docs/diagrams/` | 12 вихідних схем `.puml` та їхні зображення `.svg` |
 | `docs/adr/` | 6 записів архітектурних рішень |
-| `contracts/interfaces.sol` | Специфікація інтерфейсів трьох контрактів |
-| `tests/test_dataset.py` | Перевірки даних, поділу та схеми ознак |
-| `oracle/`, `frontend/` | Опис запланованих компонентів |
+| `docs/specification/LR1-interfaces.sol` | Специфікація інтерфейсів трьох контрактів |
+| `src/tests/python/test_dataset.py` | Перевірки даних, поділу та схеми ознак |
+| `src/coldchain/oracle/`, `src/frontend/` | Опис запланованих компонентів |
 | `requirements.txt` | Залежності для відтворення аналізу |
 
 Дані повністю синтетичні. Інтерфейси контрактів і описи компонентів є матеріалами проєктування; реалізація контрактів, сервера та інтерфейсу користувача до цього архіву не входить. Готові серіалізовані файли моделей не створювалися: навчання та оцінювання відтворюються кодом і ноутбуком.
@@ -50,15 +50,15 @@ python -m venv .venv
 
 ```sh
 python -m pip install -r requirements.txt
-python ml/src/reproduce.py
-python -m unittest discover -s tests -v
+python src/ml/reproduce.py
+python -m unittest discover -s src/tests/python -p test_dataset.py -v
 ```
 
 Для роботи з ноутбуком можна використати VS Code з підтримкою Jupyter або встановити JupyterLab:
 
 ```sh
 python -m pip install jupyterlab
-jupyter lab ml/notebooks/01_eda.ipynb
+jupyter lab src/ml/notebooks/01_eda.ipynb
 ```
 
 Скрипт повторно генерує дані з seed=24, порівнює порогове правило, LogisticRegression та RandomForestClassifier, зберігає графіки й `summary.json`. У ноутбуку вже є виконаний вивід. Вихідні `.puml` редагуються окремо від готових `.svg`.

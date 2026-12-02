@@ -9,7 +9,7 @@ ColdChain фіксує відповідальне зберігання охол�
 ```powershell
 npm.cmd ci
 npm.cmd run compile
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -e .
 python -m pip install slither-analyzer==0.11.6
 npm.cmd test
 npm.cmd run test:lr1
@@ -96,7 +96,7 @@ docker compose up --build -d
 docker compose run --rm --build train
 docker compose run --rm --build replay --shipment 1
 docker compose run --rm replay --shipment 2 --missing-prefix
-docker compose run --rm --entrypoint python replay -m unittest discover -s tests -v
+docker compose run --rm --entrypoint python replay -m unittest discover -s src/tests/python -v
 ```
 
 `train` зберігає модель, маніфест, метрики й графіки в `artifacts/lr3/`. Команда `replay` запускає локальний сценарій із PostgreSQL і адаптером симуляції ЛР2. Для нового сценарію задайте новий `--shipment`. Інтеграційні тести використовують окрему схему PostgreSQL.
@@ -105,23 +105,21 @@ docker compose run --rm --entrypoint python replay -m unittest discover -s tests
 
 | Де | Що там |
 |---|---|
-| `coldchain/shipments/` | Модель перевезення й інтерфейс читання стану та аудиту |
-| `coldchain/telemetry/` | Вимірювання, погодинні пакети та кінцевий доказ |
-| `coldchain/forecasting/` | Спільна схема ознак, завантаження моделі, окремий пакет навчання |
-| `coldchain/oracle/` | Сценарій оракула, відправлення операцій і перевірка доказів |
-| `coldchain/adapters/` | PostgreSQL і симуляція ЛР2 |
-| `coldchain/cli/` | Локальний запуск сценарію replay |
-| `coldchain/api/` | FastAPI, сесії ролей і представлення для вебінтерфейсу |
-| `frontend/` | Вебінтерфейс і зворотний проксі до API |
-| `ml/` | Ноутбук, відтворення експерименту ЛР1 і [картка моделі ЛР3](ml/MODEL_CARD.md) |
-| `docs/lr1/` | [Опис вихідного архіву](docs/lr1/README.md) та проєктні нотатки ЛР1 |
-| `tests/` | Регресійні тести доменних правил, ML-релізу й оракула |
+| `src/coldchain/` | FastAPI, оракул, телеметрія, навчання моделі та адаптери |
+| `src/contracts/` і `src/shared/interfaces/` | Смартконтракти та спільні Solidity-інтерфейси |
+| `src/frontend/` | [Вебінтерфейс](docs/frontend.md) |
+| `src/scripts/` | Розгортання контрактів, сценарії й перевірки |
+| `src/ml/` | Ноутбук і відтворення експерименту ЛР1 |
+| `src/tests/` | Тести Python і Solidity |
+| `docs/` | Документація та [картка моделі](docs/MODEL_CARD.md) |
+| `config/` | Конфігурація проксі вебінтерфейсу |
+| `data/` і `shared/` | Вихідні дані, ABI, маніфести розгортань, схеми й контрольні приклади |
 
 Межі модулів та інтеграції описано в [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ### Перевірка з контрактами на локальній EVM
 
-Використайте окремий Docker-проєкт для чистого розгортання. Команди нижче відкривають вебінтерфейс на порту 8081, а RPC залишають усередині мережі Docker.
+Запускайте команди з кореня репозиторію. Використайте окремий Docker-проєкт для чистого розгортання. Команди нижче відкривають вебінтерфейс на порту 8081, а RPC залишають усередині мережі Docker.
 
 ```sh
 export COLDCHAIN_PORT=8081

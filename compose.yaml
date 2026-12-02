@@ -63,7 +63,9 @@ services:
       timeout: 3s
       retries: 15
   frontend:
-    build: ./frontend
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
     depends_on:
       api:
         condition: service_healthy

@@ -1,0 +1,8 @@
+**
+!Dockerfile.frontend
+!config/
+!config/frontend.nginx.conf
+!src/
+!src/frontend/
+!src/frontend/public/
+!src/frontend/public/**

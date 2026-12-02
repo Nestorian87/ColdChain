@@ -2,9 +2,13 @@
 !package.json
 !package-lock.json
 !hardhat.config.js
-!contracts/
-!contracts/**
-!scripts/
-!scripts/**
+!src/
+!src/contracts/
+!src/contracts/**
+!src/scripts/
+!src/scripts/**
+!src/shared/
+!src/shared/interfaces/
+!src/shared/interfaces/**
 !shared/
 !shared/**

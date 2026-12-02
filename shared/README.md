@@ -1,11 +1,11 @@
 # Межа інтеграції з ЛР3
 
-Беріть типи й enum з `interfaces/ColdChainV1.sol`, повні ABI розгорнутих контрактів з `abi/BatchRegistry.json`, `abi/TelemetryRegistry.json`, `abi/ShipmentEscrow.json`. Файли з префіксом `I` містять ABI декларацій і підходять для перевірки сумісності. ABI згенеровано Solidity 0.8.28. Скрипт порівнює функції, події, custom errors, типи, порядок tuple, `indexed` і mutability.
+Беріть типи й enum з [`ColdChainV1.sol`](../src/shared/interfaces/ColdChainV1.sol), повні ABI розгорнутих контрактів з `abi/BatchRegistry.json`, `abi/TelemetryRegistry.json`, `abi/ShipmentEscrow.json`. Файли з префіксом `I` містять ABI декларацій і підходять для перевірки сумісності. ABI згенеровано Solidity 0.8.28. Скрипт порівнює функції, події, custom errors, типи, порядок tuple, `indexed` і mutability.
 
 ```powershell
 npm.cmd run compile
 npm.cmd run shared
-python scripts/check-examples.py
+python src/scripts/check-examples.py
 npm.cmd run shared -- --abi-only --references docs/specification/ColdChain_LR2_Contract_v1
 ```
 

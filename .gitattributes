@@ -2,4 +2,4 @@
 shared/examples/*.json -text
 shared/examples/packets/*.json -text
 docs/specification/ColdChain_LR2_Contract_v1/** -text
-shared/interfaces/ColdChainV1.sol -text
+src/shared/interfaces/ColdChainV1.sol -text

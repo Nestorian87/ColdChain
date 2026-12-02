@@ -20,7 +20,7 @@ jobs:
       - run: pip install slither-analyzer==0.11.6
       - run: npm run security
       - run: npm run shared
-      - run: python scripts/check-examples.py
+      - run: python src/scripts/check-examples.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,73 @@
+{
+  "selected": "Logistic Regression",
+  "results": [
+    {
+      "model": "Baseline",
+      "threshold": 30,
+      "validation_f1": 0.37681159420289856,
+      "precision": 0.25477707006369427,
+      "recall": 0.6349206349206349,
+      "f1": 0.36363636363636365,
+      "roc_auc": 0.6730723941406433,
+      "pr_auc": 0.3032702502878503,
+      "f1_ci95": [
+        0.27804607157548333,
+        0.4415771728271727
+      ],
+      "delta_f1_vs_baseline_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "Logistic Regression",
+      "threshold": 2250,
+      "validation_f1": 0.8205128205128205,
+      "precision": 0.4891304347826087,
+      "recall": 0.7142857142857143,
+      "f1": 0.5806451612903226,
+      "roc_auc": 0.9011586830577928,
+      "pr_auc": 0.6822375190108003,
+      "f1_ci95": [
+        0.4790223900026035,
+        0.6708074534161491
+      ],
+      "delta_f1_vs_baseline_ci95": [
+        0.14793499691094766,
+        0.2878148908245856
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 3000,
+      "validation_f1": 0.6976744186046512,
+      "precision": 0.4791666666666667,
+      "recall": 0.7301587301587301,
+      "f1": 0.5786163522012578,
+      "roc_auc": 0.878220526588479,
+      "pr_auc": 0.6289974930812177,
+      "f1_ci95": [
+        0.47850471568537684,
+        0.6666666666666666
+      ],
+      "delta_f1_vs_baseline_ci95": [
+        0.15193384823332384,
+        0.28390630176591086
+      ]
+    }
+  ],
+  "release": {
+    "modelHash": "0xf3af52d931b52e90812dfdb8dc879ab8ffb88868d344a263f4994b01ca5e5758",
+    "manifestHash": "0x116eafd810af1386b4ec96ec19f204d40368738d149364c344229b8d7e517db2",
+    "modelVersion": "lr-f3af52d931b5",
+    "thresholdBps": 2250
+  },
+  "sizes": {
+    "train": 480,
+    "validation": 120,
+    "holdout": 400
+  },
+  "holdout_seed": 3183,
+  "bootstrap_draws": 2000,
+  "split_hash": "0x29600a49eedb0087d35e3bfcb74fb1c17cfd1dac75925293ca451ea7230dd7da"
+}

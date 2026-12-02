@@ -129,14 +129,15 @@ class ShipmentViews:
             )
         payload = event.payload
         factors = []
+        detail = None
         if manifest.get("modelVersion", "").startswith("lr-"):
             try:
                 features = json.loads(self.store.get_document(payload["features_hash"]))["features"]
                 factors = explain(ModelRelease(self.model_dir, shipment.model_hash, manifest_hash), features)
-            except DocumentUnavailable:
-                pass
+            except (DocumentUnavailable, FileNotFoundError):
+                detail = "EXPLANATION_UNAVAILABLE"
         return ForecastView(
             **common, status=OperationStatus.CONFIRMED, scoreBps=payload["score_bps"],
             observedUntil=payload["observed_until"], featuresHash=payload["features_hash"],
-            transactionHash=event.transaction_hash, factors=factors,
+            transactionHash=event.transaction_hash, factors=factors, detail=detail,
         )

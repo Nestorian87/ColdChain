@@ -12,7 +12,7 @@
     "BatchRegistry": {
       "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
       "deploymentBlock": "1",
-      "transactionHash": "0xd47e1866523ce0388a647678d503a9ac05271380a0da0525365a6a24ff007218",
+      "transactionHash": "0x0dc750b9d43429d4f6fca0ee10d97a203e308ca0a550e46e7ee63723f7ff205a",
       "constructorArguments": [
         "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
         "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
@@ -21,7 +21,7 @@
     "ShipmentEscrow": {
       "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
       "deploymentBlock": "2",
-      "transactionHash": "0x263972953da590238de7a4325b72d43b73b09db452c48be3c5bf71764cab4295",
+      "transactionHash": "0x4f0c09f404cfcd8864197d9249d9e1f31f71feb617f74ff62a49dfb9c9defa04",
       "constructorArguments": [
         "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
         "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
@@ -31,7 +31,7 @@
     "TelemetryRegistry": {
       "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
       "deploymentBlock": "3",
-      "transactionHash": "0x56584e55aafb98ab5d71d8aa91639374031e1c0bfb712bf15c1dc37da088b036",
+      "transactionHash": "0xae530ff17dc5485ef294b0c0d6c1272f387adb576d3b18ed8c78eadd17197c89",
       "constructorArguments": [
         "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
         "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
@@ -41,40 +41,40 @@
   },
   "transactions": {
     "deploy.BatchRegistry": {
-      "hash": "0xd47e1866523ce0388a647678d503a9ac05271380a0da0525365a6a24ff007218",
+      "hash": "0x0dc750b9d43429d4f6fca0ee10d97a203e308ca0a550e46e7ee63723f7ff205a",
       "status": "confirmed",
-      "blockHash": "0xd98933d3ba4a0448c6d55eeba3976a50f243c675df70eeb75e882af8ce8087b6",
+      "blockHash": "0x7229c5025fe909a9d4a5f7433ade12b01c682cecc2dff7f0970473cb5ccb7266",
       "block": "1",
       "gasUsed": "1395231",
       "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
     },
     "deploy.ShipmentEscrow": {
-      "hash": "0x263972953da590238de7a4325b72d43b73b09db452c48be3c5bf71764cab4295",
+      "hash": "0x4f0c09f404cfcd8864197d9249d9e1f31f71feb617f74ff62a49dfb9c9defa04",
       "status": "confirmed",
-      "blockHash": "0x9e0caf58af21e1c0f268372cdf33dc6f111d60072b6d54dfeb12070b791ed665",
+      "blockHash": "0x138ee44517856b8777713fd3f58f022b0052fe49b19d9d00051038afeda72baa",
       "block": "2",
       "gasUsed": "2649838",
       "contractAddress": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
     },
     "deploy.TelemetryRegistry": {
-      "hash": "0x56584e55aafb98ab5d71d8aa91639374031e1c0bfb712bf15c1dc37da088b036",
+      "hash": "0xae530ff17dc5485ef294b0c0d6c1272f387adb576d3b18ed8c78eadd17197c89",
       "status": "confirmed",
-      "blockHash": "0x894838677a270fd0948ec1171883bb32d3163d1cd8b5851e109948917380a08c",
+      "blockHash": "0x7665634e8dd2b83d0a081142dbd78fc1d556729ad877fabdacac58ecbbeb6a59",
       "block": "3",
       "gasUsed": "2057216",
       "contractAddress": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
     },
     "configure.BatchRegistry.configureEscrow": {
-      "hash": "0x568c5d6319d4da5f63c6279bf4dd38fb14bbf60c680eda62b296fd7d5a3aa95b",
+      "hash": "0xeb41fab97af5134457759d63da9ab48a22797f57d425ec0af718bfc24e38cd64",
       "status": "confirmed",
-      "blockHash": "0xd28d0df87081120e0d259ace990b9e743755d1a9a9c2e43b99e6316ca4d7ace4",
+      "blockHash": "0x0c2fb15b49b731494caaaaef3660e2de5c3a91f80101276390795cb7279609c9",
       "block": "4",
       "gasUsed": "51218"
     },
     "configure.ShipmentEscrow.configureTelemetry": {
-      "hash": "0x788548d69a2d4ea383e3621dc7ccb2a66238bd14bb5c1d36fb3a56acb4ad98ba",
+      "hash": "0x07979836ebb744297fd3774a7490cda37d04c9940e973c6de2badb9f3fd48c0d",
       "status": "confirmed",
-      "blockHash": "0x200fb9ee8c3271121f7ad354d185fc4f36870979b03283c406c3739a8cc7a5c3",
+      "blockHash": "0x86213d225c013718e9657102f09a9e95551a4dd78b5871be54d08a3b47b6fd8c",
       "block": "5",
       "gasUsed": "51239"
     }

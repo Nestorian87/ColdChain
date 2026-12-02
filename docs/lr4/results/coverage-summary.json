@@ -1,0 +1,62 @@
+{
+  "BatchRegistry": {
+    "lines": {
+      "covered": 52,
+      "total": 52,
+      "percent": 100
+    },
+    "branches": {
+      "covered": 78,
+      "total": 78,
+      "percent": 100
+    }
+  },
+  "ColdChainAccess": {
+    "lines": {
+      "covered": 5,
+      "total": 5,
+      "percent": 100
+    },
+    "branches": {
+      "covered": 4,
+      "total": 4,
+      "percent": 100
+    }
+  },
+  "ShipmentEscrow": {
+    "lines": {
+      "covered": 96,
+      "total": 96,
+      "percent": 100
+    },
+    "branches": {
+      "covered": 149,
+      "total": 150,
+      "percent": 99.33
+    }
+  },
+  "TelemetryRegistry": {
+    "lines": {
+      "covered": 73,
+      "total": 73,
+      "percent": 100
+    },
+    "branches": {
+      "covered": 108,
+      "total": 108,
+      "percent": 100
+    }
+  },
+  "All production contracts": {
+    "lines": {
+      "covered": 226,
+      "total": 226,
+      "percent": 100
+    },
+    "branches": {
+      "covered": 339,
+      "total": 340,
+      "percent": 99.71
+    }
+  }
+}

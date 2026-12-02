@@ -1,6 +1,7 @@
 import os
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from uuid import uuid4
 
 
@@ -35,7 +36,7 @@ class ApiTests(unittest.TestCase):
         chain = SimulatedChain(dsn, lambda: DEMO_START)
         storage.initialize()
         chain.initialize()
-        model_dir = Path("artifacts/lr3")
+        model_dir = Path(os.getenv("COLDCHAIN_TEST_MODEL_DIR", "artifacts/lr3"))
         runner = ReplayScenarios(dsn, storage, model_dir, Path("data/raw/telemetry.csv"))
         first = ShipmentRef(31337, REGISTRY, 1)
         runner.advance(first, 12)
@@ -100,6 +101,17 @@ class ApiTests(unittest.TestCase):
         self.assertIsInstance(forecast["scoreBps"], int)
         self.assertTrue(forecast["modelVersion"])
         self.assertEqual(len(forecast["factors"]), 3)
+
+    def test_confirmed_forecast_survives_missing_explanation_artifacts(self):
+        self.login()
+        with patch("coldchain.api.views.ModelRelease", side_effect=FileNotFoundError):
+            response = self.client.get("/api/shipments/1")
+        self.assertEqual(response.status_code, 200)
+        forecast = response.json()["forecast"]
+        self.assertEqual(forecast["status"], "confirmed")
+        self.assertIsInstance(forecast["scoreBps"], int)
+        self.assertEqual(forecast["factors"], [])
+        self.assertEqual(forecast["detail"], "EXPLANATION_UNAVAILABLE")
 
     def test_temperature_uses_committed_measurements_and_preserves_gaps(self):
         path = "/api/shipments/1/temperature"

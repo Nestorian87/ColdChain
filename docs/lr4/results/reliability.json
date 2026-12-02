@@ -1,0 +1,247 @@
+[
+  {
+    "repeat": 1,
+    "check": "oracle_unavailable",
+    "http": 200,
+    "status": "retry_pending",
+    "durableDetail": "ORACLE_UNAVAILABLE",
+    "ms": 310.84769999142736,
+    "recoveryMs": 6841.865299997153,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": 13,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 1,
+    "check": "transaction_rejected",
+    "http": 200,
+    "status": "failed",
+    "durableDetail": "TransactionReverted",
+    "ms": 312.01289998716675,
+    "recoveryMs": null,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": null,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 1,
+    "check": "postgres_unavailable",
+    "http": 503,
+    "status": "STORAGE_UNAVAILABLE",
+    "ms": 2241.2886999954935,
+    "recoveryMs": 787.3062999860849,
+    "recoveredProofBytes": 1999
+  },
+  {
+    "repeat": 1,
+    "check": "postgres_restore",
+    "status": "verified",
+    "ms": 1222.769900021376,
+    "backupMs": 64.52690000878647,
+    "snapshotAtUtc": "2026-12-01T19:38:33.675020+00:00",
+    "backupBytes": 444375,
+    "rows": {
+      "coldchain_documents": 257,
+      "coldchain_oracle_operations": 260,
+      "coldchain_oracle_journal": 770
+    },
+    "recoveredProofBytes": 1999,
+    "verifiedThroughSnapshot": true
+  },
+  {
+    "repeat": 2,
+    "check": "oracle_unavailable",
+    "http": 200,
+    "status": "retry_pending",
+    "durableDetail": "ORACLE_UNAVAILABLE",
+    "ms": 315.79229998169467,
+    "recoveryMs": 4144.645199994557,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": 13,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 2,
+    "check": "transaction_rejected",
+    "http": 200,
+    "status": "failed",
+    "durableDetail": "TransactionReverted",
+    "ms": 311.7336000141222,
+    "recoveryMs": null,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": null,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 2,
+    "check": "postgres_unavailable",
+    "http": 503,
+    "status": "STORAGE_UNAVAILABLE",
+    "ms": 2208.588299981784,
+    "recoveryMs": 842.7812999871094,
+    "recoveredProofBytes": 1999
+  },
+  {
+    "repeat": 2,
+    "check": "postgres_restore",
+    "status": "verified",
+    "ms": 1367.4400000018068,
+    "backupMs": 46.68790000141598,
+    "snapshotAtUtc": "2026-12-01T19:38:44.833872+00:00",
+    "backupBytes": 444375,
+    "rows": {
+      "coldchain_documents": 257,
+      "coldchain_oracle_operations": 260,
+      "coldchain_oracle_journal": 770
+    },
+    "recoveredProofBytes": 1999,
+    "verifiedThroughSnapshot": true
+  },
+  {
+    "repeat": 3,
+    "check": "oracle_unavailable",
+    "http": 200,
+    "status": "retry_pending",
+    "durableDetail": "ORACLE_UNAVAILABLE",
+    "ms": 312.6617000089027,
+    "recoveryMs": 3987.350699986564,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": 13,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 3,
+    "check": "transaction_rejected",
+    "http": 200,
+    "status": "failed",
+    "durableDetail": "TransactionReverted",
+    "ms": 288.1694000097923,
+    "recoveryMs": null,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": null,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 3,
+    "check": "postgres_unavailable",
+    "http": 503,
+    "status": "STORAGE_UNAVAILABLE",
+    "ms": 2232.500499987509,
+    "recoveryMs": 915.2390000235755,
+    "recoveredProofBytes": 1999
+  },
+  {
+    "repeat": 3,
+    "check": "postgres_restore",
+    "status": "verified",
+    "ms": 1154.8170000023674,
+    "backupMs": 46.251899999333546,
+    "snapshotAtUtc": "2026-12-01T19:38:55.790464+00:00",
+    "backupBytes": 444375,
+    "rows": {
+      "coldchain_documents": 257,
+      "coldchain_oracle_operations": 260,
+      "coldchain_oracle_journal": 770
+    },
+    "recoveredProofBytes": 1999,
+    "verifiedThroughSnapshot": true
+  },
+  {
+    "repeat": 4,
+    "check": "oracle_unavailable",
+    "http": 200,
+    "status": "retry_pending",
+    "durableDetail": "ORACLE_UNAVAILABLE",
+    "ms": 368.0766000179574,
+    "recoveryMs": 4054.436700011138,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": 13,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 4,
+    "check": "transaction_rejected",
+    "http": 200,
+    "status": "failed",
+    "durableDetail": "TransactionReverted",
+    "ms": 345.7858999900054,
+    "recoveryMs": null,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": null,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 4,
+    "check": "postgres_unavailable",
+    "http": 503,
+    "status": "STORAGE_UNAVAILABLE",
+    "ms": 2225.6842000060715,
+    "recoveryMs": 945.5251999897882,
+    "recoveredProofBytes": 1999
+  },
+  {
+    "repeat": 4,
+    "check": "postgres_restore",
+    "status": "verified",
+    "ms": 1266.8151000107173,
+    "backupMs": 64.25440000020899,
+    "snapshotAtUtc": "2026-12-01T19:39:06.894652+00:00",
+    "backupBytes": 444375,
+    "rows": {
+      "coldchain_documents": 257,
+      "coldchain_oracle_operations": 260,
+      "coldchain_oracle_journal": 770
+    },
+    "recoveredProofBytes": 1999,
+    "verifiedThroughSnapshot": true
+  },
+  {
+    "repeat": 5,
+    "check": "oracle_unavailable",
+    "http": 200,
+    "status": "retry_pending",
+    "durableDetail": "ORACLE_UNAVAILABLE",
+    "ms": 329.9168999947142,
+    "recoveryMs": 4261.438100016676,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": 13,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 5,
+    "check": "transaction_rejected",
+    "http": 200,
+    "status": "failed",
+    "durableDetail": "TransactionReverted",
+    "ms": 304.4671000097878,
+    "recoveryMs": null,
+    "eventsDuringFailure": 0,
+    "eventsAfterRecovery": null,
+    "packetBytesPreserved": 854
+  },
+  {
+    "repeat": 5,
+    "check": "postgres_unavailable",
+    "http": 503,
+    "status": "STORAGE_UNAVAILABLE",
+    "ms": 2253.363600000739,
+    "recoveryMs": 786.642999999458,
+    "recoveredProofBytes": 1999
+  },
+  {
+    "repeat": 5,
+    "check": "postgres_restore",
+    "status": "verified",
+    "ms": 1184.5308000047226,
+    "backupMs": 48.22450000210665,
+    "snapshotAtUtc": "2026-12-01T19:39:17.960458+00:00",
+    "backupBytes": 444375,
+    "rows": {
+      "coldchain_documents": 257,
+      "coldchain_oracle_operations": 260,
+      "coldchain_oracle_journal": 770
+    },
+    "recoveredProofBytes": 1999,
+    "verifiedThroughSnapshot": true
+  }
+]

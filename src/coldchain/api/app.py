@@ -9,6 +9,7 @@ from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Request, Response
 from fastapi.responses import JSONResponse
+from psycopg import OperationalError
 
 from coldchain.adapters.postgres import PostgresOracleStorage
 from coldchain.adapters.replay_fixture import DEMO_START, REGISTRY
@@ -52,6 +53,10 @@ def create_app(
     @app.exception_handler(DocumentUnavailable)
     async def missing_document(_: Request, error: DocumentUnavailable):
         return JSONResponse({"detail": str(error)}, status_code=404)
+
+    @app.exception_handler(OperationalError)
+    async def storage_unavailable(_: Request, _error: OperationalError):
+        return JSONResponse({"detail": "STORAGE_UNAVAILABLE"}, status_code=503)
 
     @app.get("/api/health")
     def health() -> dict:

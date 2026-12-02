@@ -2,6 +2,7 @@ import json
 import os
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from coldchain.oracle.integrity import verify_proof
@@ -55,7 +56,7 @@ class OracleIntegrationTests(unittest.TestCase):
         self.chain.initialize()
         self.ref = ShipmentRef(31337, REGISTRY, shipment_id)
         self.readings, age = csv_replay(Path("data/raw/telemetry.csv"), 0)
-        self.model_dir = Path("artifacts/lr3")
+        self.model_dir = Path(os.getenv("COLDCHAIN_TEST_MODEL_DIR", "artifacts/lr3"))
         seed_replay(self.chain, self.storage, self.ref, self.model_dir, age)
         self.worker = OracleWorker(self.chain, self.storage, self.model_dir, self.clock.read)
 
@@ -95,6 +96,29 @@ class OracleIntegrationTests(unittest.TestCase):
         self.assertEqual(self.worker.run_shipment(self.ref, damaged), OperationStatus.CONFIRMED)
         names = [event.event_name for event in self.chain.events(self.ref)]
         self.assertEqual(names, ["PacketCommitted"] * 24 + ["TelemetryClosed"])
+
+    def test_forecast_recovers_after_the_model_files_return(self):
+        self.prepare(4)
+        self.clock.now += 12 * PACKET_SECONDS
+        with TemporaryDirectory() as unavailable:
+            self.worker.model_dir = Path(unavailable)
+            self.assertEqual(self.worker.run_shipment(self.ref, self.readings), OperationStatus.RETRY_PENDING)
+            self.assertEqual(len(self.chain.events(self.ref)), 12)
+        self.worker.model_dir = self.model_dir
+        self.assertEqual(self.worker.run_shipment(self.ref, self.readings), OperationStatus.CONFIRMED)
+        self.assertEqual(len(self.chain.events(self.ref)), 13)
+
+    def test_unavailable_model_does_not_block_closure_after_forecast_deadline(self):
+        self.prepare(5)
+        with TemporaryDirectory() as unavailable:
+            self.worker.model_dir = Path(unavailable)
+            self.clock.now += 12 * PACKET_SECONDS
+            self.assertEqual(self.worker.run_shipment(self.ref, self.readings), OperationStatus.RETRY_PENDING)
+            self.clock.now += 12 * PACKET_SECONDS
+            self.assertEqual(self.worker.run_shipment(self.ref, self.readings), OperationStatus.CONFIRMED)
+        events = [item.event_name for item in self.chain.events(self.ref)]
+        self.assertEqual(events, ["PacketCommitted"] * 24 + ["TelemetryClosed"])
+        self.assertEqual(self.storage.operation(self.ref, "forecast-v1").detail, "ForecastWindowClosed")
 
     def test_adapter_rejects_premature_packets_and_store_detects_tampering(self):
         import psycopg

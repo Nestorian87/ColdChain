@@ -4,7 +4,7 @@ const hre = require("hardhat");
 
 async function main() {
   await hre.run("compile", { force: true });
-  const dir = "docs/results";
+  const dir = process.argv[2] || "docs/results";
   mkdirSync(dir, { recursive: true });
   const slither = "slither";
   const version = spawnSync(slither, ["--version"], { encoding: "utf8" });

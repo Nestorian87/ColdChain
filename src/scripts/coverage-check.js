@@ -1,8 +1,9 @@
-const { readFileSync, renameSync, writeFileSync } = require("node:fs");
+const { existsSync, readFileSync, renameSync, writeFileSync } = require("node:fs");
 const { relative } = require("node:path");
 const { writeJson } = require("./runtime");
 
-renameSync("src/coverage.json", "coverage.json");
+const output = process.argv[2] || "docs/results";
+if (existsSync("src/coverage.json")) renameSync("src/coverage.json", "coverage.json");
 const input = JSON.parse(readFileSync("coverage.json", "utf8"));
 const targets = ["BatchRegistry", "TelemetryRegistry", "ShipmentEscrow"];
 const result = {};
@@ -32,10 +33,10 @@ result["All production contracts"] = totals;
 const table = Object.fromEntries(Object.entries(result).map(([name, metrics]) => [name,
   Object.fromEntries(Object.entries(metrics).map(([key, counts]) =>
     [key, { covered: counts[0], total: counts[1], percent: percent(counts) }]))]));
-writeJson("docs/results/coverage-summary.json", table);
+writeJson(`${output}/coverage-summary.json`, table);
 const lcov = readFileSync("coverage/lcov.info", "utf8").replace(/^SF:([^\r\n]+)/gm,
   (_, source) => `SF:${relative(process.cwd(), source).replace(/\\/g, "/")}`);
-writeFileSync("docs/results/coverage.lcov", lcov);
+writeFileSync(`${output}/coverage.lcov`, lcov);
 console.table(Object.fromEntries(Object.entries(table).map(([name, metrics]) =>
   [name, { lines: metrics.lines.percent, branches: metrics.branches.percent }])));
 if ([...targets, "All production contracts"].some(name => table[name].lines.percent < 85 || table[name].branches.percent < 85)) {
